@@ -11,8 +11,9 @@ the removed homepage `Find your fix` block or changing product claims.
 - Canonical checkout: `C:\Users\Diggy\projects\maxxtopia` is dirty and was
   not edited.
 - Isolated worktree: `C:\Users\Diggy\projects\maxxtopia-seo-20261117`.
-- Branch: `codex/seo-maxxtopia-20261117`, now at `d2998d2` on
-  `origin/main` after the homepage cleanup.
+- Branch: `codex/seo-maxxtopia-20261117`, synchronized with `origin/main`;
+  the homepage content commit is `d2998d2` and the verification record is
+  `a68db77`.
 - Release commit: `62977d5` (`Improve Maxxtopia SEO discoverability`) was
   pushed to `origin/main` and deployed to the Cloudflare Pages production
   project `maxxtopia`.
@@ -22,7 +23,9 @@ the removed homepage `Find your fix` block or changing product claims.
   impressions, 2.7% CTR, average position 8.3 over the last three months;
   35 pages indexed in the full property and 27 of 34 sitemap URLs indexed.
 - Google Analytics is not configured in the signed-in account, so visitor and
-  referral totals are not currently available from GA4.
+  referral totals are not currently available from GA4. The live homepage does
+  contain the existing Cloudflare Web Analytics beacon, so aggregate analytics
+  are available in Cloudflare when its dashboard is accessible.
 
 ## Changes made
 
@@ -57,19 +60,29 @@ the removed homepage `Find your fix` block or changing product claims.
   inspected in-browser with no console errors or warnings. The article's
   intentional `More from the guide desk` related-content heading remains on
   guide pages and was not part of the homepage removal.
-- Security note: `npm audit --omit=dev --audit-level=high` still reports 18
-  advisories, including a critical Astro family requiring a breaking Astro 7
-  upgrade. Do not run `npm audit fix --force` inside this SEO release; handle
-  the framework upgrade as a separate tested dependency-security project.
+- Security audit re-run on 2026-12-03: `npm audit --omit=dev
+  --audit-level=high` reports 18 vulnerabilities (1 critical, 12 high, 4
+  moderate, 1 low). The installed Astro version is `5.18.1`; the safe semver
+  target is `5.18.2`, while the audit's full fix jumps to Astro `7.4.14` and
+  is breaking. `npm outdated` also shows newer Sharp and tooling versions.
+  No package files were changed. Do not run `npm audit fix --force` inside this
+  SEO release; handle the framework upgrade as a separate tested
+  dependency-security project.
+- Measurement check on the live homepage: the Cloudflare Web Analytics beacon
+  is present; Google Analytics, Google Tag Manager, and Plausible are absent.
+  Search Console recrawl was not submitted because the available browser
+  session is signed out and no credentials were entered.
 - The canonical checkout remains untouched and the untracked
   `_IF-YOU-LOSE-CLAUDE.txt` was preserved outside the release.
 
 ## Best next move
 
-Request Google recrawl for the changed homepage and guide URLs, then compare
+Sign into the verified Search Console property, request indexing for the
+changed homepage and `/guides/` hub, then compare
 Search Console after 7-14 days. The current baseline remains 156 clicks, 5.75K
 impressions, 2.7% CTR, and average position 8.3 over the last three months.
-Decide separately whether Maxxtopia should add privacy-preserving analytics;
-GA4 remains unconfigured, so visitor and referral totals are still unavailable.
+Use Cloudflare Web Analytics for the immediate aggregate visit/referrer view;
+GA4 remains unconfigured by design. Decide separately whether the extra detail
+of GA4 is worth adding under Maxxtopia's zero-telemetry positioning.
 Track the Astro/dependency security upgrade as its own tested release rather
 than mixing it into SEO work.
