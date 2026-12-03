@@ -433,12 +433,16 @@ const softwareSchema = {
     : 'Windows 10, Windows 11',
   ...(product.version && { softwareVersion: product.version }),
   ...(softwareKeywords[product.slug] && { keywords: softwareKeywords[product.slug] }),
-  offers: {
-    '@type': 'Offer',
-    price: '0',
-    priceCurrency: 'USD',
-  },
-  publisher: { '@type': 'Organization', name: 'Maxxtopia', url: 'https://maxxtopia.com' },
+  ...(isLive && {
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+      availability: 'https://schema.org/InStock',
+    },
+  }),
+  isAccessibleForFree: isLive,
+  publisher: { '@id': 'https://maxxtopia.com/#organization' },
   url: `https://maxxtopia.com/${product.slug}/`,
 };
 

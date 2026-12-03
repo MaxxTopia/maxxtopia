@@ -21,6 +21,7 @@ const guideDateLabel = new Intl.DateTimeFormat('en-US', {
 }).format(new Date(`${guideDate}T00:00:00Z`));
 
 const canonical = new URL(`/guides/${guide.slug}/`, Astro.site).toString();
+const guideImage = product ? `/og/${product.slug}.png` : '/og.png';
 
 const articleSchema = {
   '@context': 'https://schema.org',
@@ -29,13 +30,17 @@ const articleSchema = {
   description: guide.description,
   datePublished: guide.date,
   dateModified: guide.updated ?? guide.date,
-  image: 'https://maxxtopia.com/og.png',
+  image: new URL(guideImage, Astro.site).toString(),
+  inLanguage: 'en-US',
+  articleSection: product?.category ?? 'Guides',
   author: { '@type': 'Organization', name: 'Maxxtopia', url: 'https://maxxtopia.com' },
   publisher: {
     '@type': 'Organization',
+    '@id': 'https://maxxtopia.com/#organization',
     name: 'Maxxtopia',
     logo: { '@type': 'ImageObject', url: 'https://maxxtopia.com/maxxtopia-clavicular-512.png' },
   },
+  isPartOf: { '@id': 'https://maxxtopia.com/#website' },
   mainEntityOfPage: canonical,
 };
 
@@ -65,6 +70,7 @@ const breadcrumbSchema = {
 
   <main class="guide" style={product ? `--accent: ${product.accentHex}` : ''}>
     <nav class="guide__crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a><span aria-hidden="true">/</span>
       <a href="/guides/">Guides</a><span aria-hidden="true">/</span>
       <span>{guide.title}</span>
     </nav>

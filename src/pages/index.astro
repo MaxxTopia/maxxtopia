@@ -5,6 +5,7 @@ import ProductCard from '../components/ProductCard.astro';
 import SuiteMarquee from '../components/SuiteMarquee.astro';
 import Aurora from '../components/Aurora.astro';
 import { liveProducts, upcomingProducts, products } from '../data/products';
+import { guides } from '../data/guides';
 
 // Drive the headline count off the real product list so it never drifts.
 const totalCount = products.length;
@@ -16,6 +17,23 @@ const liveOrder = ['adblockmaxxer', 'discordmaxxer', 'optimizationmaxxing', 'pla
 const liveSorted = [...liveProducts].sort(
   (a, b) => liveOrder.indexOf(a.slug) - liveOrder.indexOf(b.slug),
 );
+
+// Give the homepage three durable search entry points without rebuilding the
+// removed problem-first directory. This mix covers the site's strongest
+// existing search demand, a practical Windows guide, and a newer product guide.
+const guideDeskSlugs = [
+  'best-fortnite-landing-spots',
+  'do-windows-gaming-tweaks-boost-fps',
+  'snipemaxxer-valorant-mobile-setup',
+];
+const guideDesk = guideDeskSlugs
+  .map((slug) => {
+    const guide = guides.find((entry) => entry.slug === slug);
+    if (!guide) return null;
+    const product = guide.product ? products.find((entry) => entry.slug === guide.product) : undefined;
+    return { guide, accent: product?.accentHex ?? '#00d4ff' };
+  })
+  .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry));
 
 ---
 
@@ -86,6 +104,40 @@ const liveSorted = [...liveProducts].sort(
           </div>
         </div>
       )}
+    </div>
+  </section>
+
+  <!-- Guide desk: a compact search-to-product bridge, deliberately separate
+       from the removed "Find your fix" problem directory. -->
+  <section class="relative home-guide-desk" aria-labelledby="guide-desk-title">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8 py-24 sm:py-28">
+      <div class="reveal-on-scroll flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <p class="text-[12px] uppercase tracking-[0.1em] text-[var(--color-cyan)] font-mono">The guide desk</p>
+          <h2 id="guide-desk-title" class="mt-3 max-w-2xl text-[38px] sm:text-[52px] font-semibold tracking-[-0.03em] leading-[1.02]">
+            <span class="gradient-text">Start with a plan.</span>
+            <span class="serif-accent gradient-suite">Then pick the tool.</span>
+          </h2>
+          <p class="mt-4 max-w-xl text-[15.5px] text-[var(--color-text-mid)] leading-relaxed">
+            Straight answers for the decisions that cost the most time: where to land, what to tune, and how to run the setup.
+          </p>
+        </div>
+        <a href="/guides/" class="home-guide-desk__all">Browse all guides <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-3">
+        {guideDesk.map(({ guide, accent }) => (
+          <a class="home-guide-card reveal-on-scroll" href={`/guides/${guide.slug}/`} style={`--guide-accent: ${accent}`}>
+            <span class="home-guide-card__meta">
+              <span>{guide.readMins} min read</span>
+              <span aria-hidden="true">↗</span>
+            </span>
+            <h3>{guide.title}</h3>
+            <p>{guide.excerpt}</p>
+            <span class="home-guide-card__cta">Read the guide</span>
+          </a>
+        ))}
+      </div>
     </div>
   </section>
 
@@ -293,6 +345,111 @@ const liveSorted = [...liveProducts].sort(
 </Layout>
 
 <style>
+  .home-guide-desk {
+    border-top: 1px solid var(--color-line);
+    background: linear-gradient(180deg, rgba(20, 12, 38, 0.26), transparent 72%);
+  }
+
+  .home-guide-desk__all {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.75rem;
+    padding: 0.65rem 0.95rem;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 999px;
+    color: var(--color-text-hi);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    text-decoration: none;
+    transition: border-color 180ms ease, color 180ms ease, transform 180ms ease;
+  }
+
+  .home-guide-desk__all:hover,
+  .home-guide-desk__all:focus-visible {
+    border-color: var(--color-cyan);
+    color: var(--color-cyan);
+    transform: translateY(-2px);
+  }
+
+  .home-guide-card {
+    position: relative;
+    display: flex;
+    min-height: 16.5rem;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 1.25rem;
+    border: 1px solid color-mix(in srgb, var(--guide-accent) 28%, var(--color-line));
+    border-radius: 1rem;
+    background:
+      radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--guide-accent) 14%, transparent), transparent 13rem),
+      rgba(16, 10, 35, 0.56);
+    color: var(--color-text-hi);
+    text-decoration: none;
+    transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease, background 220ms ease;
+  }
+
+  .home-guide-card::before {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 3px;
+    content: '';
+    background: var(--guide-accent);
+    box-shadow: 0 0 22px color-mix(in srgb, var(--guide-accent) 64%, transparent);
+  }
+
+  .home-guide-card:hover,
+  .home-guide-card:focus-visible {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--guide-accent) 68%, var(--color-line));
+    background:
+      radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--guide-accent) 20%, transparent), transparent 15rem),
+      rgba(20, 12, 43, 0.84);
+    box-shadow: 0 16px 38px color-mix(in srgb, var(--guide-accent) 12%, transparent);
+  }
+
+  .home-guide-card__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: color-mix(in srgb, var(--guide-accent) 78%, white 12%);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .home-guide-card h3 {
+    max-width: 19rem;
+    margin: 1.7rem 0 0;
+    color: var(--color-text-hi);
+    font-size: 1.18rem;
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+  }
+
+  .home-guide-card p {
+    margin: 0.75rem 0 0;
+    color: var(--color-text-mid);
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+
+  .home-guide-card__cta {
+    margin-top: auto;
+    padding-top: 1.15rem;
+    color: color-mix(in srgb, var(--guide-accent) 82%, white 10%);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .home-guide-desk__all,
+    .home-guide-card {
+      transition: none;
+    }
+  }
+
   /* "N live now" — Omnitrix-style green dial: a glowing core that pulses
      like the watch activating, marking how many apps are live right now. */
   .omnitrix-badge {

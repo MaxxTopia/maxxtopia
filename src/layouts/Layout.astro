@@ -68,12 +68,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
 const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '';
 
-// Site-wide structured data so engines can build a knowledge graph
-// entry for "Maxxtopia" — surfaces sitelinks, the brand pill in SERP,
-// and the search-box widget once we have enough authority.
+// Site-wide structured data so engines can build a knowledge graph entry for
+// "Maxxtopia". Keep the WebSite entity on the homepage only: it describes
+// the site itself, while the Organization entity is useful on every route.
 const orgSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
+  '@id': 'https://maxxtopia.com/#organization',
   name: 'Maxxtopia',
   alternateName: ['Maxxer Suite', 'Maxxer'],
   url: 'https://maxxtopia.com',
@@ -91,16 +92,12 @@ const orgSchema = {
 const websiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
+  '@id': 'https://maxxtopia.com/#website',
   name: 'Maxxtopia',
   url: 'https://maxxtopia.com',
   description:
     "Native gaming utilities for the players who count frame times.",
-  publisher: { '@type': 'Organization', name: 'Maxxtopia' },
-  potentialAction: {
-    '@type': 'SearchAction',
-    target: 'https://maxxtopia.com/?q={search_term_string}',
-    'query-input': 'required name=search_term_string',
-  },
+  publisher: { '@id': 'https://maxxtopia.com/#organization' },
 };
 
 // Cloudflare Web Analytics — paste the beacon token in PUBLIC_CF_ANALYTICS_TOKEN
@@ -128,6 +125,8 @@ const yandexVerify = import.meta.env.PUBLIC_YANDEX_VERIFICATION;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/maxxtopia-clavicular-512.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta name="generator" content={Astro.generator} />
     <link rel="canonical" href={canonical} />
 
@@ -157,10 +156,10 @@ const yandexVerify = import.meta.env.PUBLIC_YANDEX_VERIFICATION;
 
     <meta name="theme-color" content="#0a0612" />
 
-    <!-- Site-wide structured data: Organization + WebSite. Homepage
-         also gets the SearchAction widget. -->
+    <!-- Site-wide Organization data. The homepage also describes the site
+         itself with WebSite data. -->
     <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
-    <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
+    {isHome && <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />}
 
     <!-- RSS feed for /updates so feed readers, Discord/Slack bots, and
          GitHub-action mirrors can auto-pick up changelog drops. -->

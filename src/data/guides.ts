@@ -72,9 +72,9 @@ export const guides: Guide[] = [
   },
   {
     slug: 'do-windows-gaming-tweaks-boost-fps',
-    title: 'Do Windows Gaming Tweaks Actually Boost FPS? (2026)',
+    title: 'Do Windows Gaming Tweaks Boost FPS? A Practical Guide (2026)',
     description:
-      'A practical Windows tuning guide: measure first, use Optimizationmaxxing safely, and skip registry folklore that does not move your FPS.',
+      'Learn which Windows gaming tweaks can improve frame pacing and input lag, how to measure them, and what registry folklore to skip.',
     date: '2026-06-17',
     updated: '2026-11-19',
     product: 'optimizationmaxxing',
@@ -98,9 +98,9 @@ export const guides: Guide[] = [
   },
   {
     slug: 'best-fortnite-landing-spots',
-    title: 'Best Fortnite Landing Spots: How to Win the Drop (2026)',
+    title: 'Best Fortnite Landing Spots (2026): Drop Spots & Rotation Plans',
     description:
-      'How to pick a Fortnite drop, set your bus line in Dropmaxxer, compare Fastest vs Safe, and land with a rotation plan.',
+      'Compare Fortnite drop spots by loot, contest risk, bus line, and rotation route with Dropmaxxer before you queue.',
     date: '2026-06-17',
     updated: '2026-11-19',
     product: 'dropmaxxer',
