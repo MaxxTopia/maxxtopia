@@ -11,8 +11,8 @@ the removed homepage `Find your fix` block or changing product claims.
 - Canonical checkout: `C:\Users\Diggy\projects\maxxtopia` is dirty and was
   not edited.
 - Isolated worktree: `C:\Users\Diggy\projects\maxxtopia-seo-20261117`.
-- Branch: `codex/seo-maxxtopia-20261117`, fast-forwarded to `origin/main`
-  at `a0ff2e8` before this pass.
+- Branch: `codex/seo-maxxtopia-20261117`, now at `d2998d2` on
+  `origin/main` after the homepage cleanup.
 - Release commit: `62977d5` (`Improve Maxxtopia SEO discoverability`) was
   pushed to `origin/main` and deployed to the Cloudflare Pages production
   project `maxxtopia`.
@@ -29,7 +29,9 @@ the removed homepage `Find your fix` block or changing product claims.
 - Keep `Organization` structured data site-wide, but emit `WebSite` only on
   the homepage and remove the unsupported homepage search action.
 - Improve guide article image selection and visible breadcrumb completeness.
-- Add a restrained, data-backed guide desk section to the homepage.
+- Review and remove the homepage Guide Desk after design review; preserve the
+  Guides header/footer links, the `/guides/` hub, related-guide links, and the
+  sitemap as the durable discovery paths.
 - Add manifest/apple-touch metadata and keep measurement opt-in through the
   existing Cloudflare Web Analytics token gate; no new tracking code was added.
 - Refresh the high-impression updates page and two guide titles/descriptions
@@ -43,15 +45,18 @@ the removed homepage `Find your fix` block or changing product claims.
 - Required: `npm run build`, `git diff --check`, sitemap/release checks, local
   preview route checks, and changed-page metadata/asset checks.
 - Completed: `npm ci`, `npm run build`, `git diff --check`, local preview checks
-  for homepage, guides, updates, product, manifest, favicon, and guide OG image;
-  the visual desktop preview showed the guide desk and existing homepage system
-  rendering together.
-- Production verified: GitHub Actions run `47033024383` completed successfully;
-  `https://maxxtopia.com/`, the guides index, the Fortnite guide, the Snipemaxxer
-  guide, `/updates/`, `/site.webmanifest`, and `/sitemap.xml` returned HTTP 200.
-  Live HTML contains the guide desk, manifest link, updated breadcrumb/article
-  markup, and the new guide URL in the sitemap. The live homepage and guide were
-  visually inspected in-browser with no console errors or warnings.
+  for homepage and guides, and a visual desktop preview. The cleanup build
+  passed the release-truth check for 10 products, the sitemap check for 24
+  Astro page routes plus `/play/spritecannon/`, and generated 34 pages.
+- Production verified: GitHub Actions run `47068409847` completed successfully
+  for `d2998d2`. `https://maxxtopia.com/`, the guides index, the Snipemaxxer
+  guide, and `/sitemap.xml` returned HTTP 200. Live homepage HTML no longer
+  contains the homepage Guide Desk, `Browse all guides`, or `home-guide-card`;
+  the top navigation and footer still link to `/guides/`, and the guides index
+  still exposes the current guide set. The live homepage was visually
+  inspected in-browser with no console errors or warnings. The article's
+  intentional `More from the guide desk` related-content heading remains on
+  guide pages and was not part of the homepage removal.
 - Security note: `npm audit --omit=dev --audit-level=high` still reports 18
   advisories, including a critical Astro family requiring a breaking Astro 7
   upgrade. Do not run `npm audit fix --force` inside this SEO release; handle
@@ -62,6 +67,9 @@ the removed homepage `Find your fix` block or changing product claims.
 ## Best next move
 
 Request Google recrawl for the changed homepage and guide URLs, then compare
-Search Console after 7-14 days. Decide separately whether Maxxtopia should add
-privacy-preserving analytics; GA4 remains unconfigured. Track the Astro/dependency
-security upgrade as its own tested release rather than mixing it into SEO work.
+Search Console after 7-14 days. The current baseline remains 156 clicks, 5.75K
+impressions, 2.7% CTR, and average position 8.3 over the last three months.
+Decide separately whether Maxxtopia should add privacy-preserving analytics;
+GA4 remains unconfigured, so visitor and referral totals are still unavailable.
+Track the Astro/dependency security upgrade as its own tested release rather
+than mixing it into SEO work.
