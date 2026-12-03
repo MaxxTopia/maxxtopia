@@ -5,7 +5,7 @@
  *   node scripts/sync-updates-discord.mjs --source=dist --limit=10
  *
  * Live, using the local gitignored bot env file:
- *   node scripts/sync-updates-discord.mjs --execute --limit=25
+ *   node scripts/sync-updates-discord.mjs --execute --confirm-publish --limit=25
  *
  * CI uses DISCORD_BOT_TOKEN and DISCORD_GUILD_ID environment variables and
  * reads https://maxxtopia.com/updates.json after the Pages deploy completes.
@@ -19,6 +19,7 @@ const ROOT = resolve(__dirname, '..');
 const API = 'https://discord.com/api/v10';
 const FEED_URL = 'https://maxxtopia.com/updates.json';
 const EXECUTE = process.argv.includes('--execute');
+const CONFIRM_PUBLISH = process.argv.includes('--confirm-publish');
 const SILENT = 1 << 12; // Discord SUPPRESS_NOTIFICATIONS
 const CATEGORY_NAME = '\u2014 maxxtopia \u2014';
 const CHANNEL_NAME = 'updates';
@@ -61,6 +62,11 @@ function arg(name, fallback = undefined) {
 const source = arg('--source', 'live');
 const parsedLimit = Number(arg('--limit', '100'));
 const limit = Number.isFinite(parsedLimit) && parsedLimit > 0 ? Math.floor(parsedLimit) : 100;
+
+if (EXECUTE && !CONFIRM_PUBLISH) {
+  console.error('[updates] refusing to publish to Discord without --confirm-publish');
+  process.exit(2);
+}
 
 function readLocalEnv() {
   const result = {};
@@ -366,7 +372,7 @@ const updates = await loadFeed();
 console.log(`[updates] source=${source} entries=${updates.length} limit=${limit} execute=${EXECUTE}`);
 if (!EXECUTE) {
   updates.slice(0, 5).forEach((entry) => console.log(`  ${entry.date} ${entry.product}${entry.version ? ` ${entry.version}` : ''} - ${entry.title}`));
-  console.log('[updates] dry run complete; pass --execute to change Discord');
+  console.log('[updates] dry run complete; pass --execute --confirm-publish to change Discord');
   process.exit(0);
 }
 if (!TOKEN || !GUILD_ID) throw new Error('DISCORD_BOT_TOKEN and DISCORD_GUILD_ID are required for --execute');

@@ -4,6 +4,8 @@ name: Sync Discordmaxxer release
 # by MaxxTopia/discordmaxxer's release.yml after a new rcN tag publishes.
 # Rewrites src/data/discordmaxxer-release.json with the new version +
 # download URL, commits, pushes — and Cloudflare Pages auto-deploys main.
+# Public /updates changelog publication is intentionally opt-in so a release
+# cannot create an announcement without an explicit workflow action.
 
 on:
     repository_dispatch:
@@ -19,6 +21,11 @@ on:
             release_page_url:
                 description: "Release page URL"
                 required: true
+            publish_changelog:
+                description: "Explicitly publish this release to Maxxtopia /updates"
+                required: false
+                type: boolean
+                default: false
 
 permissions:
     contents: write
@@ -62,11 +69,11 @@ jobs:
                     console.log("wrote", path, JSON.stringify(data));
                   '
 
-            # Curated changelog: if the GitHub release for this tag carries a
-            # `## Highlights` section, parse it into a clean /updates entry.
-            # Releases without that section just bump the version (no spam).
-            # continue-on-error so a changelog hiccup never blocks the deploy.
+            # Curated changelog publication is a separate, explicit action.
+            # Repository dispatches only update the download pointer; they do
+            # not create a public announcement by default.
             - name: Sync changelog from release notes
+              if: github.event_name == 'workflow_dispatch' && github.event.inputs.publish_changelog == 'true'
               continue-on-error: true
               env:
                   GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
