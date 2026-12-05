@@ -1,5 +1,18 @@
 [
   {
+    "date": "2026-12-05",
+    "product": "AdBlock-Maxxer",
+    "productSlug": "adblockmaxxer",
+    "version": "v1.6.39",
+    "title": "AdBlock-Maxxer keeps Playlistmaxxing awake.",
+    "body": "Performance mode no longer discards the Playlistmaxxing playback tab during a quiet YouTube or SoundCloud handoff, and Chrome's automatic tab discard is opted out for that host.",
+    "items": [
+      "Protects music.maxxtopia.com from AdBlock-Maxxer idle-tab discard.",
+      "Opts the playback tab out of Chrome automatic discard.",
+      "Keeps other background tabs eligible for Performance mode."
+    ]
+  },
+  {
     "date": "2026-12-02",
     "product": "Discordmaxxer",
     "productSlug": "discordmaxxer",
