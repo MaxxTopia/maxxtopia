@@ -1,5 +1,18 @@
 [
   {
+    "date": "2026-12-06",
+    "product": "AdBlock-Maxxer",
+    "productSlug": "adblockmaxxer",
+    "version": "v1.6.40",
+    "title": "AdBlock-Maxxer keeps Twitch from getting stranded in the black screen.",
+    "body": "Twitch playback now uses the maintained vaft recovery path through ad transitions, so a stream can return to rendered source frames instead of staying stuck on the Blocking ads (stripping) loader.",
+    "items": [
+      "Uses the maintained Twitch vaft recovery path during ad transitions.",
+      "Restores rendered stream frames after the stripping state clears.",
+      "Keeps the existing display-ad, VOD, and quality recovery safeguards."
+    ]
+  },
+  {
     "date": "2026-12-05",
     "product": "AdBlock-Maxxer",
     "productSlug": "adblockmaxxer",
