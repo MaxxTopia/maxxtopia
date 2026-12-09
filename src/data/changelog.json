@@ -3,13 +3,13 @@
     "date": "2026-12-09",
     "product": "AdBlock-Maxxer",
     "productSlug": "adblockmaxxer",
-    "version": "v1.6.41",
-    "title": "AdBlock-Maxxer keeps live playback moving.",
-    "body": "When Twitch has no clean midroll source available, playback now falls back to Twitch's real feed instead of holding on a black loader; YouTube Live reconnect gaps are bounded so a stalled live HLS session retries sooner.",
+    "version": "v1.6.42",
+    "title": "AdBlock-Maxxer restores strict Twitch ad blocking.",
+    "body": "Twitch live playback now stays strictly ad-free during midrolls by preferring a lower-quality fallback and reusing fresh recovery segments instead of allowing an ad-marked feed or holding on a black loader; YouTube Live reconnect gaps remain bounded.",
     "items": [
-      "Keeps Twitch live video rendered when every clean midroll backup is unavailable.",
-      "Allows Twitch's own feed briefly rather than waiting in a silent black screen.",
-      "Bounds YouTube Live reconnect gaps and triggers recovery sooner."
+      "Keeps Twitch ad-marked playlists out of the player.",
+      "Uses a lower-quality stream fallback with picture and sound during midrolls.",
+      "Reuses fresh recovery segments instead of waiting on a black spinner."
     ]
   },
   {

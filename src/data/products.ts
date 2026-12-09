@@ -812,7 +812,7 @@ export const products: Product[] = [
       },
       {
         title: 'Twitch ads gone. Quality comes back.',
-        body: 'A backup-stream swap normally hides the ad break — you may see a brief dip while it swaps, then it restores to your source quality (up to 1080p60). If Twitch provides no clean backup for a specific break, AdBlock-Maxxer keeps the real feed playing instead of leaving a black "Blocking ads" loader; Twitch\'s own ad-marked feed may appear briefly. Optional quality lock also stops Twitch\'s auto-quality from downgrading you the rest of the time.',
+        body: 'Twitch midrolls stay ad-free — AdBlock-Maxxer prefers a lower-quality fallback with picture and sound, strips ad-marked segments from fresh recovery feeds, and restores your source quality after the break. It avoids handing Twitch an ad-marked feed or parking you on a black "Blocking ads" loader. Optional quality lock also stops Twitch\'s auto-quality from downgrading you the rest of the time.',
       },
       {
         title: "YouTube that doesn't freeze.",
@@ -855,7 +855,7 @@ export const products: Product[] = [
       {
         eyebrow: '02 · The Quality',
         headline: 'Twitch ads gone. The quality comes back.',
-        body: 'Most Twitch blockers "work" by quietly leaving you on a low-res ad-free feed — you lose the ad and the quality. AdBlockMaxxer normally swaps in a backup stream to hide the break, then restores your source quality once it\'s over (a brief dip during the swap is normal). If no clean backup exists, it keeps Twitch\'s real feed playing briefly rather than showing a black loading screen. An optional quality lock keeps Twitch\'s auto-quality from downgrading you the rest of the time.',
+        body: 'Most Twitch blockers "work" by quietly leaving you on a low-res ad-free feed — you lose the ad and the quality. AdBlockMaxxer uses that lower-quality fallback only during an ad break, strips fresh recovery segments, then restores source quality. It keeps showing picture and sound instead of waiting on a black loading screen or intentionally allowing the ad-marked feed. An optional quality lock keeps Twitch\'s auto-quality from downgrading you the rest of the time.',
         visual: {
           kind: 'bars',
           bars: [
