@@ -15,13 +15,14 @@ Applied the safe on-site portion of the Search Console follow-up: improve titles
 
 ## Verification state
 
-- Prepared in the isolated worktree `C:\Users\Diggy\projects\maxxtopia-seo-20261117`.
-- The release was rebased onto `origin/main` at `3ee4f2d`; production remains unchanged until the authorized push.
-- The current commit contains the scoped SEO changes and this continuity note; its final hash is recorded by Git after the note update.
+- Prepared and published from the isolated worktree `C:\Users\Diggy\projects\maxxtopia-seo-20261117`.
+- The release was rebased onto `origin/main` at `3ee4f2d`, then published as commit `45dc3b1` on 2026-12-11.
+- GitHub Actions deployment run `48901414722` completed successfully through Cloudflare Pages.
 - `npm run build` passed: release truth for 10 products, sitemap routes for 24 Astro pages plus `/play/spritecannon/`, and a 34-page Astro static build.
 - `git diff --check` and `git show --check HEAD` passed. Generated HTML confirmed the new titles, descriptions, quick-answer blocks, and internal product links; the Viewmaxxing description is 137 characters.
+- Production checks returned HTTP 200 for `/`, `/guides/`, both changed guides, `/discordmaxxer/`, and `/viewmaxxing/`; the changed guides expose their quick-answer blocks and internal product links live.
 - The canonical dirty checkout and untracked `_IF-YOU-LOSE-CLAUDE.txt` were preserved.
 
 ## Best next action
 
-Push the rebased release to `origin/main` through the repository's normal Pages workflow, wait for the deployment to finish, then verify the production guide routes and record the live commit and deployment result here.
+Do not make another SEO rewrite immediately. Let Google recrawl the changed pages, then review Search Console in the 7-14 day window (2026-12-18 through 2026-12-25) against the prior baseline: 4,190 impressions, 91 clicks, 2.2% CTR, and average position 10.3 for the tracked 28-day comparison. Judge the changed guide queries and page CTR first; refine snippets only if impressions persist without clicks.
