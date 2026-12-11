@@ -342,16 +342,18 @@ const isExeDownload = !!product.primaryCta?.href?.toLowerCase().endsWith('.exe')
 // untouched. These lead with the real search keyword (nobody googles the
 // coined brand word) and keep the meta description ≤160 chars.
 const seoTitleOverride: Record<string, string> = {
-  discordmaxxer: 'Lightweight Discord Client — 750 MB Less RAM | Discordmaxxer',
+  discordmaxxer: 'Low-RAM Discord Client for Windows | Discordmaxxer',
   optimizationmaxxing: 'Windows Game Optimizer — 100 Audited FPS Tweaks | Maxxtopia',
   adblockmaxxer: 'Free YouTube & Twitch Ad Blocker + More | AdBlock-Maxxer',
   streammaxxing: 'Free Stream Alerts, Overlays & TTS | Streammaxxing',
+  viewmaxxing: 'Free Android TV Streaming App for VSeeBox & SuperBox | Viewmaxxing',
 };
 const seoDescOverride: Record<string, string> = {
   discordmaxxer: 'A lightweight Discord client that runs at 288 MB instead of 1,041 — same servers, friends and pings, 753 MB lighter. Free, native, zero telemetry.',
   optimizationmaxxing: 'A free Windows game optimizer: 100 audited, reversible FPS tweaks with cited sources and one-click undo. No placebos, no bloat, no telemetry.',
   adblockmaxxer: 'Free ad blocker for YouTube, Twitch and Spotify across Chrome, Brave, Edge and Firefox. Manifest V3-ready, no Web Store gatekeeping — and more than ads.',
   streammaxxing: 'Free, local Twitch stream alerts, overlays and TTS — no cloud hop, no delay. Import Botrix, trim clips, normalize loudness. Runs on your PC.',
+  viewmaxxing: 'Free Android TV app for VSeeBox, SuperBox, and compatible boxes: ad-free YouTube, movies, TV, anime, and Twitch in one remote-first home.',
   snipemaxxer: 'Local competitive match intelligence for Fortnite tournaments and Valorant sessions: standing, replay scouting, live Riot context, reports, crosshairs, watchlists, and a voice coach.',
 };
 const pageTitle = seoTitleOverride[product.slug] ?? `${product.name} — ${product.tagline}`;

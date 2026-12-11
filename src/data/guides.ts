@@ -33,14 +33,14 @@ export const guides: Guide[] = [
   },
   {
     slug: 'reduce-discord-ram-usage',
-    title: 'Lightweight Discord Client on Windows: How to Cut RAM Use (2026)',
+    title: 'How to Reduce Discord RAM Usage on Windows (2026)',
     description:
-      'Lightweight Discord client on Windows? Cut RAM with settings, cache cleanup, and Discordmaxxer Tournament Mode for game sessions while you play.',
+      'Reduce Discord RAM usage on Windows with seven practical fixes, cache cleanup, startup control, and a lightweight client for game sessions.',
     date: '2026-06-17',
-    updated: '2026-11-19',
+    updated: '2026-12-11',
     product: 'discordmaxxer',
     excerpt:
-      'Make Discord lighter on Windows with quick settings, then use Discordmaxxer and Tournament Mode when you need less background load while you play.',
+      'Reduce Discord RAM on Windows with seven practical fixes, then use Discordmaxxer Tournament Mode when you need a lighter game-session client.',
     readMins: 5,
     related: ['do-windows-gaming-tweaks-boost-fps', 'reduce-input-lag-pc-gaming'],
   },
@@ -98,14 +98,14 @@ export const guides: Guide[] = [
   },
   {
     slug: 'best-fortnite-landing-spots',
-    title: 'Best Fortnite Landing Spots (2026): Drop Spots & Rotation Plans',
+    title: 'Best Places to Land in Fortnite: Drop Spots & Rotations (2026)',
     description:
-      'Compare Fortnite drop spots by loot, contest risk, bus line, and rotation route with Dropmaxxer before you queue.',
+      'Looking for the best places to land in Fortnite? Compare loot, contest risk, bus path, and rotation options with a practical Dropmaxxer plan.',
     date: '2026-06-17',
-    updated: '2026-11-19',
+    updated: '2026-12-11',
     product: 'dropmaxxer',
     excerpt:
-      'Use Dropmaxxer to set your bus path, choose a POI, compare Fastest vs Safe, and overlay Pro Drops before the match.',
+      'Find a Fortnite landing spot you can actually rotate from: weigh loot, contest risk, bus path, and first-fight timing before you queue.',
     readMins: 6,
     related: ['do-windows-gaming-tweaks-boost-fps', 'reduce-input-lag-pc-gaming'],
   },
