@@ -26,3 +26,10 @@ Applied the safe on-site portion of the Search Console follow-up: improve titles
 ## Best next action
 
 Do not make another SEO rewrite immediately. Let Google recrawl the changed pages, then review Search Console in the 7-14 day window (2026-12-18 through 2026-12-25) against the prior baseline: 4,190 impressions, 91 clicks, 2.2% CTR, and average position 10.3 for the tracked 28-day comparison. Judge the changed guide queries and page CTR first; refine snippets only if impressions persist without clicks.
+
+## 2026-12-12 competitive-copy correction (local only)
+
+- Corrected `src/pages/guides/best-fortnite-landing-spots.astro` so the competitive rotation advice no longer suggests vehicles; it now recommends high ground, natural cover, or a low-traffic path.
+- Local build passed again: release truth for 10 products, sitemap routes for 24 Astro pages plus `/play/spritecannon/`, and a 34-page Astro static build.
+- Local desktop and 390px mobile checks passed with no vehicle reference, no horizontal overflow, and no console errors or warnings.
+- Production remains unchanged; this correction is ready for a separate explicit publish decision.
