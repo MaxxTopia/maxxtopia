@@ -1,0 +1,37 @@
+name = "aimmaxer-qa"
+main = "worker.js"
+compatibility_date = "2026-09-17"
+
+# The Durable Object uses a persistent five-minute alarm as its watchdog. This
+# avoids consuming one of the account's limited Worker cron trigger slots.
+
+[vars]
+AIMMAXER_QA_GUILD_ID = "794160379767947264"
+AIMMAXER_QA_CHANNEL_ID = "1549976907901309028"
+AIMMAXER_QA_ALLOW_PRIVATE_THREADS = "true"
+DISCORD_BOT_USER_ID = "1502451778426372116"
+TICKETS_HEALTH_URL = "https://maxxtopia-tickets.maxxtopia.workers.dev/health"
+AIMMAXER_QA_OWNER_ID = "426146621424664586"
+
+[[durable_objects.bindings]]
+name = "AIMMAXER_QA"
+class_name = "AimmaxerQaGatewayV2"
+
+[[durable_objects.bindings]]
+name = "AIMMAXER_MONITOR"
+class_name = "AimmaxerTicketsMonitor"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["AimmaxerQaGateway"]
+
+[[migrations]]
+tag = "v2"
+
+  [[migrations.renamed_classes]]
+  from = "AimmaxerQaGateway"
+  to = "AimmaxerQaGatewayV2"
+
+[[migrations]]
+tag = "v3"
+new_sqlite_classes = ["AimmaxerTicketsMonitor"]
