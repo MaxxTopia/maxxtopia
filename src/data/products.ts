@@ -497,7 +497,7 @@ export const products: Product[] = [
     slug: 'dropmaxxer',
     name: 'Dropmaxxer',
     category: 'Fortnite',
-    status: 'beta',
+    status: 'dev',
     version: releaseRegistry.dropmaxxer.version ?? undefined,
     tagline: 'Stop guessing your drop.',
     description:
@@ -609,11 +609,11 @@ export const products: Product[] = [
     slug: 'aimmaxxer',
     name: 'Aimmaxxer',
     category: 'Training',
-    status: 'dev',
+    status: 'beta',
     version: releaseRegistry.aimmaxxer.version ?? undefined,
     tagline: 'Find your limiter. Warm up with purpose.',
     description:
-      "A roughly 28-second browser read that points you to a focused KovaaK's warm-up for the game you play. Aimmaxxer V2 adaptive training is in development.",
+      "A quick aim check that helps identify your limiter and points you to a focused KovaaK's warm-up. If that's not enough, Aimmaxer V2 is out now — assist your aim today.",
     longDescription:
       "Run a local, no-account check of flicking, tracking, and switching with enough time for a useful sample. Then copy a game-specific KovaaK's routine and retest after your block. Aimmaxxer V2 adaptive training is in development.",
     features: [
