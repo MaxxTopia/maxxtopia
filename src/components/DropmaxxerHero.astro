@@ -13,11 +13,13 @@ type Props = { product: Product };
 const { product } = Astro.props;
 const primary = product.primaryCta;
 const icon = product.icon ?? product.logo;
-const heroStat = product.heroStat ?? { value: '2', label: 'routes per drop · fastest + safe' };
+const heroStat = product.slug === 'dropmaxxer'
+  ? { value: '1', label: 'route shown · fastest cut + re-pull' }
+  : product.heroStat ?? { value: '2', label: 'routes per drop · fastest + safe' };
 
-// This is a deliberately static hero example, but its points are copied from
-// the current calculator's route model: map-pois.json (map 43.00), a west-to-
-// east bus line, and the current pro-fit jump/deploy/glider-cut output.
+// This is a deliberately static hero illustration. The map image and POI names
+// are current; the route markers keep the page visual without claiming to be a
+// live solver result for a visitor's chosen bus line and target.
 type MapPoint = { x: number; y: number };
 const MAP_SIZE = 2048;
 const toFlightPoint = (point: MapPoint) => ({
@@ -26,26 +28,24 @@ const toFlightPoint = (point: MapPoint) => ({
 });
 const line = (from: ReturnType<typeof toFlightPoint>, to: ReturnType<typeof toFlightPoint>) =>
   `M ${from.x} ${from.y} L ${to.x} ${to.y}`;
-const heroMapVersion = '43.00';
-const heroMapAsset = '/screenshots/dropmaxxer/season43-treasure-hunters-map.webp';
+const heroMapVersion = 'BARRIER BAY';
+const heroMapAsset = '/screenshots/dropmaxxer/current-season-map.webp';
 const heroMap = {
-  // West -> east bus line -> The $.$. Rocky (map-pois.json, map 43.00).
-  busStart: { x: 0, y: 1020 },
-  busEnd: { x: 2048, y: 1020 },
-  jump: { x: 1377.905412, y: 1020 },
-  deploy: { x: 1459.099191, y: 860.1 },
-  cut: { x: 1474.208075, y: 830.345126 },
-  target: { x: 1482, y: 815 },
+  // Static signal path from the northern bus line toward Bluebell Bluffs.
+  busStart: { x: 0, y: 1500 },
+  busEnd: { x: 2048, y: 1500 },
+  jump: { x: 1320, y: 1510 },
+  cut: { x: 970, y: 1030 },
+  target: { x: 700, y: 470 },
 };
 const heroFlight = {
   busStart: toFlightPoint(heroMap.busStart),
   busEnd: toFlightPoint(heroMap.busEnd),
   jump: toFlightPoint(heroMap.jump),
-  deploy: toFlightPoint(heroMap.deploy),
   cut: toFlightPoint(heroMap.cut),
   target: toFlightPoint(heroMap.target),
 };
-const heroTimings = { fastest: '46.7', safe: '48.7' };
+const heroTimings = { fastest: 'DEMO' };
 ---
 
 <section
@@ -62,8 +62,6 @@ const heroTimings = { fastest: '46.7', safe: '48.7' };
     --dmx-bus-end-y: ${heroFlight.busEnd.y}%;
     --dmx-jump-x: ${heroFlight.jump.x}%;
     --dmx-jump-y: ${heroFlight.jump.y}%;
-    --dmx-deploy-x: ${heroFlight.deploy.x}%;
-    --dmx-deploy-y: ${heroFlight.deploy.y}%;
     --dmx-cut-x: ${heroFlight.cut.x}%;
     --dmx-cut-y: ${heroFlight.cut.y}%;
     --dmx-target-x: ${heroFlight.target.x}%;
@@ -104,7 +102,7 @@ const heroTimings = { fastest: '46.7', safe: '48.7' };
                 <div class="dmx-map-surface">
                   <img
                     src={heroMapAsset}
-                    alt="Current Fortnite Chapter 7 Season 5 Treasure Hunters map with a west-to-east bus line and The $.$. Rocky flight plan"
+                    alt="Current Fortnite Infinite Season 1 Barrier Bay map with a bus line and a Bluebell Bluffs flight plan"
                     loading="eager"
                     decoding="async"
                   />
@@ -120,16 +118,10 @@ const heroTimings = { fastest: '46.7', safe: '48.7' };
                       <marker id="dmx-arrow-fast" markerWidth="4" markerHeight="4" refX="3.5" refY="2" orient="auto">
                         <path d="M0 0 L4 2 L0 4 Z" fill="#ffb454" />
                       </marker>
-                      <marker id="dmx-arrow-safe" markerWidth="4" markerHeight="4" refX="3.5" refY="2" orient="auto">
-                        <path d="M0 0 L4 2 L0 4 Z" fill="#76e5ff" />
-                      </marker>
                     </defs>
                     <path class="dmx-route dmx-route--bus" d={line(heroFlight.busStart, heroFlight.busEnd)} />
-                    <path class="dmx-route dmx-route--safe-dive" d={line(heroFlight.jump, heroFlight.deploy)} />
-                    <path class="dmx-route dmx-route--safe-glide" d={line(heroFlight.deploy, heroFlight.target)} marker-end="url(#dmx-arrow-safe)" />
                     <path class="dmx-route dmx-route--fast" d={line(heroFlight.jump, heroFlight.cut)} marker-end="url(#dmx-arrow-fast)" />
                     <circle class="dmx-map-point dmx-map-point--jump" cx={heroFlight.jump.x} cy={heroFlight.jump.y} r="1.7" />
-                    <circle class="dmx-map-point dmx-map-point--deploy" cx={heroFlight.deploy.x} cy={heroFlight.deploy.y} r="1.35" />
                     <circle class="dmx-map-point dmx-map-point--cut" cx={heroFlight.cut.x} cy={heroFlight.cut.y} r="1.35" />
                     <circle class="dmx-map-point dmx-map-point--target" cx={heroFlight.target.x} cy={heroFlight.target.y} r="2.2" />
                   </svg>
@@ -139,22 +131,17 @@ const heroTimings = { fastest: '46.7', safe: '48.7' };
                     <span class="dmx-bus__wake"></span>
                   </div>
                   <div class="dmx-traveller dmx-traveller--fast" aria-hidden="true"><span></span></div>
-                  <div class="dmx-traveller dmx-traveller--safe" aria-hidden="true"><span></span></div>
 
                   <div class="dmx-label dmx-label--jump">
                     <b>JUMP HERE</b>
                     <span>leave the bus</span>
-                  </div>
-                  <div class="dmx-label dmx-label--deploy">
-                    <b>AUTO-OPEN · 100m</b>
-                    <span>safe full glide</span>
                   </div>
                   <div class="dmx-label dmx-label--cut">
                     <b>CUT · 100m AGL</b>
                     <span>re-pull + slide in</span>
                   </div>
                   <div class="dmx-label dmx-label--target">
-                    <b>THE $.$. ROCKY</b>
+                    <b>BLUEBELL BLUFFS</b>
                     <span>exact target</span>
                   </div>
                 </div>
@@ -165,15 +152,9 @@ const heroTimings = { fastest: '46.7', safe: '48.7' };
 
               <div class="dmx-hud dmx-hud--fast">
                 <span class="dmx-hud__dot"></span>
-                <span class="dmx-hud__label">FASTEST · EST.</span>
-                <strong>{heroTimings.fastest}<span>s</span></strong>
+                <span class="dmx-hud__label">FASTEST · ROUTE</span>
+                <strong>{heroTimings.fastest}</strong>
                 <small>cut + re-pull</small>
-              </div>
-              <div class="dmx-hud dmx-hud--safe">
-                <span class="dmx-hud__dot"></span>
-                <span class="dmx-hud__label">SAFE · EST.</span>
-                <strong>{heroTimings.safe}<span>s</span></strong>
-                <small>full glide</small>
               </div>
             </div>
           </div>
@@ -181,21 +162,16 @@ const heroTimings = { fastest: '46.7', safe: '48.7' };
 
         <div class="dmx-stage__caption">
           <span class="dmx-caption__status"><i></i> MAP {heroMapVersion} / CURRENT POIS</span>
-          <span class="dmx-caption__route">W→E BUS → THE $.$. ROCKY</span>
+          <span class="dmx-caption__route">BUS LINE → BLUEBELL BLUFFS</span>
           <span class="dmx-caption__hint">Move across the scene</span>
         </div>
 
-        <div class="dmx-route-switch" role="group" aria-label="Choose the route shown on the flight plan">
-          <button type="button" class="dmx-route-button is-active" data-dmx-route="fast" aria-pressed="true">
+        <div class="dmx-route-switch" role="status" aria-label="Route shown on the flight plan">
+          <div class="dmx-route-button dmx-route-button--static is-active">
             <span class="dmx-route-button__dot dmx-route-button__dot--fast"></span>
             <span><b>FASTEST</b><small>cut + re-pull</small></span>
-            <strong>{heroTimings.fastest}s</strong>
-          </button>
-          <button type="button" class="dmx-route-button" data-dmx-route="safe" aria-pressed="false">
-            <span class="dmx-route-button__dot dmx-route-button__dot--safe"></span>
-            <span><b>SAFE</b><small>full glide</small></span>
-            <strong>{heroTimings.safe}s</strong>
-          </button>
+            <strong>{heroTimings.fastest}</strong>
+          </div>
         </div>
       </div>
 
@@ -219,10 +195,10 @@ const heroTimings = { fastest: '46.7', safe: '48.7' };
           <span>{heroStat.label}</span>
         </div>
 
-        <p class="dmx-route-claim"><span>FASTEST</span><i>vs</i><span>SAFE</span></p>
+        <p class="dmx-route-claim"><span>FASTEST</span><i>/</i><span>GLIDER-CUT</span></p>
         <h1 id="dropmaxxer-hero-title" class="dmx-title"><span>Stop guessing</span><em>your drop.</em></h1>
         <p class="dmx-lede">
-          Dropmaxxer turns the battle-bus line into the exact jump, cut, and target points - then puts the faster cut + re-pull line beside the no-timing full glide.
+          Dropmaxxer turns the battle-bus line into the exact jump, cut, and target points - then keeps the fastest cut + re-pull line visible all the way to the target.
         </p>
 
         <div class="dmx-actions">
@@ -239,8 +215,8 @@ const heroTimings = { fastest: '46.7', safe: '48.7' };
 
         <div class="dmx-facts" role="list" aria-label="Dropmaxxer facts">
           <div role="listitem"><strong>FASTEST</strong><span>cut + re-pull</span></div>
-          <div role="listitem"><strong>SAFE</strong><span>full glide</span></div>
-          <div role="listitem"><strong>NOW</strong><span>map {heroMapVersion} POIs</span></div>
+          <div role="listitem"><strong>MAP</strong><span>{heroMapVersion}</span></div>
+          <div role="listitem"><strong>NOW</strong><span>Infinite S1 POIs</span></div>
         </div>
 
         <p class="dmx-proof"><span></span> No install <i></i> Cited physics <i></i> Solver state labeled</p>
@@ -326,14 +302,10 @@ const heroTimings = { fastest: '46.7', safe: '48.7' };
   .dropmaxxer-drop .dmx-flight { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; overflow: visible; }
   .dropmaxxer-drop .dmx-route { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; filter: url(#dmx-route-glow); transition: opacity 260ms ease, stroke-width 260ms ease; }
   .dropmaxxer-drop .dmx-route--bus { stroke: rgba(238,235,255,0.7); stroke-width: 1.5; stroke-dasharray: 4 5; animation: dmx-bus-dash 2.4s linear infinite; }
-  .dropmaxxer-drop .dmx-route--safe-dive { stroke: var(--dmx-route-safe); stroke-width: 1.8; stroke-dasharray: 3 2; opacity: 0.46; }
-  .dropmaxxer-drop .dmx-route--safe-glide { stroke: var(--dmx-route-safe); stroke-width: 2.8; stroke-dasharray: 1 2; opacity: 0.98; animation: dmx-glide-dash 1.8s linear infinite; }
   .dropmaxxer-drop .dmx-route--fast { stroke: var(--dmx-route-fast); stroke-width: 2.8; opacity: 1; }
   @keyframes dmx-bus-dash { to { stroke-dashoffset: -18; } }
-  @keyframes dmx-glide-dash { to { stroke-dashoffset: -9; } }
   .dropmaxxer-drop .dmx-map-point { vector-effect: non-scaling-stroke; transition: opacity 260ms ease; }
   .dropmaxxer-drop .dmx-map-point--jump { fill: var(--dmx-route-safe); stroke: #fff; stroke-width: 1; filter: url(#dmx-route-glow); animation: dmx-point-breathe 2.8s ease-in-out infinite; }
-  .dropmaxxer-drop .dmx-map-point--deploy { fill: var(--dmx-route-safe); stroke: #fff; stroke-width: 0.8; filter: url(#dmx-route-glow); }
   .dropmaxxer-drop .dmx-map-point--cut { fill: var(--dmx-route-fast); stroke: #fff; stroke-width: 0.8; filter: url(#dmx-route-glow); }
   .dropmaxxer-drop .dmx-map-point--target { fill: var(--dmx-route-fast); stroke: #fff; stroke-width: 1; filter: url(#dmx-route-glow); animation: dmx-target-pulse 2.2s ease-in-out infinite; }
   @keyframes dmx-point-breathe { 0%,100% { opacity: 0.74; } 50% { opacity: 1; } }
@@ -347,17 +319,12 @@ const heroTimings = { fastest: '46.7', safe: '48.7' };
   .dropmaxxer-drop .dmx-traveller span { display: block; width: 100%; height: 100%; border-radius: 35% 65% 65% 35%; transform: rotate(45deg); border: 1px solid #fff; }
   .dropmaxxer-drop .dmx-traveller--fast { left: var(--dmx-jump-x); top: var(--dmx-jump-y); animation: dmx-fast-route 5.8s cubic-bezier(0.26,0.7,0.25,1) infinite; }
   .dropmaxxer-drop .dmx-traveller--fast span { background: var(--dmx-route-fast); box-shadow: 0 0 13px var(--dmx-route-fast); }
-  .dropmaxxer-drop .dmx-traveller--safe { left: var(--dmx-jump-x); top: var(--dmx-jump-y); animation: dmx-safe-route 6.6s cubic-bezier(0.25,0.62,0.3,1) infinite 0.75s; }
-  .dropmaxxer-drop .dmx-traveller--safe span { background: var(--dmx-route-safe); box-shadow: 0 0 13px var(--dmx-route-safe); }
   @keyframes dmx-fast-route { 0%, 18% { left: var(--dmx-jump-x); top: var(--dmx-jump-y); opacity: 0; } 25% { opacity: 1; } 82% { left: var(--dmx-cut-x); top: var(--dmx-cut-y); } 92% { left: var(--dmx-cut-x); top: var(--dmx-cut-y); opacity: 1; } 100% { left: var(--dmx-target-x); top: var(--dmx-target-y); opacity: 0.1; } }
-  @keyframes dmx-safe-route { 0%, 16% { left: var(--dmx-jump-x); top: var(--dmx-jump-y); opacity: 0; } 23% { opacity: 1; } 70% { left: var(--dmx-deploy-x); top: var(--dmx-deploy-y); } 86% { left: var(--dmx-deploy-x); top: var(--dmx-deploy-y); opacity: 1; } 100% { left: var(--dmx-target-x); top: var(--dmx-target-y); opacity: 0.1; } }
   .dropmaxxer-drop .dmx-label { position: absolute; z-index: 8; display: grid; gap: 2px; min-width: max-content; padding: 6px 8px 6px 9px; border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; background: rgba(6,8,23,0.78); box-shadow: 0 6px 16px rgba(0,0,0,0.36); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transform: translateZ(14px); font-family: var(--font-mono), monospace; }
   .dropmaxxer-drop .dmx-label b { font-size: 9px; letter-spacing: 0.08em; color: #fff; }
   .dropmaxxer-drop .dmx-label span { font-size: 8px; letter-spacing: 0.04em; color: rgba(224,230,255,0.58); }
   .dropmaxxer-drop .dmx-label--jump { left: calc(var(--dmx-jump-x) - 11%); top: calc(var(--dmx-jump-y) - 14%); border-color: color-mix(in srgb, var(--dmx-route-safe) 48%, transparent); }
   .dropmaxxer-drop .dmx-label--jump b { color: var(--dmx-route-safe); }
-  .dropmaxxer-drop .dmx-label--deploy { left: calc(var(--dmx-deploy-x) - 9%); top: calc(var(--dmx-deploy-y) - 17%); border-color: color-mix(in srgb, var(--dmx-route-safe) 55%, transparent); }
-  .dropmaxxer-drop .dmx-label--deploy b { color: var(--dmx-route-safe); }
   .dropmaxxer-drop .dmx-label--cut { left: calc(var(--dmx-cut-x) + 1%); top: calc(var(--dmx-cut-y) + 5%); border-color: color-mix(in srgb, var(--dmx-route-fast) 55%, transparent); }
   .dropmaxxer-drop .dmx-label--cut b { color: var(--dmx-route-fast); }
   .dropmaxxer-drop .dmx-label--target { left: calc(var(--dmx-target-x) + 3%); top: calc(var(--dmx-target-y) + 3%); border-color: rgba(255,255,255,0.4); }
@@ -367,9 +334,7 @@ const heroTimings = { fastest: '46.7', safe: '48.7' };
   .dropmaxxer-drop .dmx-board__rail--side { right: -10px; top: 3%; bottom: 3%; width: 12px; border-radius: 0 8px 8px 0; transform: translateZ(-3px); }
   .dropmaxxer-drop .dmx-hud { position: absolute; z-index: 12; display: grid; grid-template-columns: auto 1fr auto; align-items: center; column-gap: 7px; row-gap: 2px; min-width: 134px; padding: 10px 12px; border: 1px solid rgba(255,255,255,0.2); border-radius: 11px; background: rgba(7,9,24,0.82); box-shadow: 0 14px 30px rgba(0,0,0,0.42), 0 0 22px rgba(0,0,0,0.3); backdrop-filter: blur(9px); -webkit-backdrop-filter: blur(9px); transform: translateZ(92px); transition: opacity 280ms ease, transform 280ms ease, border-color 280ms ease; }
   .dropmaxxer-drop .dmx-hud--fast { left: 1%; bottom: 7%; border-color: color-mix(in srgb, var(--dmx-route-fast) 48%, transparent); }
-  .dropmaxxer-drop .dmx-hud--safe { right: 0%; top: 7%; border-color: color-mix(in srgb, var(--dmx-route-safe) 42%, transparent); }
   .dropmaxxer-drop .dmx-hud__dot { width: 6px; height: 6px; grid-row: span 2; border-radius: 50%; background: var(--dmx-route-fast); box-shadow: 0 0 10px var(--dmx-route-fast); }
-  .dropmaxxer-drop .dmx-hud--safe .dmx-hud__dot { background: var(--dmx-route-safe); box-shadow: 0 0 10px var(--dmx-route-safe); }
   .dropmaxxer-drop .dmx-hud__label { color: rgba(244,246,255,0.6); font: 9px/1 var(--font-mono), monospace; letter-spacing: 0.12em; }
   .dropmaxxer-drop .dmx-hud strong { color: #fff; font: 800 20px/1 var(--font-display), Impact, sans-serif; letter-spacing: 0.02em; }
   .dropmaxxer-drop .dmx-hud strong span { font: 500 10px/1 var(--font-mono), monospace; color: rgba(255,255,255,0.52); margin-left: 2px; }
@@ -381,24 +346,19 @@ const heroTimings = { fastest: '46.7', safe: '48.7' };
   .dropmaxxer-drop .dmx-caption__status i { width: 5px; height: 5px; border-radius: 50%; background: var(--dmx-route-fast); box-shadow: 0 0 8px var(--dmx-route-fast); }
   .dropmaxxer-drop .dmx-caption__route { color: rgba(224,230,255,0.68); letter-spacing: 0.06em; }
   .dropmaxxer-drop .dmx-caption__hint { color: rgba(224,230,255,0.3); text-transform: none; letter-spacing: 0.02em; }
-  .dropmaxxer-drop .dmx-route-switch { position: absolute; left: 4%; right: 2%; bottom: -2%; z-index: 10; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 7px; border: 1px solid rgba(255,255,255,0.12); border-radius: 13px; background: rgba(6,8,20,0.7); box-shadow: 0 14px 30px rgba(0,0,0,0.28); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .dropmaxxer-drop .dmx-route-switch { position: absolute; left: 4%; right: 2%; bottom: -2%; z-index: 10; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 7px; border: 1px solid rgba(255,255,255,0.12); border-radius: 13px; background: rgba(6,8,20,0.7); box-shadow: 0 14px 30px rgba(0,0,0,0.28); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
   .dropmaxxer-drop .dmx-route-button { appearance: none; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; min-height: 44px; padding: 8px 11px; border: 1px solid transparent; border-radius: 9px; color: var(--dmx-muted); background: transparent; cursor: pointer; text-align: left; transition: background 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease; }
   .dropmaxxer-drop .dmx-route-button:hover { color: var(--dmx-text); background: rgba(255,255,255,0.06); transform: translateY(-1px); }
   .dropmaxxer-drop .dmx-route-button:focus-visible { outline: 2px solid var(--dmx-route-safe); outline-offset: 2px; }
   .dropmaxxer-drop .dmx-route-button.is-active { color: var(--dmx-text); background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.14); }
+  .dropmaxxer-drop .dmx-route-button--static { cursor: default; }
+  .dropmaxxer-drop .dmx-route-button--static:hover { color: var(--dmx-text); background: rgba(255,255,255,0.07); transform: none; }
   .dropmaxxer-drop .dmx-route-button__dot { width: 7px; height: 7px; border-radius: 50%; }
   .dropmaxxer-drop .dmx-route-button__dot--fast { background: var(--dmx-route-fast); box-shadow: 0 0 8px var(--dmx-route-fast); }
-  .dropmaxxer-drop .dmx-route-button__dot--safe { background: var(--dmx-route-safe); box-shadow: 0 0 8px var(--dmx-route-safe); }
   .dropmaxxer-drop .dmx-route-button span:nth-child(2) { display: grid; gap: 2px; }
   .dropmaxxer-drop .dmx-route-button b { font: 600 10px/1 var(--font-mono), monospace; letter-spacing: 0.09em; }
   .dropmaxxer-drop .dmx-route-button small { color: rgba(224,230,255,0.48); font: 9px/1 var(--font-mono), monospace; }
   .dropmaxxer-drop .dmx-route-button strong { color: currentColor; font: 700 13px/1 var(--font-mono), monospace; }
-  .dropmaxxer-drop[data-route="safe"] .dmx-route--fast, .dropmaxxer-drop[data-route="safe"] .dmx-traveller--fast, .dropmaxxer-drop[data-route="safe"] .dmx-hud--fast, .dropmaxxer-drop[data-route="safe"] .dmx-label--cut, .dropmaxxer-drop[data-route="safe"] .dmx-map-point--cut { opacity: 0.18; }
-  .dropmaxxer-drop[data-route="safe"] .dmx-route--safe-dive, .dropmaxxer-drop[data-route="safe"] .dmx-route--safe-glide, .dropmaxxer-drop[data-route="safe"] .dmx-traveller--safe, .dropmaxxer-drop[data-route="safe"] .dmx-hud--safe, .dropmaxxer-drop[data-route="safe"] .dmx-label--deploy, .dropmaxxer-drop[data-route="safe"] .dmx-map-point--deploy { opacity: 1; }
-  .dropmaxxer-drop[data-route="fast"] .dmx-route--safe-dive, .dropmaxxer-drop[data-route="fast"] .dmx-route--safe-glide, .dropmaxxer-drop[data-route="fast"] .dmx-traveller--safe, .dropmaxxer-drop[data-route="fast"] .dmx-hud--safe, .dropmaxxer-drop[data-route="fast"] .dmx-label--deploy, .dropmaxxer-drop[data-route="fast"] .dmx-map-point--deploy { opacity: 0.42; }
-  .dropmaxxer-drop[data-route="fast"] .dmx-route-button[data-dmx-route="fast"], .dropmaxxer-drop[data-route="safe"] .dmx-route-button[data-dmx-route="safe"] { border-color: currentColor; }
-  .dropmaxxer-drop[data-route="fast"] .dmx-route-button[data-dmx-route="fast"] { color: var(--dmx-route-fast); }
-  .dropmaxxer-drop[data-route="safe"] .dmx-route-button[data-dmx-route="safe"] { color: var(--dmx-route-safe); }
 
   /* --- Copy --- */
   .dropmaxxer-drop .dmx-copy { position: relative; z-index: 2; padding-bottom: 18px; }
@@ -453,7 +413,6 @@ const heroTimings = { fastest: '46.7', safe: '48.7' };
     .dropmaxxer-drop .dmx-hud strong { font-size: 16px; }
     .dropmaxxer-drop .dmx-hud small { font-size: 8px; }
     .dropmaxxer-drop .dmx-hud--fast { left: -2%; bottom: 9%; }
-    .dropmaxxer-drop .dmx-hud--safe { right: -1%; top: 7%; }
     .dropmaxxer-drop .dmx-label { padding: 5px 6px; }
     .dropmaxxer-drop .dmx-label b { font-size: 7px; }
     .dropmaxxer-drop .dmx-label span { font-size: 7px; }
@@ -480,14 +439,12 @@ const heroTimings = { fastest: '46.7', safe: '48.7' };
     .dropmaxxer-drop .dmx-signal,
     .dropmaxxer-drop .dmx-map-surface__scan,
     .dropmaxxer-drop .dmx-route--bus,
-    .dropmaxxer-drop .dmx-route--safe-glide,
     .dropmaxxer-drop .dmx-map-point--jump,
     .dropmaxxer-drop .dmx-map-point--target,
     .dropmaxxer-drop .dmx-traveller { animation: none !important; }
     .dropmaxxer-drop .dmx-map-surface__scan { display: none; }
     .dropmaxxer-drop .dmx-bus { animation: none !important; left: var(--dmx-bus-start-x); top: var(--dmx-bus-start-y); opacity: 0.9; }
     .dropmaxxer-drop .dmx-traveller--fast { left: var(--dmx-cut-x); top: var(--dmx-cut-y); opacity: 1; }
-    .dropmaxxer-drop .dmx-traveller--safe { left: var(--dmx-target-x); top: var(--dmx-target-y); opacity: 0.42; }
     .dropmaxxer-drop .dmx-route-button, .dropmaxxer-drop .dmx-hud, .dropmaxxer-drop .dmx-label, .dropmaxxer-drop .dmx-route { transition: none; }
   }
 </style>
@@ -513,17 +470,5 @@ const heroTimings = { fastest: '46.7', safe: '48.7' };
     });
     stage.addEventListener('pointerleave', resetTilt);
     resetTilt();
-
-    root.querySelectorAll<HTMLButtonElement>('[data-dmx-route]').forEach((button) => {
-      button.addEventListener('click', () => {
-        const route = button.dataset.dmxRoute;
-        if (route !== 'fast' && route !== 'safe') return;
-        root.dataset.route = route;
-        root.querySelectorAll<HTMLButtonElement>('[data-dmx-route]').forEach((candidate) => {
-          candidate.classList.toggle('is-active', candidate === button);
-          candidate.setAttribute('aria-pressed', String(candidate === button));
-        });
-      });
-    });
   })();
 </script>
