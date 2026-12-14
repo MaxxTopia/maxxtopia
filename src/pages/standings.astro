@@ -787,7 +787,7 @@ const standingsApi = '/api';
                 <span>Event desk region</span>
                 <select id="sp-region" aria-label="Filter live, upcoming, and recently completed tournaments by region">
                   <option value="ALL">All regions</option>
-                  <option value="NAC">NA Central (NAC)</option>
+                  <option value="NAE">NA East (NAE)</option>
                   <option value="NAW">NA West (NAW)</option>
                   <option value="EU">Europe (EU)</option>
                   <option value="BR">Brazil (BR)</option>
@@ -933,10 +933,11 @@ const standingsApi = '/api';
 
 <script define:vars={{ standingsApi }}>
   const API = standingsApi;
-  const REGIONS = new Set(['ALL', 'NAC', 'NAW', 'EU', 'BR', 'ASIA', 'OCE', 'ME']);
+  const REGIONS = new Set(['ALL', 'NAE', 'NAW', 'EU', 'BR', 'ASIA', 'OCE', 'ME']);
+  const LEGACY_REGION_ALIASES = Object.freeze({ NAC: 'NAE' });
   const REGION_LABELS = {
     ALL: 'All regions',
-    NAC: 'NA Central (NAC)',
+    NAE: 'NA East (NAE)',
     NAW: 'NA West (NAW)',
     EU: 'Europe (EU)',
     BR: 'Brazil (BR)',
@@ -944,6 +945,10 @@ const standingsApi = '/api';
     OCE: 'Oceania (OCE)',
     ME: 'Middle East (ME)',
   };
+  function canonicalRegionCode(value) {
+    const code = String(value || '').trim().toUpperCase();
+    return LEGACY_REGION_ALIASES[code] || code;
+  }
   const $ = (id) => document.getElementById(id);
   const state = {
     region: 'ALL',
@@ -1174,9 +1179,9 @@ const standingsApi = '/api';
   }
 
   function regionCode(item = {}) {
-    const explicit = String(item.region || '').trim().toUpperCase();
-    const suffix = String(item.windowId || '').match(/_(NAC|NAW|EU|BR|ASIA|OCE|ME)$/i)?.[1]?.toUpperCase();
-    return suffix || explicit || '';
+    const explicit = canonicalRegionCode(item.region);
+    const suffix = String(item.windowId || '').match(/_(NAC|NAE|NAW|EU|BR|ASIA|OCE|ME)$/i)?.[1]?.toUpperCase();
+    return canonicalRegionCode(suffix || explicit);
   }
 
   function regionLabel(value) {
@@ -1190,12 +1195,12 @@ const standingsApi = '/api';
 
     let raw = String(item.windowId || '').trim();
     if (!raw) return preferred || '';
-    raw = raw.replace(/^S\d+_/i, '').replace(/_(NAC|NAW|EU|BR|ASIA|OCE|ME)$/i, '');
+    raw = raw.replace(/^S\d+_/i, '').replace(/_(NAC|NAE|NAW|EU|BR|ASIA|OCE|ME)$/i, '');
 
     const eventKey = String(item.eventId || '')
       .replace(/^epicgames_/i, '')
       .replace(/^S\d+_/i, '')
-      .replace(/_(NAC|NAW|EU|BR|ASIA|OCE|ME)$/i, '');
+      .replace(/_(NAC|NAE|NAW|EU|BR|ASIA|OCE|ME)$/i, '');
     if (eventKey && raw.toLowerCase().startsWith(eventKey.toLowerCase())) {
       raw = raw.slice(eventKey.length).replace(/^_/, '');
     }
@@ -2456,7 +2461,8 @@ const standingsApi = '/api';
   }
 
   $('sp-region').addEventListener('change', (event) => {
-    state.region = REGIONS.has(event.target.value) ? event.target.value : 'ALL';
+    const selectedRegion = canonicalRegionCode(event.target.value);
+    state.region = REGIONS.has(selectedRegion) ? selectedRegion : 'ALL';
     state.eventId = '';
     state.windowId = '';
     state.cumulativeMode = false;
@@ -2547,7 +2553,7 @@ const standingsApi = '/api';
   });
 
   const params = new URLSearchParams(window.location.search);
-  const initialRegion = String(params.get('region') || 'ALL').toUpperCase();
+  const initialRegion = canonicalRegionCode(params.get('region') || 'ALL');
   state.region = REGIONS.has(initialRegion) ? initialRegion : 'ALL';
   state.eventId = params.get('eventId') || '';
   state.windowId = params.get('windowId') || '';
