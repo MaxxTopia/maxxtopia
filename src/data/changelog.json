@@ -1,5 +1,18 @@
 [
   {
+    "date": "2026-12-15",
+    "product": "Playlistmaxxing",
+    "productSlug": "playlistmaxxing",
+    "version": "Skip sections",
+    "title": "Playlistmaxxing lets you skip the parts you don't want.",
+    "body": "Timing now lets you mark one or more middle sections of a song to skip while keeping the original start and end timing. Preview the cuts, save them to the track, and carry the timing through playlists and shared codes.",
+    "items": [
+      "Add multiple skip ranges inside the Timing editor.",
+      "Preview cuts before saving them.",
+      "Keep saved timing through playlists and shared codes."
+    ]
+  },
+  {
     "date": "2026-12-09",
     "product": "AdBlock-Maxxer",
     "productSlug": "adblockmaxxer",
