@@ -1,5 +1,32 @@
 # Maxxtopia continuity addendum
 
+## Playlistmaxxing skip-sections update -- 2026-12-15
+
+- Added one newest-first `src/data/changelog.json` entry for Playlistmaxxing's
+  `Skip sections` timing feature. The approved title, body, and three bullets
+  describe multiple middle-section skip ranges, preview-before-save, and
+  timing persistence through playlists and shared codes.
+- Verification passed in isolated checkout
+  `C:\Users\Diggy\.codex\worktrees\playlistmaxxing-update-20261215\maxxtopia`:
+  JSON/schema checks, `git diff --check`, `npm ci`, and `npm run build` with
+  release-truth and sitemap checks. The generated `/updates`, `/updates.json`,
+  and RSS artifacts contained the approved entry.
+- Commit `c3c6e6e` was pushed to `origin/main`. GitHub Actions deployment
+  `49596117352` completed successfully, including the production build and
+  Cloudflare Pages deploy. Live `/updates/`, `/updates.json`, and `/rss.xml`
+  returned HTTP 200 and matched the exact approved copy.
+- The update was mirrored once through the Maxxbot API to `#updates` as
+  message `1582442515766968473`. The read-back matched the title, body,
+  bullets, product link, established Playlistmaxxing thumbnail, author/footer
+  format, and Discord's `SUPPRESS_NOTIFICATIONS` flag. No channel permissions,
+  reactions, mentions, DMs, or other update cards were changed.
+- The Playlistmaxxing feature itself remains live-verified from its existing
+  release state, with Diggy still owing the hard-refresh, YouTube/SoundCloud
+  cut, iPhone Brave + Tribit lock-screen, Discover Mix, and unattended queue
+  checks recorded in the Playlistmaxxing continuity note. Best next move:
+  run those user/device checks and keep the optional DJ-style crossfade
+  deferred until the cut behavior is accepted.
+
 ## Standings command center UX pass - 2026-10-29
 
 - Implemented the next standings UX pass in the isolated worktree
