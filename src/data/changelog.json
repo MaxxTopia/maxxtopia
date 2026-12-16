@@ -1,5 +1,18 @@
 [
   {
+    "date": "2026-12-16",
+    "product": "AdBlock-Maxxer",
+    "productSlug": "adblockmaxxer",
+    "version": "v1.6.44",
+    "title": "AdBlock-Maxxer recovers Twitch playback through midrolls.",
+    "body": "Twitch live recovery now rejects the ad-laden fallback that can hang on a black spinner and safely demotes a stalled fallback once per ad break before rebuilding playback; YouTube Live gap recovery and Twitch VOD ad blocking continue alongside it.",
+    "items": [
+      "Avoids the ad-laden Twitch fallback most likely to stall midroll playback.",
+      "Demotes one stalled fallback and rebuilds playback once per ad break.",
+      "Keeps YouTube Live recovery and Twitch VOD ad blocking in the release."
+    ]
+  },
+  {
     "date": "2026-12-15",
     "product": "AdBlock-Maxxer",
     "productSlug": "adblockmaxxer",
