@@ -1,6 +1,19 @@
 [
   {
     "date": "2026-12-15",
+    "product": "AdBlock-Maxxer",
+    "productSlug": "adblockmaxxer",
+    "version": "v1.6.43",
+    "title": "AdBlock-Maxxer blocks Twitch's current VOD ad path.",
+    "body": "Twitch VODs that use the current archive ad-decision route no longer pass that request through to the native player, so the ad creative cannot replace playback; strict live recovery remains on the maintained lower-quality fallback path.",
+    "items": [
+      "Blocks Twitch's current archive ad-decision endpoint before playback sees it.",
+      "Covers both the current VOD route and the legacy endpoint form.",
+      "Keeps live-channel recovery and lower-quality fallback safeguards intact."
+    ]
+  },
+  {
+    "date": "2026-12-15",
     "product": "Playlistmaxxing",
     "productSlug": "playlistmaxxing",
     "version": "Skip sections",
