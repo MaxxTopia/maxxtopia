@@ -812,7 +812,7 @@ export const products: Product[] = [
       },
       {
         title: 'Twitch ads gone. Quality comes back.',
-        body: 'Twitch live midrolls and VOD ad decisions stay ad-free — AdBlock-Maxxer blocks the current VOD ad-decision route before it can replace the player, prefers a lower-quality fallback with picture and sound for live recovery, and safely demotes a stalled fallback once before rebuilding playback. It avoids handing Twitch an ad-marked feed or parking you on a black "Blocking ads" loader. Optional quality lock also stops Twitch\'s auto-quality from downgrading you the rest of the time.',
+        body: 'Twitch live midrolls and VOD ad decisions stay ad-free — AdBlock-Maxxer blocks the current VOD ad-decision route before it can replace the player, retires the picture-by-picture fallback that can expose a valid manifest without delivering media, and keeps the visible autoplay fallback with picture and sound. It avoids handing Twitch an ad-marked feed or parking you on a black "Blocking ads" loader. Optional quality lock also stops Twitch\'s auto-quality from downgrading you the rest of the time.',
       },
       {
         title: "YouTube that doesn't freeze.",
@@ -855,7 +855,7 @@ export const products: Product[] = [
       {
         eyebrow: '02 · The Quality',
         headline: 'Twitch ads gone. The quality comes back.',
-        body: 'Most Twitch blockers "work" by quietly leaving you on a low-res ad-free feed — you lose the ad and the quality. AdBlockMaxxer blocks Twitch\'s current VOD ad-decision request before playback sees it, then uses the lower-quality fallback only during live ad breaks, strips fresh recovery segments, and demotes a stalled fallback once before rebuilding playback. It keeps showing picture and sound instead of waiting on a black loading screen or intentionally allowing the ad-marked feed, then restores source quality when recovery is stable. An optional quality lock keeps Twitch\'s auto-quality from downgrading you the rest of the time.',
+        body: 'Most Twitch blockers "work" by quietly leaving you on a low-res ad-free feed — you lose the ad and the quality. AdBlockMaxxer blocks Twitch\'s current VOD ad-decision request before playback sees it, then uses the visible autoplay fallback only during live ad breaks, retires picture-by-picture candidates that can stall without delivering media, strips fresh recovery segments, and demotes a stalled fallback once before rebuilding playback. It keeps showing picture and sound instead of waiting on a black loading screen or intentionally allowing the ad-marked feed, then restores source quality when recovery is stable. An optional quality lock keeps Twitch\'s auto-quality from downgrading you the rest of the time.',
         visual: {
           kind: 'bars',
           bars: [

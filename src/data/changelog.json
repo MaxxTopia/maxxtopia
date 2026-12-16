@@ -3,6 +3,19 @@
     "date": "2026-12-16",
     "product": "AdBlock-Maxxer",
     "productSlug": "adblockmaxxer",
+    "version": "v1.6.45",
+    "title": "AdBlock-Maxxer keeps Twitch midroll playback visible.",
+    "body": "Twitch live recovery now retires the picture-by-picture fallback that can expose a valid manifest without delivering media, keeping the visible autoplay fallback with picture and sound instead of an infinite midroll spinner; YouTube Live continuity and Twitch VOD ad blocking remain in the release.",
+    "items": [
+      "Retires the picture-by-picture fallback that can hang during a midroll.",
+      "Keeps the visible autoplay fallback with picture and sound.",
+      "Preserves YouTube Live recovery and Twitch VOD ad blocking."
+    ]
+  },
+  {
+    "date": "2026-12-16",
+    "product": "AdBlock-Maxxer",
+    "productSlug": "adblockmaxxer",
     "version": "v1.6.44",
     "title": "AdBlock-Maxxer recovers Twitch playback through midrolls.",
     "body": "Twitch live recovery now rejects the ad-laden fallback that can hang on a black spinner and safely demotes a stalled fallback once per ad break before rebuilding playback; YouTube Live gap recovery and Twitch VOD ad blocking continue alongside it.",
