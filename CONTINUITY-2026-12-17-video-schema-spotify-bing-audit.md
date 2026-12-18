@@ -38,21 +38,23 @@ worktree `C:\Users\Diggy\.codex\worktrees\seo-video-schema\maxxtopia`.
 
 - The canonical checkout `C:\Users\Diggy\projects\maxxtopia` was not edited.
 - No worker deploy or credential change is in scope.
-- The source repair and this note are staged for a focused push to `main`.
-- After the push, GitHub Actions must finish the Cloudflare Pages deployment
-  before the site can be called live.
+- Commit `1dd68a8` was pushed to `origin/main` as the focused repair.
+- GitHub Actions run `50228655044` completed successfully in 46 seconds,
+  including the Cloudflare Pages production deploy.
+- Live checks returned HTTP 200 for the homepage, Snipemaxxer, the three dated
+  video routes, `robots.txt`, and `sitemap.xml`.
+- Live JSON-LD now has zero `VideoObject` blocks on Snipemaxxer and one complete
+  block with `uploadDate` on each of Optimizationmaxxing, Discordmaxxer, and
+  Streammaxxing.
 
-## Remaining verification
+## Remaining follow-up
 
-- Confirm the matching GitHub Actions deploy succeeds.
-- Recheck `https://maxxtopia.com/snipemaxxer/` and the other video routes for
-  HTTP 200 and the expected JSON-LD.
 - Request Google Search Console validation after the live fix is confirmed.
 - Do not add a Snipemaxxer `uploadDate` until an independently verified
   publication timestamp exists.
 
 ## Best next action
 
-Push the two intended files to `origin/main`, watch the Pages workflow, then
-perform the live route and JSON-LD checks and report build, push, deployment,
-and verified-live states separately.
+Use Google Search Console's validation action for the affected video issue;
+Google's recrawl and validation may take time. Keep Bing Crawl Control at
+Default unless measured site-load evidence supports a change.
