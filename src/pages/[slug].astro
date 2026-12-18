@@ -456,13 +456,14 @@ const softwareSchema = {
 const ogImage = `/og/${product.slug}.png`;
 
 // VideoObject JSON-LD — lets Google surface the demo in video rich results.
-// Only products with a demoVideo get one; uploadDate borrows the matching
-// release date so the timestamp is honest rather than fabricated.
+// Google requires uploadDate for this markup. Only emit the object when the
+// matching release record contains a verified date; omitting incomplete
+// markup is safer than inventing a publication timestamp.
 const firstVideo = product.demoVideo
   ? (Array.isArray(product.demoVideo) ? product.demoVideo[0] : product.demoVideo)
   : undefined;
 const videoUploadDate = productRelease?.publishedAt ?? undefined;
-const videoSchema = firstVideo
+const videoSchema = firstVideo && videoUploadDate
   ? {
       '@context': 'https://schema.org',
       '@type': 'VideoObject',
@@ -470,7 +471,7 @@ const videoSchema = firstVideo
       description: product.description,
       thumbnailUrl: new URL(firstVideo.poster, Astro.site).href,
       contentUrl: new URL(firstVideo.src, Astro.site).href,
-      ...(videoUploadDate && { uploadDate: videoUploadDate }),
+      uploadDate: videoUploadDate,
       publisher: { '@type': 'Organization', name: 'Maxxtopia', url: 'https://maxxtopia.com' },
     }
   : null;
