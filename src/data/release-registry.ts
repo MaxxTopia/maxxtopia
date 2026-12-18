@@ -47,10 +47,10 @@ export const releaseRegistry = {
   },
 
   adblockmaxxer: {
-    version: '1.6.45',
-    installerUrl: 'https://dl.maxxtopia.com/adblockmaxxer-chrome-v1.6.45.zip?v=1.6.45',
+    version: '1.6.48',
+    installerUrl: 'https://dl.maxxtopia.com/adblockmaxxer-chrome-v1.6.48.zip?v=1.6.48',
     releasePageUrl: null,
-    publishedAt: '2026-12-16T19:37:00Z',
+    publishedAt: '2026-12-17T23:59:27Z',
     source: 'public-manifest',
   },
 

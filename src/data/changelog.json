@@ -1,5 +1,18 @@
 [
   {
+    "date": "2026-12-17",
+    "product": "AdBlock-Maxxer",
+    "productSlug": "adblockmaxxer",
+    "version": "v1.6.48",
+    "title": "AdBlock-Maxxer closes Twitch's native VOD ad gap.",
+    "body": "Twitch VOD playback now blocks the native GraphQL VAST request that could still inject a commercial after the older ad-decision route was stopped, while Performance Mode keeps its URL exclusions.",
+    "items": [
+      "Blocks Twitch's current native VOD GraphQL ad request.",
+      "Covers both fetch and XHR paths without changing live playback requests.",
+      "Keeps Performance Mode exclusions for playback URLs intact."
+    ]
+  },
+  {
     "date": "2026-12-16",
     "product": "AdBlock-Maxxer",
     "productSlug": "adblockmaxxer",
