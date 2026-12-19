@@ -1,5 +1,18 @@
 [
   {
+    "date": "2026-12-19",
+    "product": "AdBlock-Maxxer",
+    "productSlug": "adblockmaxxer",
+    "version": "v1.6.49",
+    "title": "AdBlock-Maxxer keeps Twitch autoplay visible through midrolls.",
+    "body": "Twitch live recovery now keeps its recent autoplay fallback available while midroll ads are stripped, preventing the empty-playlist black screen and infinite loading state; the updated upstream recovery script carries that rule forward.",
+    "items": [
+      "Keeps the visible autoplay fallback when every backup is ad-laden.",
+      "Avoids returning an empty playlist that leaves Twitch spinning forever.",
+      "Carries the recovery guard through the latest Twitch VAFT refresh."
+    ]
+  },
+  {
     "date": "2026-12-17",
     "product": "AdBlock-Maxxer",
     "productSlug": "adblockmaxxer",
