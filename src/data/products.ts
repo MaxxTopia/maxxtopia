@@ -1280,7 +1280,7 @@ export const products: Product[] = [
       mobileUrl: 'https://mobile.maxxtopia.com/',
     },
     glyph: '⌖',
-    logo: '/logos/snipemaxxer.svg',
+    logo: '/logos/snipemaxxer-brand.svg',
     accentHex: '#ffb547',
     updateAccentHex: '#ff3f69',
     accent2Hex: '#ff6472',
