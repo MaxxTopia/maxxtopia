@@ -1,5 +1,18 @@
 [
   {
+    "date": "2026-12-20",
+    "product": "AdBlock-Maxxer",
+    "productSlug": "adblockmaxxer",
+    "version": "v1.6.50",
+    "title": "AdBlock-Maxxer keeps Twitch VODs and live streams in the ad-free path.",
+    "body": "Twitch playlist handling now covers replay masters and untracked live variants, keeping VOD ads out while preserving live recovery and the visible fallback that prevents black infinite-loading screens.",
+    "items": [
+      "Runs replay-master VOD variants through the ad-free playlist path.",
+      "Registers untracked live variants with normal recovery state.",
+      "Preserves Performance Mode URL exclusions."
+    ]
+  },
+  {
     "date": "2026-12-19",
     "product": "AdBlock-Maxxer",
     "productSlug": "adblockmaxxer",
