@@ -876,7 +876,7 @@ const standingsApi = '/api';
             <span class="sp-board-trust sp-board-trust--waiting" id="sp-board-trust">Waiting for provider data</span>
           </div>
           <div class="sp-board-head" aria-hidden="true">
-            <span>Move</span><span>Competitor</span><span>Points</span><span>Wins</span><span>Prize</span><span>Next target</span>
+            <span># Rank</span><span>Participant</span><span>Points</span><span>Elims</span><span>Wins</span><span>Prize</span><span>Next target</span>
           </div>
           <div class="sp-rows" id="sp-rows"></div>
           <div class="sp-empty" id="sp-empty">
@@ -1856,6 +1856,8 @@ const standingsApi = '/api';
       article.className = `sp-row ${rankClass} ${movement ? (delta > 0 ? 'sp-row--up' : 'sp-row--down') : 'sp-row--steady'}`;
       article.style.setProperty('--row-delay', `${Math.min(index, 9) * 55}ms`);
 
+      const rankCell = document.createElement('div');
+      rankCell.className = 'sp-rank-cell';
       const move = document.createElement('div');
       move.className = 'sp-movement';
       move.setAttribute('aria-label', movement ? `${Math.abs(delta)} place${Math.abs(delta) === 1 ? '' : 's'} ${delta > 0 ? 'up' : 'down'}` : 'No movement');
@@ -1864,15 +1866,19 @@ const standingsApi = '/api';
       } else {
         move.innerHTML = '<span class="sp-movement-blank" aria-hidden="true"></span>';
       }
-
-      const identity = document.createElement('div');
-      identity.className = 'sp-player';
       const rankBadge = document.createElement('span');
       rankBadge.className = 'sp-rank';
       rankBadge.textContent = `#${rank}`;
+      rankCell.append(move, rankBadge);
+
+      const identity = document.createElement('div');
+      identity.className = 'sp-player';
+      const identityCopy = document.createElement('span');
+      identityCopy.className = 'sp-player-copy';
       const name = document.createElement('strong');
       name.textContent = row.name || 'Player unavailable';
-      identity.append(rankBadge, name);
+      identityCopy.append(name);
+      identity.append(identityCopy);
 
       const points = document.createElement('div');
       points.className = 'sp-points';
@@ -1881,6 +1887,8 @@ const standingsApi = '/api';
       const pointsLabel = document.createElement('span');
       pointsLabel.textContent = 'PTS';
       points.append(pointsValue, pointsLabel);
+
+      const eliminations = createEliminationsCell(row);
 
       const math = document.createElement('div');
       math.className = 'sp-math';
@@ -1894,7 +1902,7 @@ const standingsApi = '/api';
       last.title = lastKnown ? `${formatSigned(row.lastGamePoints)} points scored in the last game` : 'Last-game points unavailable';
       math.append(gap, last);
 
-      article.append(move, identity, points, math);
+      article.append(rankCell, identity, points, eliminations, math);
       container.append(article);
     });
   }
@@ -1903,6 +1911,37 @@ const standingsApi = '/api';
     if (value === null || value === undefined || value === '') return '—';
     const number = Number(value);
     return Number.isFinite(number) ? number.toLocaleString('en-US') : '—';
+  }
+
+  function eliminationsForRow(row = {}) {
+    const sources = [
+      row,
+      row.stats,
+      row.statistics,
+      row.performance,
+      row.totals,
+    ].filter((source) => source && typeof source === 'object' && !Array.isArray(source));
+    const fields = ['eliminations', 'elims', 'kills', 'eliminationCount', 'killCount', 'elimination_count', 'kill_count'];
+    for (const source of sources) {
+      for (const field of fields) {
+        const candidate = source[field];
+        if (candidate === null || candidate === undefined || candidate === '') continue;
+        const value = Number(candidate);
+        if (Number.isFinite(value) && value >= 0) return value;
+      }
+    }
+    return null;
+  }
+
+  function createEliminationsCell(row = {}) {
+    const value = eliminationsForRow(row);
+    const cell = document.createElement('div');
+    cell.className = 'sp-elims' + (value === null ? ' sp-elims--missing' : '');
+    const number = document.createElement('strong');
+    number.textContent = formatNullableNumber(value);
+    cell.append(number);
+    cell.setAttribute('aria-label', value === null ? 'Eliminations unavailable from provider' : `${formatNullableNumber(value)} eliminations`);
+    return cell;
   }
 
   function formatPrize(value, currency = 'USD') {
@@ -2135,6 +2174,8 @@ const standingsApi = '/api';
       article.style.setProperty('--row-delay', Math.min(index, 9) * 48 + 'ms');
       article.dataset.rank = String(rank);
 
+      const rankCell = document.createElement('div');
+      rankCell.className = 'sp-rank-cell';
       const move = document.createElement('div');
       move.className = 'sp-movement';
       move.setAttribute('aria-label', movement ? Math.abs(delta) + ' place' + (Math.abs(delta) === 1 ? '' : 's') + ' ' + (delta > 0 ? 'up' : 'down') : 'No movement');
@@ -2142,11 +2183,13 @@ const standingsApi = '/api';
         ? '<span class="sp-movement-arrow" aria-hidden="true">' + (delta > 0 ? '↑' : '↓') + '</span><strong>' + Math.abs(delta) + '</strong>'
         : '<span class="sp-movement-blank" aria-hidden="true"></span>';
 
-      const identity = document.createElement('div');
-      identity.className = 'sp-player';
       const rankBadgeElement = document.createElement('span');
       rankBadgeElement.className = 'sp-rank';
       rankBadgeElement.innerHTML = rankBadge(rank);
+      rankCell.append(move, rankBadgeElement);
+
+      const identity = document.createElement('div');
+      identity.className = 'sp-player';
       const identityCopy = document.createElement('span');
       identityCopy.className = 'sp-player-copy';
       const name = document.createElement('strong');
@@ -2156,7 +2199,7 @@ const standingsApi = '/api';
       const region = regionCode({ region: row.region, windowId: row.windowId }) || (selected && regionCode(selected)) || (state.region !== 'ALL' ? state.region : '');
       meta.textContent = region ? regionLabel(region) + ' · ' + formatNullableNumber(row.games) + ' games' : formatNullableNumber(row.games) + ' games';
       identityCopy.append(name, meta);
-      identity.append(rankBadgeElement, identityCopy);
+      identity.append(identityCopy);
 
       const points = document.createElement('div');
       points.className = 'sp-points';
@@ -2171,6 +2214,8 @@ const standingsApi = '/api';
       const pointsLabel = document.createElement('span');
       pointsLabel.textContent = 'PTS';
       points.append(pointsValue, pointsLabel);
+
+      const eliminations = createEliminationsCell(row);
 
       const wins = document.createElement('div');
       wins.className = 'sp-wins';
@@ -2226,7 +2271,7 @@ const standingsApi = '/api';
         math.append(gap, last);
       }
 
-      article.append(move, identity, points, wins, prize, math);
+      article.append(rankCell, identity, points, eliminations, wins, prize, math);
       container.append(article);
       nextRows.set(rowKey, { points: currentPoints });
     });
@@ -5004,5 +5049,255 @@ const standingsApi = '/api';
       flex: 1 0 100%;
       margin-left: 29px;
     }
+  }
+</style>
+
+<style is="global">
+  /* Compact Finals table: dense enough for a caster's scan, still unmistakably Maxxtopia. */
+  .standings-page:not(.sp-overlay-mode) .sp-hero {
+    max-width: 1040px;
+    padding: 42px 0 28px;
+    margin-bottom: 18px;
+  }
+
+  .standings-page:not(.sp-overlay-mode) .sp-title-row h1 {
+    font-size: clamp(48px, 7vw, 92px);
+    line-height: .84;
+  }
+
+  .standings-page:not(.sp-overlay-mode) .sp-intro {
+    max-width: 620px;
+    margin-top: 16px;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .standings-page:not(.sp-overlay-mode) .sp-hero-chip {
+    min-width: 158px;
+    padding: 12px 14px 11px;
+  }
+
+  .standings-page:not(.sp-overlay-mode) .sp-stage-topline {
+    padding: 20px 26px 16px;
+  }
+
+  .standings-page:not(.sp-overlay-mode) .sp-stage h2 {
+    font-size: clamp(23px, 2.5vw, 30px);
+  }
+
+  .standings-page .sp-rank-cell {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .standings-page .sp-rank-cell .sp-movement {
+    display: flex;
+    width: 22px;
+    min-width: 22px;
+    flex: 0 0 22px;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+  }
+
+  .standings-page .sp-rank-cell .sp-rank {
+    flex: 0 0 auto;
+  }
+
+  .standings-page:not(.sp-overlay-mode) .sp-board-head > *,
+  .standings-page:not(.sp-overlay-mode) .sp-row > * {
+    min-width: 0;
+  }
+
+  .standings-page .sp-elims {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .standings-page .sp-elims strong {
+    color: #dceeff;
+    font: 600 13px var(--font-mono);
+  }
+
+  .standings-page .sp-elims--missing {
+    opacity: .72;
+  }
+
+  .standings-page:not(.sp-overlay-mode) .sp-game-breakdown-button {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  @media (min-width: 821px) {
+    .standings-page:not(.sp-overlay-mode) .sp-board {
+      padding: 0 26px 24px;
+    }
+
+    .standings-page:not(.sp-overlay-mode) .sp-board-head,
+    .standings-page:not(.sp-overlay-mode) .sp-row {
+      grid-template-columns: 88px minmax(200px, 1.45fr) 94px 76px 70px 124px minmax(150px, .9fr);
+      gap: 10px;
+    }
+
+    .standings-page:not(.sp-overlay-mode) .sp-board-head {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      padding: 14px 14px 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, .11);
+      background: #0d1325;
+      font-size: 10px;
+      letter-spacing: .08em;
+    }
+
+    .standings-page:not(.sp-overlay-mode) .sp-row {
+      min-height: 66px;
+      padding: 8px 14px;
+      border-radius: 5px;
+      background: #111b2b;
+      box-shadow: inset 3px 0 #2aacc9, 0 5px 14px rgba(0, 0, 0, .2);
+    }
+
+    .standings-page:not(.sp-overlay-mode) .sp-row--standard:nth-child(even) {
+      background: #0d1725;
+    }
+
+    .standings-page:not(.sp-overlay-mode) .sp-row--rank-1,
+    .standings-page:not(.sp-overlay-mode) .sp-row--rank-2,
+    .standings-page:not(.sp-overlay-mode) .sp-row--rank-3 {
+      min-height: 70px;
+    }
+
+    .standings-page:not(.sp-overlay-mode) .sp-rank {
+      width: 36px;
+      min-width: 36px;
+      height: 25px;
+    }
+
+    .standings-page:not(.sp-overlay-mode) .sp-player {
+      gap: 8px;
+    }
+
+    .standings-page:not(.sp-overlay-mode) .sp-player-copy {
+      padding: 3px 8px 3px 9px;
+      border-left-width: 2px;
+      border-radius: 2px;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .standings-page:not(.sp-overlay-mode) .sp-player strong {
+      font-size: 14px;
+      letter-spacing: -.01em;
+    }
+
+    .standings-page:not(.sp-overlay-mode) .sp-player-copy small {
+      font-size: 10px;
+    }
+
+    .standings-page:not(.sp-overlay-mode) .sp-points strong {
+      font-size: 18px;
+    }
+
+    .standings-page:not(.sp-overlay-mode) .sp-wins strong,
+    .standings-page:not(.sp-overlay-mode) .sp-prize strong {
+      font-size: 13px;
+    }
+
+    .standings-page:not(.sp-overlay-mode) .sp-points span,
+    .standings-page:not(.sp-overlay-mode) .sp-wins span,
+    .standings-page:not(.sp-overlay-mode) .sp-prize span {
+      font-size: 7px;
+    }
+
+    .standings-page:not(.sp-overlay-mode) .sp-math {
+      gap: 4px;
+    }
+
+    .standings-page:not(.sp-overlay-mode) .sp-gap {
+      font-size: 10px;
+    }
+
+    .standings-page:not(.sp-overlay-mode) .sp-game-breakdown-button {
+      min-height: 24px;
+      padding: 5px 7px;
+      font-size: 9px;
+    }
+  }
+
+  @media (min-width: 821px) and (max-width: 1100px) {
+    .standings-page:not(.sp-overlay-mode) .sp-board-head,
+    .standings-page:not(.sp-overlay-mode) .sp-row {
+      grid-template-columns: 72px minmax(145px, 1.45fr) 82px 64px 58px 108px minmax(120px, .9fr);
+      gap: 7px;
+    }
+
+    .standings-page:not(.sp-overlay-mode) .sp-game-breakdown-button {
+      padding-inline: 5px;
+      font-size: 8px;
+    }
+  }
+
+  @media (max-width: 820px) {
+    .standings-page:not(.sp-overlay-mode) .sp-hero {
+      padding: 28px 0 20px;
+      margin-bottom: 12px;
+    }
+
+    .standings-page:not(.sp-overlay-mode) .sp-row {
+      grid-template-columns: 48px minmax(0, 1fr) 78px 62px;
+      grid-template-areas: 'move player points elims' 'move math math math';
+    }
+
+    .standings-page:not(.sp-overlay-mode) .sp-rank-cell {
+      grid-area: move;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .standings-page:not(.sp-overlay-mode) .sp-rank-cell .sp-movement {
+      width: auto;
+      min-width: 0;
+      flex-basis: auto;
+      min-height: 14px;
+    }
+
+    .standings-page:not(.sp-overlay-mode) .sp-elims {
+      grid-area: elims;
+      align-self: center;
+    }
+
+  }
+
+  @media (max-width: 520px) {
+    .standings-page:not(.sp-overlay-mode) .sp-row {
+      grid-template-columns: 42px minmax(0, 1fr) 62px 54px;
+      gap: 0 7px;
+      padding-left: 9px;
+      padding-right: 9px;
+    }
+
+    .standings-page:not(.sp-overlay-mode) .sp-elims strong {
+      font-size: 12px;
+    }
+  }
+
+  .standings-page.sp-overlay-mode .sp-rank-cell {
+    grid-area: move;
+  }
+
+  .standings-page.sp-overlay-mode .sp-elims {
+    display: none;
+  }
+
+  .standings-page.sp-overlay-mode .sp-rank-cell .sp-movement {
+    display: none;
   }
 </style>
