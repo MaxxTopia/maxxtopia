@@ -32,16 +32,19 @@ Improve the finals standings presentation after comparing Maxxtopia with a third
 
 ## Release state
 
-- The intended source and continuity note are staged for the authorized production release; the unrelated `_IF-YOU-LOSE-CLAUDE.txt` file remains untracked and is excluded.
-- Production push and deployment verification are still pending at this checkpoint.
+- Source commit `a824535` is committed and pushed to `origin/main`.
+- GitHub Actions run `51189721321` completed successfully; Cloudflare Pages deployed the commit.
+- `https://maxxtopia.com/`, `/snipemaxxer`, and `/standings/?mode=finals&region=ALL&limit=100` returned successfully with the expected security headers (the `/snipemaxxer` check redirected 308 to its trailing-slash URL).
+- The live standings browser route loaded the shipped `Elims` header and number-only elimination-cell logic; old skull/`ELIMS` classes were absent. The live provider returned no tournament schedule during this check, so no production player rows were available for a row-level visual count check.
+- The unrelated `_IF-YOU-LOSE-CLAUDE.txt` file remains untracked and was excluded from the release.
 - This work was done in the isolated standings worktree; the dirty canonical checkout was not changed.
 - The local fixture proves layout and interaction only. It is not production-provider or live-site proof, and the new column will remain a dash on a live payload that does not expose elimination counts.
 
 ## Unfinished and user-owed checks
 
-- The public deployment and live `/standings/` route still need post-deploy verification.
-- If no current production finals payload is available, live visual proof can confirm route/assets/DOM availability but cannot confirm a provider-returned elimination count for a specific event.
+- No code or deployment checks remain open for this release.
+- A future real finals payload can provide the remaining row-level proof that provider-returned elimination counts render as numbers; this is a provider-availability limitation, not a deployment failure.
 
 ## Best next step
 
-Commit the staged intended files, push the current release to `origin/main`, monitor the Pages workflow, and verify the public route and headers.
+When a real finals payload is available, spot-check one row and its `View game pts` modal on the live route; otherwise leave this release as-is.
