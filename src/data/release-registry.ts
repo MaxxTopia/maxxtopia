@@ -19,6 +19,14 @@ export type ReleaseRecord = {
   releasePageUrl: string | null;
   publishedAt: string | null;
   source: 'release-ci' | 'public-manifest' | 'public-site' | 'web';
+  desktopBeta?: DesktopBetaRelease;
+};
+
+export type DesktopBetaRelease = {
+  version: string;
+  installerUrl: string;
+  releasePageUrl: string;
+  manifestUrl: string;
 };
 
 type SyncedRelease = Pick<ReleaseRecord, 'version' | 'installerUrl' | 'releasePageUrl' | 'publishedAt'>;
@@ -44,6 +52,12 @@ export const releaseRegistry = {
     releasePageUrl: null,
     publishedAt: null,
     source: 'public-site',
+    desktopBeta: {
+      version: '0.1.0',
+      installerUrl: 'https://github.com/dtman-gif/viewmaxxing/releases/download/v0.1.0/Viewmaxxing_0.1.0_x64-setup.exe',
+      releasePageUrl: 'https://github.com/dtman-gif/viewmaxxing/releases/tag/v0.1.0',
+      manifestUrl: 'https://github.com/dtman-gif/viewmaxxing/releases/latest/download/latest.json',
+    },
   },
 
   adblockmaxxer: {
