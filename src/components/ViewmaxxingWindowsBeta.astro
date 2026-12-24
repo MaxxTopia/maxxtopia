@@ -1,0 +1,340 @@
+---
+import type { DesktopBetaRelease } from '../data/release-registry';
+
+interface Props {
+  release: DesktopBetaRelease;
+}
+
+const { release } = Astro.props;
+const version = `v${release.version.replace(/^v/i, '')}`;
+---
+
+<section
+  id="viewmaxxing-windows-beta"
+  class="vm-windows-beta"
+  data-vm-windows-beta
+  hidden
+  aria-labelledby="viewmaxxing-windows-beta-title"
+>
+  <div class="vm-windows-beta__glow vm-windows-beta__glow--one" aria-hidden="true"></div>
+  <div class="vm-windows-beta__glow vm-windows-beta__glow--two" aria-hidden="true"></div>
+
+  <div class="vm-windows-beta__inner">
+    <div class="vm-windows-beta__eyebrow">
+      <span class="vm-windows-beta__pulse" aria-hidden="true"></span>
+      Windows desktop app
+      <span class="vm-windows-beta__badge">Beta</span>
+    </div>
+
+    <div class="vm-windows-beta__grid">
+      <div class="vm-windows-beta__copy">
+        <h2 id="viewmaxxing-windows-beta-title">The native player, on your PC.</h2>
+        <p>
+          A focused Windows build with a local relay, resume persistence, and signed update checks.
+          Keep the browser beta as a fallback while the desktop canary matures.
+        </p>
+        <div class="vm-windows-beta__facts" aria-label="Windows beta details">
+          <span>Windows 10 / 11</span>
+          <span>64-bit</span>
+          <span>Free</span>
+        </div>
+      </div>
+
+      <div class="vm-windows-beta__card">
+        <div class="vm-windows-beta__card-head">
+          <img src="/logos/viewmaxxing-icon.png" alt="" width="44" height="44" />
+          <div>
+            <strong>Viewmaxxing Desktop</strong>
+            <span>{version} · NSIS installer</span>
+          </div>
+        </div>
+
+        <a
+          class="vm-windows-beta__download"
+          href={release.installerUrl}
+          target="_blank"
+          rel="noopener"
+          download
+        >
+          Download Windows beta
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14" /></svg>
+        </a>
+
+        <a class="vm-windows-beta__release" href={release.releasePageUrl} target="_blank" rel="noopener">
+          View release notes and checksums <span aria-hidden="true">↗</span>
+        </a>
+
+        <p class="vm-windows-beta__warning">
+          This early installer is unsigned, so Windows SmartScreen may say <strong>Unknown publisher</strong>.
+          Only continue when the file came from the official release page: <strong>More info → Run anyway</strong>.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector('[data-vm-windows-beta]');
+    if (!root) return;
+    const isTauri = Boolean(window.__TAURI_INTERNALS__)
+      || window.location.protocol === 'tauri:'
+      || window.location.hostname === 'tauri.localhost';
+    if (!isTauri) root.removeAttribute('hidden');
+  })();
+</script>
+
+<style is:global>
+  .vm-windows-beta {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-top: 1px solid rgba(16, 185, 129, 0.24);
+    border-bottom: 1px solid rgba(16, 185, 129, 0.24);
+    background:
+      radial-gradient(90% 130% at 8% 0%, rgba(16, 185, 129, 0.12), transparent 58%),
+      linear-gradient(120deg, rgba(12, 31, 28, 0.78), rgba(10, 8, 23, 0.94) 58%, rgba(19, 11, 37, 0.94));
+  }
+
+  .vm-windows-beta[hidden] {
+    display: none;
+  }
+
+  .vm-windows-beta__inner {
+    position: relative;
+    z-index: 1;
+    padding: clamp(28px, 5vw, 54px) clamp(20px, 5vw, 58px);
+  }
+
+  .vm-windows-beta__glow {
+    position: absolute;
+    width: 360px;
+    height: 360px;
+    border-radius: 50%;
+    filter: blur(10px);
+    pointer-events: none;
+  }
+
+  .vm-windows-beta__glow--one {
+    top: -240px;
+    left: 12%;
+    background: rgba(52, 230, 168, 0.12);
+  }
+
+  .vm-windows-beta__glow--two {
+    right: -170px;
+    bottom: -250px;
+    background: rgba(226, 91, 255, 0.13);
+  }
+
+  .vm-windows-beta__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #9fb8ae;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .vm-windows-beta__pulse {
+    width: 7px;
+    height: 7px;
+    flex: none;
+    border-radius: 50%;
+    background: #34e6a8;
+    box-shadow: 0 0 13px rgba(52, 230, 168, 0.85);
+  }
+
+  .vm-windows-beta__badge {
+    padding: 4px 8px;
+    border: 1px solid rgba(52, 230, 168, 0.34);
+    border-radius: 999px;
+    color: #d9fff1;
+    background: rgba(16, 185, 129, 0.13);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+  }
+
+  .vm-windows-beta__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(310px, 390px);
+    gap: clamp(28px, 6vw, 76px);
+    align-items: center;
+    margin-top: 22px;
+  }
+
+  .vm-windows-beta__copy h2 {
+    max-width: 12ch;
+    margin: 0;
+    color: #f5fffb;
+    font-size: clamp(30px, 4.3vw, 54px);
+    font-weight: 850;
+    letter-spacing: -0.045em;
+    line-height: 0.99;
+  }
+
+  .vm-windows-beta__copy p {
+    max-width: 55ch;
+    margin: 17px 0 0;
+    color: #b8cfc6;
+    font-size: 15.5px;
+    line-height: 1.58;
+  }
+
+  .vm-windows-beta__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin-top: 22px;
+    color: #7f9a90;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .vm-windows-beta__facts span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .vm-windows-beta__facts span::before {
+    width: 4px;
+    height: 4px;
+    content: '';
+    border-radius: 50%;
+    background: #34e6a8;
+  }
+
+  .vm-windows-beta__card {
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 18px;
+    background: rgba(7, 5, 16, 0.7);
+    box-shadow: 0 22px 70px rgba(0, 0, 0, 0.33), 0 0 0 1px rgba(52, 230, 168, 0.04) inset;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  .vm-windows-beta__card-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .vm-windows-beta__card-head img {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(16, 185, 129, 0.23);
+  }
+
+  .vm-windows-beta__card-head strong,
+  .vm-windows-beta__card-head span {
+    display: block;
+  }
+
+  .vm-windows-beta__card-head strong {
+    color: #eefaf5;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+  }
+
+  .vm-windows-beta__card-head span {
+    margin-top: 4px;
+    color: #82978f;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+  }
+
+  .vm-windows-beta__download {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+    padding: 13px 16px;
+    border-radius: 11px;
+    color: #03130d;
+    background: linear-gradient(120deg, #67f1bf, #10b981 68%, #0b7a5b);
+    box-shadow: 0 10px 28px rgba(16, 185, 129, 0.25);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    transition: transform 0.18s ease, box-shadow 0.25s ease;
+  }
+
+  .vm-windows-beta__download:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 34px rgba(16, 185, 129, 0.38);
+  }
+
+  .vm-windows-beta__download svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+  }
+
+  .vm-windows-beta__release {
+    display: block;
+    margin-top: 12px;
+    color: #b9a5ff;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .vm-windows-beta__release:hover {
+    color: #e8ddff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .vm-windows-beta__warning {
+    margin: 17px 0 0;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    color: #8f9a9a;
+    font-size: 11px;
+    line-height: 1.52;
+  }
+
+  .vm-windows-beta__warning strong {
+    color: #d5d8d8;
+    font-weight: 700;
+  }
+
+  @media (max-width: 760px) {
+    .vm-windows-beta__grid {
+      grid-template-columns: 1fr;
+      gap: 26px;
+    }
+
+    .vm-windows-beta__copy h2 {
+      max-width: 15ch;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vm-windows-beta__download {
+      transition: none;
+    }
+
+    .vm-windows-beta__download:hover {
+      transform: none;
+    }
+  }
+</style>
