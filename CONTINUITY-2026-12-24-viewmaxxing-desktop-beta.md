@@ -9,7 +9,7 @@ Related repository: `C:\Users\Diggy\projects\viewmaxxing`
 - Added a dedicated Windows Desktop App (Beta) section to the Viewmaxxing product page. It is visible on the public web page and removed when the page is running inside Tauri.
 - Kept the existing Android release registry separate from the desktop beta metadata. The desktop CTA points to the intended GitHub Release `v0.1.0` installer, release notes, and updater manifest.
 - The CTA is deliberately marked as beta and warns that the first NSIS installer is unsigned and may trigger Windows SmartScreen.
-- No GitHub push, GitHub Release, or Cloudflare Pages deployment was performed because `dtman-gif/viewmaxxing` is private. The CTA is therefore local source/build work only until the repository is made public or a different approved download host is chosen.
+- At the time this note was first written, no GitHub push, GitHub Release, or Cloudflare Pages deployment had been performed because `dtman-gif/viewmaxxing` was private. The CTA was therefore local source/build work only until the later authorized publication.
 
 ## Files changed for this work
 
@@ -28,11 +28,10 @@ The registry and page files already contained unrelated dirty work; only the des
 
 ## Current live state and risks
 
-- The source change is not live. The website remains the previously deployed version until the intended Maxxtopia changes are committed, pushed, and deployed.
-- The GitHub download URL will return a missing release until `v0.1.0` is created and the private repository visibility is changed or an approved public host is substituted.
-- The Viewmaxxing build has a local signed installer, `.sig`, and `latest.json` template, but the updater has not been tested against a published release.
+- Before publication, the source change was not live, the website remained the previously deployed version, and the GitHub download URL would return a missing release while the repository was private.
+- Before publication, the Viewmaxxing build had a local signed installer, `.sig`, and `latest.json` template, but the updater had not been tested against a published release.
 
-## Exact next action
+## Exact next action before publication (completed below)
 
 1. Selectively stage only the three files above and this continuity note, excluding unrelated hunks in the two already-dirty files.
 2. Commit locally with `Add Windows Desktop Beta download banner and verify v0.1.0 release config`.
