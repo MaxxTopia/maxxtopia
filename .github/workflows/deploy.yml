@@ -30,9 +30,9 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 20
           cache: npm
@@ -42,11 +42,11 @@ jobs:
       - run: npm run build
 
       - name: Deploy to Cloudflare Pages
-        uses: cloudflare/wrangler-action@v3
+        uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           # Omitting --branch promotes the build to the Pages production
           # deployment. A branch-specific deploy creates a healthy preview
           # URL but leaves the custom domain on the previous deployment.
-          command: pages deploy dist --project-name=maxxtopia
+          command: pages deploy dist --project-name=maxxtopia --commit-dirty=true

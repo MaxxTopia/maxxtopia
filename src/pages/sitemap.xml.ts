@@ -5,13 +5,18 @@ import { guides } from '../data/guides';
 const SITE = 'https://maxxtopia.com';
 
 export const GET: APIRoute = () => {
-  const today = new Date().toISOString().slice(0, 10);
   // Trailing slashes required — Cloudflare Pages 308-redirects no-slash
   // URLs to slash form, and Astro builds /foo/index.html, so the canonical
   // is the slashed version. Listing no-slash URLs here triggers GSC's
   // "Page with redirect" + "Alternate page with proper canonical tag"
   // warnings on every entry. (Found 2026-05-15 via GSC email.)
-  const urls = [
+  const urls: Array<{
+    loc: string;
+    priority: string;
+    changefreq: string;
+    /** Only emit lastmod where the source has a real editorial date. */
+    lastmod?: string;
+  }> = [
     { loc: `${SITE}/`,         priority: '1.0', changefreq: 'weekly' },
     { loc: `${SITE}/why/`,     priority: '0.8', changefreq: 'monthly' },
     { loc: `${SITE}/updates/`, priority: '0.8', changefreq: 'weekly' },
@@ -26,6 +31,8 @@ export const GET: APIRoute = () => {
     { loc: `${SITE}/discordmaxxer/vip/`, priority: '0.7', changefreq: 'monthly' },
     { loc: `${SITE}/clipmaxxer/apply/`,  priority: '0.6', changefreq: 'monthly' },
     { loc: `${SITE}/montagemaxxer/`,      priority: '0.7', changefreq: 'monthly' },
+    { loc: `${SITE}/montagemaxxer/preview/`, priority: '0.6', changefreq: 'monthly' },
+    { loc: `${SITE}/montagemaxxer/apply/`, priority: '0.6', changefreq: 'monthly' },
     { loc: `${SITE}/standings/`, priority: '0.7', changefreq: 'weekly' },
     // Legal pages are public and indexable, so their inclusion is intentional.
     { loc: `${SITE}/legal/privacy/`, priority: '0.3', changefreq: 'yearly' },
@@ -35,6 +42,7 @@ export const GET: APIRoute = () => {
       loc: `${SITE}/guides/${g.slug}/`,
       priority: '0.7',
       changefreq: 'monthly',
+      lastmod: g.updated ?? g.date,
     })),
   ];
 
@@ -44,8 +52,7 @@ ${urls
   .map(
     (u) => `  <url>
     <loc>${u.loc}</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>${u.changefreq}</changefreq>
+    ${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>\n    ` : ''}<changefreq>${u.changefreq}</changefreq>
     <priority>${u.priority}</priority>
   </url>`
   )

@@ -1,5 +1,122 @@
 [
   {
+    "date": "2026-12-20",
+    "product": "AdBlock-Maxxer",
+    "productSlug": "adblockmaxxer",
+    "version": "v1.6.50",
+    "title": "AdBlock-Maxxer keeps Twitch VODs and live streams in the ad-free path.",
+    "body": "Twitch playlist handling now covers replay masters and untracked live variants, keeping VOD ads out while preserving live recovery and the visible fallback that prevents black infinite-loading screens.",
+    "items": [
+      "Runs replay-master VOD variants through the ad-free playlist path.",
+      "Registers untracked live variants with normal recovery state.",
+      "Preserves Performance Mode URL exclusions."
+    ]
+  },
+  {
+    "date": "2026-12-19",
+    "product": "AdBlock-Maxxer",
+    "productSlug": "adblockmaxxer",
+    "version": "v1.6.49",
+    "title": "AdBlock-Maxxer keeps Twitch autoplay visible through midrolls.",
+    "body": "Twitch live recovery now keeps its recent autoplay fallback available while midroll ads are stripped, preventing the empty-playlist black screen and infinite loading state; the updated upstream recovery script carries that rule forward.",
+    "items": [
+      "Keeps the visible autoplay fallback when every backup is ad-laden.",
+      "Avoids returning an empty playlist that leaves Twitch spinning forever.",
+      "Carries the recovery guard through the latest Twitch VAFT refresh."
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "product": "AdBlock-Maxxer",
+    "productSlug": "adblockmaxxer",
+    "version": "v1.6.48",
+    "title": "AdBlock-Maxxer closes Twitch's native VOD ad gap.",
+    "body": "Twitch VOD playback now blocks the native GraphQL VAST request that could still inject a commercial after the older ad-decision route was stopped, while Performance Mode keeps its URL exclusions.",
+    "items": [
+      "Blocks Twitch's current native VOD GraphQL ad request.",
+      "Covers both fetch and XHR paths without changing live playback requests.",
+      "Keeps Performance Mode exclusions for playback URLs intact."
+    ]
+  },
+  {
+    "date": "2026-12-16",
+    "product": "AdBlock-Maxxer",
+    "productSlug": "adblockmaxxer",
+    "version": "v1.6.45",
+    "title": "AdBlock-Maxxer keeps Twitch midroll playback visible.",
+    "body": "Twitch live recovery now retires the picture-by-picture fallback that can expose a valid manifest without delivering media, keeping the visible autoplay fallback with picture and sound instead of an infinite midroll spinner; YouTube Live continuity and Twitch VOD ad blocking remain in the release.",
+    "items": [
+      "Retires the picture-by-picture fallback that can hang during a midroll.",
+      "Keeps the visible autoplay fallback with picture and sound.",
+      "Preserves YouTube Live recovery and Twitch VOD ad blocking."
+    ]
+  },
+  {
+    "date": "2026-12-16",
+    "product": "AdBlock-Maxxer",
+    "productSlug": "adblockmaxxer",
+    "version": "v1.6.44",
+    "title": "AdBlock-Maxxer recovers Twitch playback through midrolls.",
+    "body": "Twitch live recovery now rejects the ad-laden fallback that can hang on a black spinner and safely demotes a stalled fallback once per ad break before rebuilding playback; YouTube Live gap recovery and Twitch VOD ad blocking continue alongside it.",
+    "items": [
+      "Avoids the ad-laden Twitch fallback most likely to stall midroll playback.",
+      "Demotes one stalled fallback and rebuilds playback once per ad break.",
+      "Keeps YouTube Live recovery and Twitch VOD ad blocking in the release."
+    ]
+  },
+  {
+    "date": "2026-12-15",
+    "product": "AdBlock-Maxxer",
+    "productSlug": "adblockmaxxer",
+    "version": "v1.6.43",
+    "title": "AdBlock-Maxxer blocks Twitch's current VOD ad path.",
+    "body": "Twitch VODs that use the current archive ad-decision route no longer pass that request through to the native player, so the ad creative cannot replace playback; strict live recovery remains on the maintained lower-quality fallback path.",
+    "items": [
+      "Blocks Twitch's current archive ad-decision endpoint before playback sees it.",
+      "Covers both the current VOD route and the legacy endpoint form.",
+      "Keeps live-channel recovery and lower-quality fallback safeguards intact."
+    ]
+  },
+  {
+    "date": "2026-12-15",
+    "product": "Playlistmaxxing",
+    "productSlug": "playlistmaxxing",
+    "version": "Skip sections",
+    "title": "Playlistmaxxing lets you skip the parts you don't want.",
+    "body": "Timing now lets you mark one or more middle sections of a song to skip while keeping the original start and end timing. Preview the cuts, save them to the track, and carry the timing through playlists and shared codes.",
+    "items": [
+      "Add multiple skip ranges inside the Timing editor.",
+      "Preview cuts before saving them.",
+      "Keep saved timing through playlists and shared codes."
+    ]
+  },
+  {
+    "date": "2026-12-09",
+    "product": "AdBlock-Maxxer",
+    "productSlug": "adblockmaxxer",
+    "version": "v1.6.42",
+    "title": "AdBlock-Maxxer restores strict Twitch ad blocking.",
+    "body": "Twitch live playback now stays strictly ad-free during midrolls by preferring a lower-quality fallback and reusing fresh recovery segments instead of allowing an ad-marked feed or holding on a black loader; YouTube Live reconnect gaps remain bounded.",
+    "items": [
+      "Keeps Twitch ad-marked playlists out of the player.",
+      "Uses a lower-quality stream fallback with picture and sound during midrolls.",
+      "Reuses fresh recovery segments instead of waiting on a black spinner."
+    ]
+  },
+  {
+    "date": "2026-12-06",
+    "product": "AdBlock-Maxxer",
+    "productSlug": "adblockmaxxer",
+    "version": "v1.6.40",
+    "title": "AdBlock-Maxxer keeps Twitch from getting stranded in the black screen.",
+    "body": "Twitch playback now uses the maintained vaft recovery path through ad transitions, so a stream can return to rendered source frames instead of staying stuck on the Blocking ads (stripping) loader.",
+    "items": [
+      "Uses the maintained Twitch vaft recovery path during ad transitions.",
+      "Restores rendered stream frames after the stripping state clears.",
+      "Keeps the existing display-ad, VOD, and quality recovery safeguards."
+    ]
+  },
+  {
     "date": "2026-12-05",
     "product": "AdBlock-Maxxer",
     "productSlug": "adblockmaxxer",
@@ -10,6 +127,94 @@
       "Protects music.maxxtopia.com from AdBlock-Maxxer idle-tab discard.",
       "Opts the playback tab out of Chrome automatic discard.",
       "Keeps other background tabs eligible for Performance mode."
+    ]
+  },
+  {
+    "date": "2026-12-02",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.164",
+    "title": "Discordmaxxer v0.7.164",
+    "items": [
+      "Profile badge details now identify Discordmaxxer directly instead of showing"
+    ]
+  },
+  {
+    "date": "2026-11-27",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.162",
+    "title": "This maintenance release carries the upstream-compatibility repair and makes the automated dependency watchers safer and quieter without changing the client's normal Discord workflow.",
+    "items": [
+      "Align the Vencord overlay with the pinned upstream 1.15.19 module shapes,",
+      "Keep the release workflow and overlay metadata on the same Vencord commit,",
+      "Deduplicate unchanged upstream-drift issues and Maxx-bot notifications so",
+      "Preserve the existing startup, DM, widget, skin, cursor, voice-safeguard,"
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "product": "AdBlock-Maxxer",
+    "productSlug": "adblockmaxxer",
+    "version": "v1.6.36",
+    "title": "AdBlock-Maxxer catches Twitch's remaining side creatives.",
+    "body": "Twitch's visible side-rail creative can arrive in a generic container instead of the named ad frame. The guard now uses Twitch's ad countdown marker and side-rail geometry to hide that carrier without hiding the primary stream.",
+    "items": [
+      "Catches generic Twitch side-rail containers that escaped the named ad selectors.",
+      "Keeps the primary player visible during the ad and restores the rail when the marker ends.",
+      "Keeps Twitch VOD blocking, live video-swap, and YouTube Live Reclaim enabled."
+    ]
+  },
+  {
+    "date": "2026-11-23",
+    "product": "AdBlock-Maxxer",
+    "productSlug": "adblockmaxxer",
+    "version": "v1.6.35",
+    "title": "AdBlock-Maxxer restores Twitch playback after display ads.",
+    "body": "A Twitch display-ad selector regression that could hide the primary player is fixed; the live stream now remains the protected player while the guard targets only the ad carrier.",
+    "items": [
+      "Stops the display-ad guard from matching Twitch's primary player container.",
+      "Restores the primary Twitch player after an ad instead of leaving a black screen.",
+      "Keeps Twitch VOD blocking, live video-swap, and YouTube Live Reclaim enabled."
+    ]
+  },
+  {
+    "date": "2026-11-23",
+    "product": "AdBlock-Maxxer",
+    "productSlug": "adblockmaxxer",
+    "version": "v1.6.34",
+    "title": "AdBlock-Maxxer catches Twitch side-rail ads more reliably.",
+    "body": "The Twitch display-ad guard now covers dynamically labeled frames and unlabeled side-rail carriers while leaving the primary stream video untouched.",
+    "items": [
+      "Catches Twitch display-ad containers, ad frames, and rotated carrier classes.",
+      "Adds a narrow side-rail fallback without hiding the primary blob/MSE stream.",
+      "Keeps Twitch VOD blocking, live video-swap, and YouTube Live Reclaim enabled."
+    ]
+  },
+  {
+    "date": "2026-11-23",
+    "product": "AdBlock-Maxxer",
+    "productSlug": "adblockmaxxer",
+    "version": "v1.6.33",
+    "title": "AdBlock-Maxxer removes Twitch side display ads.",
+    "body": "The Twitch guard now removes the newer side-display creative without interrupting the primary stream, while VOD ad breaks, live video-swap, and YouTube Live Reclaim stay enabled.",
+    "items": [
+      "Hides Twitch's newer stream-display side creative and restores the player layout.",
+      "Pauses only the secondary ad video, leaving the primary stream untouched.",
+      "Keeps Twitch VOD blocking, live video-swap, and YouTube Live Reclaim intact."
+    ]
+  },
+  {
+    "date": "2026-11-23",
+    "product": "AdBlock-Maxxer",
+    "productSlug": "adblockmaxxer",
+    "version": "v1.6.32",
+    "title": "AdBlock-Maxxer blocks Twitch VOD ad breaks.",
+    "body": "Twitch VODs now block the client-side ad decision before playback while the existing live video-swap and display-ad fixes remain in place.",
+    "items": [
+      "Blocks VOD ad-decision requests in both fetch and XHR on Twitch video pages.",
+      "Adds a narrow overlay backstop for Twitch's Ad N of M break label.",
+      "Leaves live HLS video-swap, quality recovery, and YouTube Reclaim paths unchanged."
     ]
   },
   {
@@ -26,6 +231,433 @@
     ]
   },
   {
+    "date": "2026-11-22",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.161",
+    "title": "This maintenance release keeps Discordmaxxer's branded startup surface visible until Discord is ready, removing the generic loading shell and desktop bleed that could appear during a slow renderer start.",
+    "items": [
+      "Keep the opaque Discordmaxxer splash above the renderer during startup and",
+      "Prevent the desktop and Discord's generic `Opening Discord App.` surface",
+      "Require consecutive healthy renderer observations before dismissing startup"
+    ]
+  },
+  {
+    "date": "2026-11-20",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.160",
+    "title": "This maintenance release improves Discord renderer startup responsiveness and prevents normal route transitions from being mistaken for a stalled client.",
+    "items": [
+      "Keep Chromium responsive during the bounded startup window while leaving the",
+      "Treat the first visible Discord application shell as valid startup/liveness",
+      "Defer optional visual and UI plugin startup work until the Discord DOM is"
+    ]
+  },
+  {
+    "date": "2026-11-20",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.159",
+    "title": "This maintenance release restores the normal Discord image and video attachment composer when VideoBackground or the DMEmoji button is enabled.",
+    "items": [
+      "Keep VideoBackground from clearing background images that Discord uses for",
+      "Leave Discord's React-owned composer untouched until the upload store reports",
+      "Extend the build-integrity checks so both regressions fail before packaging."
+    ]
+  },
+  {
+    "date": "2026-11-20",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.158",
+    "title": "This maintenance release restores native image and video attachment previews when a Discordmaxxer background is active.",
+    "items": [
+      "Keep VideoBackground's transparent clearing limited to Discord's app-frame",
+      "Preserve Discord's native pending attachment thumbnail, preview, and remove",
+      "Add a build-integrity regression guard for the unsafe descendant-wide CSS"
+    ]
+  },
+  {
+    "date": "2026-11-20",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.157",
+    "title": "This maintenance release hardens image and video attachments in DM composers. It also shortens the startup failure window and begins readiness checks at navigation commit, so a usable Discord surface is not held behind a slow page resource or left on the remote \"Opening Discord App\" shell.",
+    "items": [
+      "Keep a pending image or video preview visible while Discord replaces the",
+      "Show a named, actionable fallback when media preview decoding or object-URL",
+      "Restore view/lightbox and remove actions for pending attachments, with remove",
+      "Support current and legacy Discord upload-store return shapes.",
+      "Start the renderer readiness probe at navigation commit and require a visible"
+    ]
+  },
+  {
+    "date": "2026-11-19",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.156",
+    "title": "This maintenance release fixes full-screen image viewing when Tournament Mode is enabled.",
+    "items": [
+      "Keep Discord's native media-viewer entrance animation running in Tournament",
+      "Preserve the existing Tournament Mode performance safeguards for the rest of",
+      "Add a release-time regression check that keeps per-account rank badges tied"
+    ]
+  },
+  {
+    "date": "2026-11-19",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.155",
+    "title": "This maintenance release hardens startup recovery after a transient Discord navigation delay.",
+    "items": [
+      "Automatically retry startup when Discord has not rendered within the initial",
+      "Ignore stale navigation failures from an earlier attempt so a late error",
+      "Record each timeout, retry, and successful recovery in `startup.log` for"
+    ]
+  },
+  {
+    "date": "2026-11-18",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.154",
+    "title": "This maintenance release repairs DM attachment previews and restores the MessageLogger cleanup action for greyed deleted messages.",
+    "items": [
+      "Fixed DM image and video previews appearing blank before a message is sent.",
+      "Kept the pending attachment card visible when Discord provides a cross-realm",
+      "Rebound the pending attachment preview when Discord replaces the composer",
+      "Restored `Remove Message History` for MessageLogger's greyed deleted-message",
+      "Carried forward the SpotifyControls stability and playback-control repairs"
+    ]
+  },
+  {
+    "date": "2026-11-17",
+    "product": "AdBlock-Maxxer",
+    "productSlug": "adblockmaxxer",
+    "version": "v1.6.30",
+    "title": "AdBlock-Maxxer keeps YouTube Live playback moving through silent pauses.",
+    "items": [
+      "Detects unexpected pauses after playback starts, even when YouTube reports no media error.",
+      "Tries a normal resume before escalating through bounded HLS and progressive recovery.",
+      "Preserves explicit pauses and source handoffs so recovery does not fight the viewer."
+    ]
+  },
+  {
+    "date": "2026-11-17",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.153",
+    "title": "This maintenance release keeps Rich Presence process scans out of visible Windows console hosts. Rich Presence remains enabled, while the background process lookup now uses the native Windows process API instead of launching WMIC or another console utility.",
+    "items": [
+      "Fixed intermittent blank black Terminal/CMD windows appearing while",
+      "Kept the existing Rich Presence detection and activity behavior intact."
+    ]
+  },
+  {
+    "date": "2026-11-16",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.152",
+    "title": "Discordmaxxer v0.7.152",
+    "items": [
+      "**Keep the account bar intact in Streamer Mode:** narrowed the Quest-ad cleanup selectors so they cannot collide with Discord's account panel, and constrained the DMHub quick-toggle slot to its intended 32px surface.",
+      "**Make widget refresh honest and safer:** live stats use the owner-controlled stats service when available, personal provider keys remain an explicit fallback, and Update/Deploy reports whether Discord actually refreshed the current profile or tells the user exactly when to reopen it or press `Ctrl+R`.",
+      "**Harden renderer recovery:** a renderer that dies after startup now gets bounded reload attempts before Discordmaxxer opens its existing recovery screen instead of leaving a Chromium crash page visible.",
+      "**Recover the theme-only blank route:** after startup, a bounded liveness probe checks for a visible Discord surface and uses the existing limited renderer recovery path after three consecutive unhealthy checks.",
+      "**Keep attachment previews visible before send:** DMEmoji now keeps upload identity stable, waits for real media readiness, and refreshes native-preview detection when Discord finishes decoding an image or video.",
+      "**Restore deleted-message history actions:** MessageLogger resolves the full MessageStore record before adding its remove-history/toggle-highlight actions, and fails closed while a route is being torn down.",
+      "**Keep DMHub in the bottom account bar:** the quick-toggle button now anchors only to Discord's real account-panel toolbar, survives wrapper-shape changes, and is reinserted when Discord re-renders that bar.",
+      "**Respect video-only screen shares:** application audio is not injected when the actual capture request explicitly asks for video only.",
+      "**Hide the arRPC scan console:** the Windows process probe no longer flashes a console window during Rich Presence discovery."
+    ]
+  },
+  {
+    "date": "2026-11-15",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.151",
+    "title": "Discordmaxxer v0.7.151",
+    "items": [
+      "**Enable SpotifyControls by default:** the existing Vencord Spotify player is now included in the default-on plugin list. Its account-panel slot is inserted before Discord's account panel, and the existing previous, play/pause, skip-next, repeat, shuffle, and seek controls remain wired to Spotify's API.",
+      "**Remove the MAXXER++ badge artifact:** removed the single explicit semi-transparent white arc that rendered above the minted `++` emblem. The gradients, minted geometry, sweep animation, glow, tooltip, finish selector, and error guards remain intact.",
+      "**Keep the public theme-flair implementation:** the candidate is based on the verified v0.7.150 source, including the readable theme palette and opt-in flair path. The runtime check confirmed flair CSS is generated when enabled, then restored the saved profile settings."
+    ]
+  },
+  {
+    "date": "2026-11-14",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.136–v0.7.144 + v0.7.146–v0.7.150",
+    "title": "Discordmaxxer consolidates its latest polish and stability work.",
+    "body": "Fourteen releases tightened widgets, Discord interactions, account/session handling, and the visual system.",
+    "items": [
+      "Stabilizes widgets, stats, layouts, hero art, activity cards, and cross-account identity.",
+      "Restores the showroom/editor and polishes profiles, themes, branding, badges, and Fortnite presets.",
+      "Fixes cursor, media, and settings crashes while adding clearer Tournament Mode, screenshare, mic, and layout controls."
+    ]
+  },
+  {
+    "date": "2026-11-12",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.135",
+    "title": "Discordmaxxer v0.7.135",
+    "items": [
+      "**Live Stats Zero-Key Auto-Refresh**: Bundled a verified shared HenrikDev API key for Valorant stats and wired auto-detection for Riot ID and Epic Games display names from connected Discord accounts (`riotgames` and `epicgames` connections in UserProfileStore). Live stat updates now work out of the box with zero manual API setup required.",
+      "**Bot Token 2FA Challenge Handling**: Fixed the HTTP 401 code 60003 toast (\"Two-factor is required for this operation\") when clicking \"Update widget content\". If Discord challenges for 2FA when creating bot applications, the token minting step now logs gracefully without interrupting the local profile board deployment or static skin fallbacks.",
+      "**Modal Avatar Circular Mask Preservation**: Fixed SVG `<foreignObject>` mask coordinates distortion where profile avatars clipped into red shapes inside the full profile modal. Removed interfering relative positioning from modal avatar images so Discord's native circular SVG clipPath remains pixel-perfect.",
+      "**Profile Gradient & Banner Accent Restoration**: Removed the Discord SVG banner accent fill that was rendering as a solid cyan/red horizontal streak directly below user banners. Added translucent backdrops across inner profile layers (`userProfileInner`, `inner__`, `profileBody`) so full-card gradient styling flows smoothly from header to footer without washing out or clipping.",
+      "**Instant Popout & Modal Flair Application**: Added rapid mutation scan intervals (0ms, 60ms, 180ms, 360ms) so animated avatars, custom banners, and gradient themes render instantly upon opening without lag or waiting on fallback timers.",
+      "**High-Contrast Profile Text Legibility**: Added high-contrast white text color, drop shadows, and brightness/contrast adjustments for user tags, headings, and styled display names when viewed over vibrant custom profile themes.",
+      "**DMTrim Announcement Card Visibility**: Stopped DMTrim from hiding legitimate announcement cards (such as `#products` posts with \"Learn more\" links and images). Unlabeled promotional cards now require ad-specific markup structure; generic CTAs alone no longer trigger hiding. Explicit ads (e.g. FanDuel) remain strictly filtered.",
+      "**DMWidget REST POST/PUT/PATCH Direct Fallbacks**: Resolved the red toast error (`Discord REST POST API unavailable`) when clicking \"Publish static skin for vanilla Discord\". Added authenticated direct `fetch` fallbacks with `getDiscordToken()` when Discord's lazy webpack REST proxy is temporarily unavailable.",
+      "**Foreign-User Profile & Board Visibility**: Added React Fiber parent walk (`findUserIdFromFiber`) in `DMProfileFlair` and `DMWidget` to resolve user IDs when users have default Discord avatars, and dispatched `USER_PROFILE_FETCH_SUCCESS` to hydrate `UserProfileStore` so foreign profile Boards and animated banners render properly in both popouts and full profile modal views.",
+      "**SpotifyControls Robustness**: Hardened `SeekBar` with a `SliderClass` constructor check, safe-navigated artist arrays and album names in `Info`, and converted the ErrorBoundary in the account panel to a silent fail-closed fallback so \"Failed to render Spotify Modal :(\" is never rendered in the account panel."
+    ]
+  },
+  {
+    "date": "2026-11-11",
+    "product": "Aimmaxxer",
+    "productSlug": "aimmaxxer",
+    "version": "v0.8.22",
+    "title": "Aimmaxer v2 released"
+  },
+  {
+    "date": "2026-11-10",
+    "product": "Playlistmaxxing",
+    "productSlug": "playlistmaxxing",
+    "version": "Discover ownership + English filtering",
+    "title": "Playlistmaxxing makes Discover Mix respect ownership and language.",
+    "body": "Discover Mix now filters toward English-language picks, removes songs already owned through the library or named playlists, and keeps dismissed tracks from resurfacing.",
+    "items": [
+      "Adds a bounded English-language classifier to the recommendation flow.",
+      "Blocks duplicate ownership across the library and named playlists.",
+      "Keeps ownership, dismissal, and muted decisions visible in the recommendation toolbar."
+    ]
+  },
+  {
+    "date": "2026-11-10",
+    "product": "Dropmaxxer",
+    "productSlug": "dropmaxxer",
+    "version": "v.CXLVII–v.CXLIX",
+    "title": "Dropmaxxer turns route calibration into evidence.",
+    "body": "The current-season release adds marker diagnostics and calibration logs while removing stale active data and keeping map refreshes fail-closed when metadata is unavailable.",
+    "items": [
+      "Shows directed-geometry and terrain-aware pro-fit diagnostics with uncertainty context.",
+      "Captures JUMPED, GLIDER, CUT, RE-PULL, and LANDED timing in versioned calibration bundles.",
+      "Removes obsolete replay-derived elevation data and records blocked map metadata instead of inventing verification."
+    ]
+  },
+  {
+    "date": "2026-11-10",
+    "product": "Clipmaxxer",
+    "productSlug": "clipmaxxer",
+    "version": "Auth + review flow",
+    "title": "Clipmaxxer keeps uncertain clips in review.",
+    "body": "The live app now carries protected routes through magic-link auth and gives held candidates a visible review lane instead of treating uncertain detections as publishable clips.",
+    "items": [
+      "Preserves the requested destination through sign-in and onboarding.",
+      "Shows held candidates with evidence and no approve or schedule controls.",
+      "Keeps unauthenticated access fail-closed while the review workflow stays explicit."
+    ]
+  },
+  {
+    "date": "2026-11-09",
+    "product": "Streammaxxing",
+    "productSlug": "streammaxxing",
+    "version": "v0.1.79",
+    "title": "Streammaxxing stops paired sessions from expiring mid-run.",
+    "body": "The ten-minute pairing expiry now applies only until first successful pairing; a successful session stays active until the user stops it or the app exits.",
+    "items": [
+      "Keeps the pairing code single-use while separating code lifetime from session lifetime.",
+      "Leaves the active session explicit until a deliberate stop or app exit.",
+      "Publishes the signed installer and updater metadata for the repaired pairing flow."
+    ]
+  },
+  {
+    "date": "2026-11-09",
+    "product": "Streammaxxing",
+    "productSlug": "streammaxxing",
+    "version": "v0.1.78",
+    "title": "Streammaxxing makes two-PC pairing visible.",
+    "body": "The chest tracker now reports the pairing handoff and gaming-PC connection state instead of hiding the important part of setup behind a one-time code.",
+    "items": [
+      "Shows pairing status as the gaming-PC link comes online.",
+      "Keeps the pairing code single-use while preserving an inspectable active session.",
+      "Publishes the signed installer and updater metadata for the pairing-status release."
+    ]
+  },
+  {
+    "date": "2026-11-09",
+    "product": "Viewmaxxing",
+    "productSlug": "viewmaxxing",
+    "version": "Playback proof + catalog guardrails",
+    "title": "Viewmaxxing keeps the catalog honest before it plays.",
+    "body": "The live release separates provider health from native playback proof, so browseable titles remain blocked until identity, language, duration, and advancing-video evidence all pass.",
+    "items": [
+      "Adds title-specific blocked-playback explanations and deferred-search status.",
+      "Keeps pending and codec-incompatible titles browseable but not playable.",
+      "Adds background catalog and admission checks without bypassing provider or codec gates."
+    ]
+  },
+  {
+    "date": "2026-11-07",
+    "product": "Optimizationmaxxing",
+    "productSlug": "optimizationmaxxing",
+    "version": "v0.4.37–v0.4.41",
+    "title": "Optimizationmaxxing turns tuning into an evidence-backed decision.",
+    "body": "Asta now shows what it can actually cover, applies supported settings only after read-back, and keeps higher-risk actions and Fortnite capture claims explicitly gated.",
+    "items": [
+      "Adds one-click apply for supported rig-matched settings after live read-back.",
+      "Separates recommendation-level standby cleanup and P-core experiments from confirmed settings.",
+      "Adds coverage and audit context for core Fortnite capabilities and keeps local proxy evidence distinct from real capture."
+    ]
+  },
+  {
+    "date": "2026-11-07",
+    "product": "Playlistmaxxing",
+    "productSlug": "playlistmaxxing",
+    "version": "Discover playback + recommendations",
+    "title": "Playlistmaxxing makes Discover Mix play and learn.",
+    "body": "Discover now resolves full songs on demand, keeps recommendation state explicit, and falls back to public search when the preferred quota is unavailable.",
+    "items": [
+      "Adds full-song play with normal Save, Playlist, timing, and Remove controls.",
+      "Filters candidates by owned, dismissed, and muted state plus a profile built from the library.",
+      "Rejects interview and Genius results and uses a bounded public-search fallback when the preferred quota is exhausted."
+    ]
+  },
+  {
+    "date": "2026-11-07",
+    "product": "Dropmaxxer",
+    "productSlug": "dropmaxxer",
+    "version": "v.CXLVI",
+    "title": "Dropmaxxer makes competitive routes safer to trust.",
+    "body": "Fastest routes now validate the full dive and canopy sequence, while terrain-backed suggestions, saved-marker provenance, and modeled contest timing stay explicit about uncertainty.",
+    "items": [
+      "Rejects incomplete fastest-route sequences and directs players to Safe mode.",
+      "Uses collision-backed landable surfaces and reports modeled time saved after approach cost.",
+      "Marks saved routes with physics, terrain, and model provenance and fails safely on stale data."
+    ]
+  },
+  {
+    "date": "2026-11-05",
+    "product": "Snipemaxxer",
+    "productSlug": "snipemaxxer",
+    "version": "v0.3.20",
+    "title": "Snipemaxxer turns a full-lobby replay into a room you can inspect.",
+    "body": "The live Replay Room carries a verified replay through map, route, player, zone, and timeline views while labeling fields the packet does not expose.",
+    "items": [
+      "Supports full-lobby reports with player routes, zone history, map controls, and player facts.",
+      "Raises the bounded pop-out payload ceiling so large reports can open without being rejected.",
+      "Keeps inventory and unavailable rule fields labeled NOT CAPTURED or RULE NOT EXPOSED instead of inferring them."
+    ]
+  },
+  {
+    "date": "2026-11-05",
+    "product": "Playlistmaxxing",
+    "productSlug": "playlistmaxxing",
+    "version": "Mobile playback resilience",
+    "title": "Playlistmaxxing keeps mobile playback from fighting itself.",
+    "body": "The mobile player now reasserts its Media Session ownership and recovers from bounded handoff failures without fighting an explicit pause.",
+    "items": [
+      "Refreshes Media Session and keepalive ownership across lifecycle and hardware changes.",
+      "Adds cooldowns to prevent play and pause feedback loops.",
+      "Falls back to library order for Next and Previous when filters hide every card."
+    ]
+  },
+  {
+    "date": "2026-11-03",
+    "product": "Playlistmaxxing",
+    "productSlug": "playlistmaxxing",
+    "version": "Discover Mix + full-song library",
+    "title": "Playlistmaxxing turns Discover Mix into a real library.",
+    "body": "Discover Mix now has normal library cards and full-song controls, while named playlists keep explicit All Playlist membership instead of absorbing every saved track.",
+    "items": [
+      "Adds grid cards with preview, Play, Save, Playlist, timing, and Remove controls.",
+      "Resolves full songs on demand while preview-only discovery stays available.",
+      "Keeps named-playlist membership explicit and reversible."
+    ]
+  },
+  {
+    "date": "2026-10-29",
+    "product": "MontageMaxxer",
+    "productSlug": "montagemaxxer",
+    "version": "Control preview + intake",
+    "title": "MontageMaxxer makes the first cut easier to review.",
+    "body": "The live page now shows the editor controls before intake and keeps the done-for-you handoff tied to a real reviewable workflow.",
+    "items": [
+      "Adds a dedicated control preview without replacing the original controls section.",
+      "Adds the done-for-you intake at /montagemaxxer/apply/.",
+      "Preserves the real showcase video and aspect-ratio-safe fullscreen behavior."
+    ]
+  },
+  {
+    "date": "2026-10-28",
+    "product": "Maxxtopia",
+    "productSlug": null,
+    "version": "Prize context + searchable standings",
+    "title": "Maxxtopia makes tournament results easier to verify.",
+    "body": "The live standings surface now pairs readable player search with official payout context while unavailable event data remains labeled honestly.",
+    "items": [
+      "Shows published cash prize pools and rank payouts when the event provides them.",
+      "Keeps unsupported or missing prize data unavailable instead of guessing.",
+      "Uses provider-backed standings snapshots rather than fabricating a full field."
+    ]
+  },
+  {
+    "date": "2026-11-11",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.134",
+    "title": "Discordmaxxer v0.7.134",
+    "items": [
+      "Keeps DMMicMonitor's local audition aligned with the bounded outgoing boost",
+      "Hardens startup navigation retry formatting and keeps the startup recovery",
+      "Makes the Spotify track, player-state, active-device, and repeat-normalization",
+      "Keeps the verified v0.7.132/v0.7.133 startup, composer, image-menu, folder,"
+    ]
+  },
+  {
+    "date": "2026-11-10",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.132",
+    "title": "Discordmaxxer v0.7.132",
+    "items": [
+      "Adds an opt-in outgoing microphone boost in DMMicMonitor. The processed microphone track is the one Discord sends to voice-call recipients; the local sidetone and level meter remain separate controls.",
+      "Adds a guarded Web Audio fallback: if the runtime refuses the processing graph, Discord keeps the original microphone stream instead of going silent.",
+      "Keeps screen-share video and audio outside the microphone boost path. The Linux compatibility path also marks screen-share capture so microphone-only processing cannot intercept it.",
+      "Keeps the existing single-key voice-keybind support and the v0.7.131 startup, composer, image-menu, folder, widget, Spotify, and DMTrim fixes in the release line."
+    ]
+  },
+  {
+    "date": "2026-11-10",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.131",
+    "title": "Discordmaxxer v0.7.131",
+    "items": [
+      "Isolates the Spotify player and fallback surfaces from DMTrim promotional cleanup so the embedded player remains visible and interactive.",
+      "Makes Spotify partial or unavailable track state fail safe instead of allowing malformed state to break the account panel.",
+      "Adds a discoverable Voice & screen-share keybind shortcut through DMHub.",
+      "Hardens the strict overlay pipeline and release verification around the native composer and message/image context-menu paths."
+    ]
+  },
+  {
+    "date": "2026-11-09",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.130",
+    "title": "Discordmaxxer v0.7.130",
+    "items": [
+      "Restores owner-scoped widget skins on other Discordmaxxer users' profiles and keeps the playing/game cards on the same visual contract.",
+      "Restores native folder expansion and child-server selection by failing open to Discord's own folder interaction path.",
+      "Adds a narrow attachment-image context menu with real `Copy Image`, `Copy Image Link`, and `Save Image As...` actions for thumbnails and fullscreen media without replacing normal message menus.",
+      "Restores the native desktop context menu in the message composer, including Paste, cut, copy, and spellcheck actions, while keeping normal message and image menus on their safe paths.",
+      "Keeps startup recovery, strict overlay validation, safe plugin settings rendering, and status-toast fail-open protections from the accepted candidate."
+    ]
+  },
+  {
     "date": "2026-11-08",
     "product": "AdBlock-Maxxer",
     "productSlug": "adblockmaxxer",
@@ -39,6 +671,713 @@
     ]
   },
   {
+    "date": "2026-11-07",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.129",
+    "title": "Discordmaxxer v0.7.129",
+    "items": [
+      "Adds a bounded startup watchdog that reports overlay, navigation, renderer, and plugin-preparation failures instead of leaving users at a permanently blank window.",
+      "Adds a recovery screen with Retry Discord, Restart Discordmaxxer, and Open startup log actions.",
+      "Verifies the packaged Discordmaxxer Vencord overlay before startup and fails closed with recovery when the bundle is missing, stale, or tampered with; packaged clients no longer silently download a stock overlay that can omit Discordmaxxer plugins.",
+      "Rebuilds the release overlay from a clean pinned Vencord checkout so the public artifact cannot inherit the damaged partial source tree used by the failed candidate."
+    ]
+  },
+  {
+    "date": "2026-11-05",
+    "product": "AdBlock-Maxxer",
+    "productSlug": "adblockmaxxer",
+    "version": "v1.6.28",
+    "title": "AdBlock-Maxxer keeps YouTube Live moving through ad gaps.",
+    "body": "YouTube Live Reclaim now skips server-side ad fragments and recovers across live-edge gaps instead of leaving the player stuck reconnecting.",
+    "items": [
+      "Skips marked server-side ad fragments without exposing an ad slot to the player.",
+      "Holds briefly at the live edge while a temporary HLS gap catches up.",
+      "Retries signed live fragments only when the failure is transient, then fails closed.",
+      "Updates the bundled YouTube Companion to v0.4.10."
+    ]
+  },
+  {
+    "date": "2026-11-06",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.128",
+    "title": "Discordmaxxer v0.7.128",
+    "items": [
+      "Restores DMEmoji's mouse-send path and keeps imported media attached to the real Discord composer upload row, with a clickable enlarged preview and lightbox.",
+      "Prevents custom image-menu routing from destabilizing ordinary text messages, inline images, or full-screen image interactions; Discord's native Reply, Forward, reactions, Pin, Bookmark, and copy actions remain authoritative.",
+      "Requests an immediate widget-skin probe when a profile opens so the Playing card is skinned on first visible paint instead of briefly showing the native card.",
+      "Makes the clean pinned-Vencord overlay reproducible by avoiding duplicate upstream helpers and anchoring the ImageZoom safety guard to the actual message-menu route.",
+      "Preserves the existing profile flair, animated widget skins, display-name styling, themes, Tournament Mode, screenshare, and optimization work already shipped through v0.7.127."
+    ]
+  },
+  {
+    "date": "2026-11-06",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.127",
+    "title": "Discordmaxxer v0.7.127",
+    "items": [
+      "Normal text and image messages retain Discord's native Reply, Forward, reactions, Pin, Bookmark, Copy Message Link, and related actions.",
+      "Full-screen image interactions no longer receive a competing custom context-menu route from the overlay.",
+      "DMEmoji's composer send control no longer matches Gift or Nitro controls, and it can attach an imported/custom emoji image in a direct message instead of sending unsupported custom-emoji markup.",
+      "Widget motion no longer pauses merely because the window focus moved; tournament mode, hidden-document, offscreen, and reduced-motion safeguards remain active.",
+      "Display-name styling uses broader profile/self selectors and preserves the selected gradient with stronger CSS ownership.",
+      "Existing profile flair, widget-skin, theme, tournament-mode, media, and optimization work remains included."
+    ]
+  },
+  {
+    "date": "2026-11-05",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.126",
+    "title": "Discordmaxxer v0.7.126",
+    "items": [
+      "Normal text and image message menus stay on Discord's native route, including Reply, Forward, reactions, Pin, Bookmark, Copy Message Link, and related actions.",
+      "DMEmoji's composer picker, mouse-based Send button, and saved-media shelf remain available.",
+      "The release preserves the existing profile flair, widget-skin, theme, tournament-mode, media, and optimization work already included in v0.7.125.",
+      "The overlay is built with the strict rebrand and plugin-integrity checks enabled."
+    ]
+  },
+  {
+    "date": "2026-11-04",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.125",
+    "title": "Discordmaxxer v0.7.125",
+    "items": [
+      "Session migration now checks for actual Chromium session contents instead of",
+      "If an empty or cache-only stable session directory already exists, it is",
+      "Updating the client no longer unnecessarily sends users back to the Discord"
+    ]
+  },
+  {
+    "date": "2026-11-04",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.124",
+    "title": "Discordmaxxer v0.7.124",
+    "items": [
+      "Reset confirmation now uses Discordmaxxer branding instead of the inherited",
+      "Reset cleanup is resilient to Windows file-lock and cache errors. A failed",
+      "Development CSS hot reload now catches watcher start and `EPERM`/`ENOENT`",
+      "Installed builds use one stable Chromium session directory across updates."
+    ]
+  },
+  {
+    "date": "2026-11-04",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.123",
+    "title": "Discordmaxxer v0.7.123",
+    "items": [
+      "Removed Discordmaxxer's broad ImageZoom `message` context-menu hook. Image",
+      "Kept ImageZoom's optional image-specific controls guarded without injecting",
+      "Made DMEmoji leave image attachments and image/GIF embeds untouched while",
+      "Preserved the native image click path so clicking an image can open the"
+    ]
+  },
+  {
+    "date": "2026-11-04",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.122",
+    "title": "Discordmaxxer v0.7.122",
+    "items": [
+      "Hardened the image context-menu integration for both native image-context and",
+      "Restored the native attachment click path so clicking a sent image can open",
+      "Added a DMEmoji error boundary around its custom message controls so a",
+      "Made DMProfileCosmetics' Profile gradient (default) / Match profile gradient",
+      "Strengthened DMTrim's sponsored/reward-card handling for Fanduel and similar",
+      "Hardened the pinned Vencord rebrand pipeline so the transitional PluginModal",
+      "Kept the strict selected-window screenshare-audio candidate in this same"
+    ]
+  },
+  {
+    "date": "2026-11-04",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.121",
+    "title": "Discordmaxxer v0.7.121",
+    "items": [
+      "Fixed the detached DMCursor marker that could remain visible as a purple dot after calls, navigation, reloads, or renderer visibility changes. The cursor layer now hides until a real pointer movement makes it relevant again.",
+      "Hardened image context-menu integration so Discord's native image menu remains intact instead of crashing while custom image actions are added. Reply, Forward, Pin, Bookmark, Reminder, Apps, Mark Unread, Copy Message Link, and reactions remain native actions.",
+      "Kept the image attachment click path native so received images can open in Discordmaxxer's enlarged viewer normally.",
+      "Improved DMTrim's bounded sponsored-card handling, DMEmoji's mouse-send and custom emoji discovery, DMProfileCosmetics' native-gradient default, and the compact plugin authors presentation.",
+      "Included the updater's low-disk guard so a full Windows temporary volume produces a clear retry message instead of a misleading installer failure."
+    ]
+  },
+  {
+    "date": "2026-11-03",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.120",
+    "title": "Discordmaxxer v0.7.120",
+    "items": [
+      "Fixed the shared plugin-settings window so missing or changing plugin metadata, settings definitions, and contributor data cannot crash the modal. The settings shell now uses a stable modal contract and keeps plugin-specific controls isolated.",
+      "Fixed left-clicking a Discord image attachment so it opens Discordmaxxer's enlarged image viewer again, with zoom, navigation, browser, more, and close controls. The ImageZoom overlay no longer swallows the native attachment click.",
+      "Pinned the Vencord source contract for both local and release builds so the development client and public installer compile the same renderer patches."
+    ]
+  },
+  {
+    "date": "2026-11-03",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.119",
+    "title": "Discordmaxxer v0.7.119",
+    "items": [
+      "Publishes the DMHub plugin-settings crash hardening after aligning the overlay with the pinned Vencord `PluginModal` contract."
+    ]
+  },
+  {
+    "date": "2026-11-03",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.117",
+    "title": "Discordmaxxer v0.7.117",
+    "items": [
+      "Makes plugin settings resilient to one broken or outdated plugin definition",
+      "Keeps the full animated profile, widget-skin, theme, and Tournament Mode"
+    ]
+  },
+  {
+    "date": "2026-11-03",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.116",
+    "title": "Discordmaxxer v0.7.116",
+    "items": [
+      "Restored the complete development build merge that was missing from the",
+      "DMEmoji now provides Unicode and server-emoji search, an iEmoji keyboard",
+      "Profile presentation keeps the full animated widget/profile experience in",
+      "Shared profile and widget rendering now uses the same owned skin/preset"
+    ]
+  },
+  {
+    "date": "2026-11-03",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.115",
+    "title": "Discordmaxxer v0.7.115",
+    "items": [
+      "Tournament Mode now owns the reduced-cost visual path: optional animation",
+      "Normal mode keeps the full visual presentation available for users who want",
+      "Profile Flair now aligns with the shared profile-media service: free profile",
+      "Profile and plugin status changes use visible in-client toasts instead of a"
+    ]
+  },
+  {
+    "date": "2026-11-01",
+    "product": "AdBlock-Maxxer",
+    "productSlug": "adblockmaxxer",
+    "version": "v1.6.27",
+    "title": "AdBlock-Maxxer gives YouTube Reclaim normal seeking.",
+    "body": "Reclaim now has familiar 5- and 10-second seek controls for ad-free YouTube playback.",
+    "items": [
+      "Added visible -10 and +10 second buttons to the Reclaim player.",
+      "Left and Right arrows seek 5 seconds, matching YouTube's keyboard behavior.",
+      "J and L seek 10 seconds for quick backward and forward jumps."
+    ]
+  },
+  {
+    "date": "2026-10-26",
+    "product": "Optimizationmaxxing",
+    "productSlug": "optimizationmaxxing",
+    "version": "v0.4.36",
+    "title": "Optimizationmaxxing v0.4.36",
+    "items": [
+      "Background standby cleanup is off by recommendation. Users can test a guarded one-shot without installing a recurring task, with clear A/B guidance; current scripts skip detected supported games (best-effort only).",
+      "Pinnacle Asta now offers one-click apply for supported rig-matched settings after live read-back; detailed row review remains optional and higher-risk/manual actions stay separately confirmed.",
+      "Asta now shows an honest Pinnacle coverage map and a release-gated audit for core Fortnite capabilities, including input, Game Mode/DVR, HAGS, power, process priority, background apps, and exposed NIC controls.",
+      "CPU Sets guidance now explains Windows scheduler IDs and keeps all detected sets as the default starting point; P-core selection remains an explicit experiment rather than an unexplained promise.",
+      "Asta rechecks selected settings immediately before applying and pauses for review if a setting changed while you were reviewing the plan.",
+      "Tune Now and Your Tune report mismatches without guessing what caused them; Optimization Lab distinguishes local proxy evidence from real Fortnite capture."
+    ]
+  },
+  {
+    "date": "2026-10-25",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.114",
+    "title": "This release delivers critical voice audio safeguards and priority shielding. Discord's WebRTC audio engine, Opus decoder, and NetEq jitter buffers are now permanently shielded at full normal priority class, preventing audio buffer underruns, static, and crackling while gaming in Tournament Mode. In addition, universal voice connection detection now covers all 1-on-1 DM calls, Group DM calls, and server voice channels with zero background audio throttling.",
+    "items": [
+      "Guaranteed that the Renderer process (where WebRTC Opus encode/decode and NetEq jitter buffer run) and audio utility processes are never dropped below `PRIORITY_NORMAL`.",
+      "Windows scheduler can no longer starve Discord's audio decoding threads when a game spikes CPU usage, eliminating audio buffer underruns, clicks, pops, and static.",
+      "Expanded voice state tracking across `SelectedChannelStore`, `RTCConnectionStore`, `ChannelRTCStore`, and native `RTCPeerConnection` listeners.",
+      "Active 1-on-1 direct message calls and Group DM calls are now immediately recognized by the system performance bridge alongside server voice channels.",
+      "Maintained `--disable-background-timer-throttling` on Chromium command line so 20ms WebRTC audio packet intervals are never bunched or delayed into 1000ms bursts when Discord is unfocused or on a second monitor."
+    ]
+  },
+  {
+    "date": "2026-10-24",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.113",
+    "title": "This release delivers major resource-efficiency and background performance upgrades across Discordmaxxer. Custom anime cursors and profile widgets are now hardware-accelerated directly on the GPU compositor, background animations freeze to 0% CPU when unfocused or stationary, and voice-aware background throttling drops idle resource usage to match or beat stock Discord without compromising voice calls or gaming streams.",
+    "items": [
+      "Replaced CPU-heavy SMIL `<animateTransform>` tags in Sharingan, Rinnegan, and Rasengan SVG skins with hardware-accelerated CSS compositor `@keyframes`.",
+      "SVG layout tree geometry is no longer recalculated synchronously on the V8 main thread on every frame, eliminating CPU spikes and software rasterization stalls.",
+      "Cursor animations automatically sleep when the pointer is stationary for more than 2.5 seconds, instantly re-engaging the moment the mouse moves.",
+      "Animations immediately freeze when Discord is blurred or the cursor leaves the window, guaranteeing 0% cursor CPU while reading chat, typing, or playing a game on another monitor.",
+      "Promoted `[data-dm-widget-skin]::before` and `::after` layers to dedicated GPU surfaces with `will-change: transform, opacity; transform: translateZ(0);`."
+    ]
+  },
+  {
+    "date": "2026-10-22",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.111",
+    "title": "Restored anime cursor animations, decoupled high-frequency mouse tracking, and GPU rendering optimizations.",
+    "body": "DMCursor brings back full animations across all anime skins while decoupling mouse tracking to eliminate CPU and GPU overhead.",
+    "items": [
+      "Restored animations across all anime cursor skins: Sharingan 3-tomoe rotation, Rinnegan phased rippling rings and orbiting chakra dots, Rasengan multi-layered swirling chakra storm, Chidori crackling lightning, and Stiiizy smoke trails.",
+      "Buffered mouse movement to requestAnimationFrame, eliminating main-thread stutter and CPU spikes from 1000Hz+ high polling rate gaming mice.",
+      "Isolated Stiiizy smoke particle elements in a dedicated container to prevent waking Discord and plugin MutationObservers.",
+      "Replaced universal root selector with targeted interactive element selectors, eliminating style recalculation overhead across Discord DOM.",
+      "Optimized GPU drop-shadow filters into single-pass hardware glows to reduce compositor workload."
+    ]
+  },
+  {
+    "date": "2026-10-22",
+    "product": "Viewmaxxing",
+    "productSlug": "viewmaxxing",
+    "version": "COTE S4 + 2024 blockbusters",
+    "title": "Viewmaxxing brings 2024 blockbusters, anime continuations, and prestige TV to the theater.",
+    "body": "The theater catalog expands with Classroom of the Elite Season 4, hit 2024 movies, prestige TV series, and official theatrical artwork.",
+    "items": [
+      "Admits Classroom of the Elite Season 4 with verified English Dub and Japanese Sub native playback.",
+      "Adds 6 hit 2024 blockbuster films: Sonic the Hedgehog 3, Bad Boys: Ride or Die, A Quiet Place: Day One, Smile 2, Nosferatu, and Joker: Folie à Deux.",
+      "Admits 5 prestige TV series: The Office (S1–S9), The Wire (S1–S5), Succession (S1–S4), Ozark (S1–S4), and Black Mirror (S1–S7).",
+      "Updates A Minecraft Movie with official theatrical TMDB poster and Overworld backdrop artwork.",
+      "Hardens AniList to MAL bridge overrides for Dragon Ball Super, Jujutsu Kaisen, and One-Punch Man to protect against upstream outages."
+    ]
+  },
+  {
+    "date": "2026-10-22",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.110",
+    "title": "Comprehensive fix and overhaul of conversation header widget skins in `DMWidget`, ensuring seamless, unified avatar and username capsule wrapping on 1-on-1 direct messages across all name lengths, fixing clipping on medium-length names, and resolving detection failures on short names.",
+    "items": [
+      "Lowered minimum width and height filters for open conversation headers from 80px/32px to 10px/12px in `visibleSurfaceSkinTarget`, allowing short names (e.g., 2–5 characters like \"Al\", \"Ed\", \"Bob\") to reliably receive widget skins instead of failing visibility checks.",
+      "Overhauled `isHeaderAvatarElement` to reliably recognize avatar containers containing hidden accessibility text (such as screen reader status messages) without prematurely rejecting them.",
+      "Expanded avatar selector matching to support standard Discord avatar wrappers, images, mask SVGs, and foreignObjects within header containers.",
+      "Enhanced `syncHeaderAvatarSurface` to calculate dynamic gap offsets and apply the `--dmw-avatar-offset` / `--dmw-avatar-pad` capsule geometry cleanly to conversation headers while preserving inner text position and alignment.",
+      "Added parent overflow un-clipping (`overflow: visible !important`) via CSS `:has()` and runtime ancestor style adjustment, preventing layout containers from cutting off the left edge of the avatar capsule."
+    ]
+  },
+  {
+    "date": "2026-10-22",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.109",
+    "title": "Comprehensive rewrite and overhaul of DMTranslate with universal language auto-detection (Japanese, Spanish, Russian, Chinese, German, Korean, Arabic, etc.), multi-engine fallback architecture (Google Translate Single, Google PA, MyMemory, and DeepL API), inline message accessories with quick copy/dismiss, and modern stable modal translation dialogs.",
+    "items": [
+      "Automatically detects any source language from right-clicked messages and translates it into English (or user-chosen target language).",
+      "Integrated resilient multi-engine translation chain: primary Google Translate single endpoint with automatic failover to Google PA, MyMemory, and optional DeepL API.",
+      "Zero external Python, server helper, or API key requirement for standard instant translations.",
+      "Replaced broken `Alerts.show` with Discordmaxxer's stable `ModalRoot` / `ModalHeader` / `ModalContent` / `ModalCloseButton` modal architecture wrapped in an `ErrorBoundary`.",
+      "Added native inline translation accessories (`renderMessageAccessory`) underneath messages displaying source language, translated text, and quick `Copy` / `Dismiss` buttons."
+    ]
+  },
+  {
+    "date": "2026-10-22",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.108",
+    "title": "Fixed client crash when opening DMEmoji from the chat bar, modernized DMEmoji to use Discordmaxxer's stable modal architecture with error boundary isolation, improved emoji storage and retrieval reliability, and added DMEmoji to default-enabled seed configuration and build verification.",
+    "items": [
+      "Replaced Discord's broken mangled `Modal` import from `@webpack/common` with Discordmaxxer's stable `ModalRoot`, `ModalHeader`, `ModalContent`, and `ModalCloseButton` primitives.",
+      "Wrapped modal mounting in an `ErrorBoundary` and guarded chat bar button click handlers with `try / catch` so runtime modal errors can never crash the Discord client or trigger the reload screen.",
+      "Provided a resilient standalone modal fallback shell with keyboard (`Escape`) and backdrop-click dismiss handlers in case Discord modal primitives fail to resolve.",
+      "Enhanced `getEmojiFile()` to safely deserialize `Blob`, `File`, `ArrayBuffer`, or `ArrayBufferView` data from IndexedDB without throwing.",
+      "Added channel validation and error toasts to `sendEmojiAsImage()` to ensure graceful feedback if an emoji cannot be attached."
+    ]
+  },
+  {
+    "date": "2026-10-22",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.107",
+    "title": "Major performance overhaul eliminating lag and frame drops in Settings and the Plugins tab, crash prevention and memory leak fixes for external media streaming, DMCursor fluid hardware-accelerated tracking, full avatar-and-name wrapping for conversation header widget skins, and synchronized Playlistmaxxing rich presence.",
+    "items": [
+      "Implemented CSS render containment (`content-visibility: auto; contain-intrinsic-size: 0 100px;`) on all plugin cards. Chromium now skips layout, styling, and paint for ~235 off-screen plugin cards, reducing the plugins tab rendering workload by ~95% and eliminating scroll stutter.",
+      "Scoped `useSettings` in the Plugins tab to `plugins.*` with a static array reference, preventing global setting writes elsewhere in the app from triggering tab re-renders and re-sorting 250 plugins.",
+      "Isolated MutationObservers across `DMTierFlair`, `DMTyping`, `DMProfileFlair`, and `DMHub` to ignore mutations originating inside Settings layers and pause background document sweeps while User Settings is open.",
+      "Filtered profile banner discovery with fast dimension pre-checks to eliminate synchronous `getBoundingClientRect()` layout reflows on the main UI thread.",
+      "Added a 30-second negative cache (`failureCache`) in `dmMediaProxy.ts` so failed or hung upstream media requests (e.g. Catbox MP4 banners) immediately return 502 rather than spawning hundreds of parallel hanging connections in an infinite loop."
+    ]
+  },
+  {
+    "date": "2026-10-21",
+    "product": "Optimizationmaxxing",
+    "productSlug": "optimizationmaxxing",
+    "version": "v0.4.34",
+    "title": "Route-level code splitting, active tier visibility, and guided optimization workflows.",
+    "body": "Initial bundle size drops by over 68% while clear Free versus VIP pathways and Asta execution indicators guide your tune.",
+    "items": [
+      "Implemented route-level lazy loading and vendor bundle splitting, reducing initial JavaScript payload from 1.5 MB to 486 KB.",
+      "Added a persistent tier status pill in the header showing active Free or VIP status with one-click access to pricing.",
+      "Introduced a 3-step optimization pathway on the Dashboard guiding Free users from baseline scan to game proof.",
+      "Added a prominent VIP code redemption entry and side-by-side comparison on the Pricing page.",
+      "Added a 4-step process guide to Asta Mode: Rig Audit, 1-Click Apply, Reboot Check, and Game Proof."
+    ]
+  },
+  {
+    "date": "2026-10-21",
+    "product": "Viewmaxxing",
+    "productSlug": "viewmaxxing",
+    "version": "Tulsa King S4 + dub recovery",
+    "title": "Viewmaxxing aligns newest release ordering and hardens native anime playback.",
+    "body": "Newest Release sort now enforces strict chronological ordering, while Tulsa King S4 airs and anime dubs recover from upstream outages.",
+    "items": [
+      "Admitted Tulsa King with Season 4 airing episode support and search alias matching.",
+      "Decoupled franchise clustering from Newest Release sort so movies and series order strictly by release year and part without chronological inversions.",
+      "Fixed Black Clover S1–S5 English dub streams, injected required MegaVid CDN Origin headers, and bypassed AniList API edge outages.",
+      "Admitted The Future Diary (Mirai Nikki) with all 26 episodes verified in English Dub and Japanese Sub.",
+      "Updated Black Clover catalog release year to 2026 to reflect its active airing season."
+    ]
+  },
+  {
+    "date": "2026-10-21",
+    "product": "Playlistmaxxing",
+    "productSlug": "playlistmaxxing",
+    "version": "Transport reactivity + popout recovery",
+    "title": "Playlistmaxxing makes transport controls and queue transitions instant.",
+    "body": "Play and pause toggles now respond immediately across all providers while popout animations and background queue handoffs stay smooth.",
+    "items": [
+      "Immediate play/pause toggle reactivity across SoundCloud, YouTube, and Spotify without race conditions or button state desync.",
+      "Fixed popout spinning vinyl disc animation freezing when tracks conclude, transitioning cleanly to the next song.",
+      "Guarded natural-end queue advancement when the browser tab is hidden or backgrounded.",
+      "Refined unexpected pause and stall recovery so active playback resumes reliably."
+    ]
+  },
+  {
+    "date": "2026-10-21",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.104",
+    "title": "This release revamps DMProfileFlair controls, brings native Playing activity card widget skin support, improves Tournament Mode feedback, enhances theme and tier flair options, and adds animated recent pick circles.",
+    "items": [
+      "Fixed cursor jumping and right-click text selection issues in banner and avatar fields.",
+      "Replaced raw recent picks JSON with animated circular preview thumbnails.",
+      "Added clickable empty preview windows, file picker, and drag-and-drop file upload.",
+      "Direct upload & save pipeline through the VIP worker with automated validation.",
+      "Added inline media preflight showing file size, dimensions, duration, and limit feedback."
+    ]
+  },
+  {
+    "date": "2026-10-20",
+    "product": "Optimizationmaxxing",
+    "productSlug": "optimizationmaxxing",
+    "version": "v0.4.33",
+    "title": "Hardened physical network adapter detection and elevated batch rollback mapping.",
+    "body": "Asta network apply and rollback now reliably identify physical hardware while elevated commands report per-tweak results.",
+    "items": [
+      "Enumerates IPv4 and IPv6 default routes to select active physical adapters while rejecting virtual and VPN interfaces.",
+      "Preserves hardware PNP, interface GUID, and device identity for reliable NIC setting rollback.",
+      "Elevated command batches now return individual per-tweak results within a single UAC consent boundary.",
+      "Asta receipt rollback maps elevated results back to individual actions, preserving accurate committed and reverted states."
+    ]
+  },
+  {
+    "date": "2026-10-20",
+    "product": "MontageMaxxer",
+    "productSlug": "montagemaxxer",
+    "version": "Local beta + editor parity",
+    "title": "MontageMaxxer ships local beta downloads and editor parity.",
+    "body": "MontageMaxxer is now available as a local Windows beta download, featuring safe montage shortcuts and expanded canvas backgrounds.",
+    "items": [
+      "Published the local MontageMaxxer Windows beta download on Maxxtopia with full setup documentation.",
+      "Added Montage Shortcuts rail with Beat Accents, Snap Overlays to Beat, and Montage Preflight checks.",
+      "Expanded canvas background modes with original, blur, solid color, and deterministic pattern previews.",
+      "Hardened timeline editor with live 18-clip playback, fullscreen preview, and keyframe controls.",
+      "Kept video tray and clip cuts authoritative so overlay automation remains additive and reversible with one-click undo."
+    ]
+  },
+  {
+    "date": "2026-10-19",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.103",
+    "title": "This release fixes profile media crossing between Discord accounts on the same computer.",
+    "items": [
+      "Fixed a shared local profile slot that could make DiggyT display or publish",
+      "Profile media is now cached and edited per Discord account, while the shared",
+      "The client waits for the current account's roster record before adopting",
+      "Save, clear, recent-media, color, and presentation controls now use the",
+      "Preserved the existing Worker-hosted banner and avatar files; no re-upload is"
+    ]
+  },
+  {
+    "date": "2026-10-19",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.102",
+    "title": "This patch restores stable animated-avatar rendering while a shared profile roster is loading or refreshing.",
+    "items": [
+      "Fixed a startup and refresh regression that could replace an owner's saved",
+      "Kept the last known good owner avatar visible during roster hydration, while",
+      "Kept the repair scoped to avatar rendering; banners, widget skins, profile",
+      "This release fixes the Discordmaxxer client-side avatar regression. It does",
+      "After installing, fully quit and relaunch Discordmaxxer before testing an"
+    ]
+  },
+  {
+    "date": "2026-10-19",
+    "product": "Optimizationmaxxing",
+    "productSlug": "optimizationmaxxing",
+    "version": "v0.4.32",
+    "title": "Optimizationmaxxing v0.4.32",
+    "items": [
+      "Background standby cleanup is off by recommendation. Users can test a guarded one-shot without installing a recurring task, with clear A/B guidance; current scripts skip detected supported games (best-effort only).",
+      "Pinnacle Asta now offers one-click apply for supported rig-matched settings after live read-back; detailed row review remains optional and higher-risk/manual actions stay separately confirmed.",
+      "Asta rechecks selected settings immediately before applying and pauses for review if a setting changed while you were reviewing the plan.",
+      "Tune Now and Your Tune report mismatches without guessing what caused them; Optimization Lab distinguishes local proxy evidence from real Fortnite capture."
+    ]
+  },
+  {
+    "date": "2026-10-19",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.101",
+    "title": "This release fixes cross-install profile media and widget presentation, and restores the branded Windows taskbar icon.",
+    "items": [
+      "Fixed animated profile banners and avatars becoming stale, missing, or",
+      "Added automatic, throttled owner-media reconciliation so a client that can",
+      "Fixed profile updates that clear media from being replaced later by an old",
+      "Fixed Valorant, Fortnite, Now Playing, and other widget skins resolving from",
+      "Prevented widget skins and profile styling from briefly disappearing while a"
+    ]
+  },
+  {
+    "date": "2026-10-19",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.100",
+    "title": "This release hardens cross-account profile rendering so Discordmaxxer users see the owner's saved presentation instead of a temporary native card or the viewer's local styling.",
+    "items": [
+      "Fixed widget-skin ownership hydration so Valorant, Fortnite, and other",
+      "Preserved the last confirmed widget skin while Discord profile data is still",
+      "Added a bounded migration for older locally-selected widget skins so the",
+      "Kept stale or incomplete roster responses from clearing the last-known-good",
+      "Improved display-name style discovery in profile popouts and other profile"
+    ]
+  },
+  {
+    "date": "2026-10-18",
+    "product": "Optimizationmaxxing",
+    "productSlug": "optimizationmaxxing",
+    "version": "v0.4.30",
+    "title": "Catalog-driven Pinnacle Asta plan and single-consent elevated execution.",
+    "body": "Asta Mode selects verified catalog-driven settings and unifies verified and explicit actions into a single apply batch.",
+    "items": [
+      "Asta's verified and explicit lanes now use one native apply batch, reducing the apply path to a single Windows UAC prompt.",
+      "Asta receipt recovery counts only newly changed receipts, preventing historical records from skewing current batch results.",
+      "Selected catalog-backed Pinnacle defaults based on measured hardware mechanisms and verified transaction contracts.",
+      "Excluded ping from improved/regressed metric counts when jitter data is unavailable to maintain honest benchmark scores."
+    ]
+  },
+  {
+    "date": "2026-10-18",
+    "product": "AdBlock-Maxxer",
+    "productSlug": "adblockmaxxer",
+    "version": "v1.6.26",
+    "title": "AdBlock-Maxxer fixes YouTube VOD quality races and refreshes Twitch filters.",
+    "body": "YouTube Reclaim now prevents stale quality selections from forcing low-res fallbacks while Twitch live filters stay current.",
+    "items": [
+      "Added generation tokens to YouTube Reclaim format selection, preventing stale HD requests from triggering 360p progressive fallbacks.",
+      "Ignored late playing events from abandoned media source feeds to prevent quality badge flickering.",
+      "Refreshed Twitch live latency and ad-swap rules for stream playback stability.",
+      "Maintained full compatibility with the YouTube Companion v0.4.13 background worker."
+    ]
+  },
+  {
+    "date": "2026-10-18",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.99",
+    "title": "This release finishes the cross-account profile presentation pass and restores the display-name styling surface that was missing from the previous public build. It also makes the first-run DM Hub easier to understand without changing the free profile customization or the media playback safeguards.",
+    "items": [
+      "Fixed display-name styles so the selected style can apply to visible message",
+      "Fixed cross-account widget-skin isolation. A profile card no longer borrows",
+      "Kept the last known good profile roster/media state during refresh, and kept",
+      "Added a small DM Hub scroll cue after the identity controls so the profile",
+      "Kept the real Discordmaxxer badge artwork in the DM Hub welcome card instead"
+    ]
+  },
+  {
+    "date": "2026-10-18",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.98",
+    "title": "This release keeps cross-PC profile presentation stable while the shared profile state is loading and makes owner-published widget styles authoritative.",
+    "items": [
+      "Fixed profiles briefly reverting to Discord's default gradient, banner, avatar,",
+      "Fixed cross-PC widget skins so the owner's published Fortnite and Valorant",
+      "Added a safe migration for older locally-selected widget styles that do not"
+    ]
+  },
+  {
+    "date": "2026-10-18",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.97",
+    "title": "Discordmaxxer v0.7.97",
+    "items": [
+      "Fixed cross-PC profile rendering so stale settings from another account or install no longer override the shared owner roster. Banners, animated avatars, profile colors, and paid presentation choices now use shared owner state unless that field is actively being edited; saving or clearing returns the preview to shared state.",
+      "Fixed profile widget skins so a viewer's local widget selection cannot paint another user's profile cards. Owner-published widget styles take priority, and cards remain native while the owner marker is unavailable.",
+      "Shortened the client roster refresh window from one hour to five minutes so saved profile media, colors, and widget styles converge across PCs sooner without re-downloading media.",
+      "Replaced the DM Hub's blank badge preview with the actual Discordmaxxer badge artwork.",
+      "Reduced first-launch setup clutter by collapsing the full profile-gradient gallery behind an explicit \"Show all\" control while keeping the current choice visible and custom color controls available."
+    ]
+  },
+  {
+    "date": "2026-10-18",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.96",
+    "title": "Discordmaxxer v0.7.96",
+    "items": [
+      "Fixed cross-PC profile banners being attached to the wrong recycled Discord",
+      "Extensionless Worker-hosted animated banners are now rendered as real image",
+      "Animated profile media resumes when it becomes visible again or the client",
+      "Playlistmaxxing Presence now catches up to the current track at startup and"
+    ]
+  },
+  {
+    "date": "2026-10-17",
+    "product": "Betmaxxing",
+    "productSlug": "betmaxxing",
+    "version": "Feed-state safety + UI resilience",
+    "title": "Betmaxxing hardens live board feed states and interface resilience.",
+    "body": "Sports board feed handling now protects against stale provider snapshots while compact mobile navigation stays responsive.",
+    "items": [
+      "Isolated live market feed state so stale provider snapshots cannot corrupt active board questions or odds.",
+      "Improved multi-game search disambiguation when queries match multiple teams or start times.",
+      "Optimized compact mobile navigation layout and responsive touch drawer controls.",
+      "Enhanced slip and parlay desk summary calculations across verified legs."
+    ]
+  },
+  {
+    "date": "2026-10-17",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.95",
+    "title": "Discordmaxxer v0.7.95",
+    "items": [
+      "**Free profile showcase:** a claimed free account can use one active",
+      "**Cross-install profile rendering:** shared profile data is resolved for the",
+      "**DMProfileFlair:** banner and avatar previews stay beside their inputs;",
+      "**Widget and Fortnite polish:** widget previews remain visible, the curated",
+      "**Plugin usability:** DMHub shortcuts and setup guidance, DMTheme controls,",
+      "**Free video backgrounds:** video playback remains available on the free",
+      "**Founder Pass:** the first 33 numbered Founder slots are `$67 once`, with",
+      "**Readable release notes:** the release workflow now attaches this file to"
+    ]
+  },
+  {
+    "date": "2026-10-16",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.94",
+    "title": "Discordmaxxer v0.7.94",
+    "items": [
+      "The Catwoman preset now uses the verified 1024px Featured render showing",
+      "Existing published widgets and account data are not rewritten automatically;",
+      "The change is limited to the Fortnite Catwoman preset. Other hero presets,"
+    ]
+  },
+  {
+    "date": "2026-10-16",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.93",
+    "title": "Discordmaxxer v0.7.93",
+    "items": [
+      "Shared license validation now checks the read-only Worker validation route",
+      "Explicit expiry, revocation, HWID mismatch, scope mismatch, and reset",
+      "A bounded offline grace window keeps a valid session usable during a short"
+    ]
+  },
+  {
+    "date": "2026-10-16",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.92",
+    "title": "Discordmaxxer v0.7.92",
+    "items": [
+      "Owner-published widget skins now take priority over the viewer's local skin",
+      "Foreign profile banners get one bounded roster refresh when a stale shared",
+      "The Fortnite hero preset now uses the two-style Catwoman artwork, while",
+      "DMHub now opens the Video Background editor directly; playback is free and",
+      "Founder claims now mean $67 once for lifetime MAXXER+, a permanent numbered",
+      "Release notes are attached to the GitHub release so the in-app updater shows"
+    ]
+  },
+  {
+    "date": "2026-10-15",
+    "product": "Viewmaxxing",
+    "productSlug": "viewmaxxing",
+    "version": "Blue VOD clean route + catalog additions",
+    "title": "Viewmaxxing adds clean VOD routes and autumn catalog releases.",
+    "body": "A new clean Web-DL stream server provides seamless fallback while autumn releases join the catalog.",
+    "items": [
+      "Exposed Blue VOD clean route as a selectable server and automatic failover in the native player.",
+      "Routed Buddy (2026) to clean 1080p Web-DL streams and added recurrence playback safeguards.",
+      "Admitted Matchbox (2026) and initial Black Clover Season 5 endpoints with dual audio verification."
+    ]
+  },
+  {
+    "date": "2026-10-09",
+    "product": "Snipemaxxer",
+    "productSlug": "snipemaxxer",
+    "version": "v0.3.14 + companion v0.1.6",
+    "title": "Snipemaxxer brings the lobby report to your phone.",
+    "body": "The paired companion flow now carries the live Valorant lobby report to a phone while the desktop release keeps the source-PC and Riot Client boundary explicit.",
+    "items": [
+      "Adds Install / Pair / Play guidance with direct companion and mobile links on the Snipemaxxer page.",
+      "Publishes companion v0.1.6 with roster identity, team and streak context, last-seen signals, and weapon-aware skin rows.",
+      "Publishes desktop v0.3.14 alongside the companion release with the current Valorant data path and updater packaging repair carried forward.",
+      "Keeps the source PC and Riot Client requirement visible instead of implying that the phone view is cloud-only."
+    ]
+  },
+  {
+    "date": "2026-10-08",
+    "product": "Playlistmaxxing",
+    "productSlug": "playlistmaxxing",
+    "version": "SoundCloud recovery + popout pause",
+    "title": "Playlistmaxxing makes playback recovery easier to trust.",
+    "body": "SoundCloud starts and pause edges now stay inside bounded recovery paths, while popout and light-mode surfaces keep the current track easier to follow.",
+    "items": [
+      "Gives slow SoundCloud starts time to prove readiness before spending retries.",
+      "Treats a real pause gesture as authoritative and fences stale provider callbacks.",
+      "Guards Spotify handoffs against unintended loops and keeps queue advancement forward-only.",
+      "Improves light-mode karaoke readability and keeps popout pause state aligned with playback."
+    ]
+  },
+  {
+    "date": "2026-10-08",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.90",
+    "title": "Discordmaxxer v0.7.90",
+    "body": "Maintenance release — under-the-hood fixes and improvements."
+  },
+  {
+    "date": "2026-10-08",
+    "product": "Optimizationmaxxing",
+    "productSlug": "optimizationmaxxing",
+    "version": "v0.4.19",
+    "title": "Optimizationmaxxing v0.4.19",
+    "items": [
+      "Background standby cleanup is off by recommendation. Users can test a guarded one-shot without installing a recurring task, with clear A/B guidance; current scripts skip detected supported games (best-effort only).",
+      "Pinnacle Asta previews live values for the rig-matched Fortnite catalog, lets you select exact rows, and keeps higher-risk review actions separately confirmed; firmware stays manual.",
+      "Asta rechecks selected settings immediately before applying and pauses for review if a setting changed while you were reviewing the plan.",
+      "Tune Now and Your Tune report mismatches without guessing what caused them; Optimization Lab distinguishes local proxy evidence from real Fortnite capture."
+    ]
+  },
+  {
     "date": "2026-10-06",
     "product": "AdBlock-Maxxer",
     "productSlug": "adblockmaxxer",
@@ -49,6 +1388,57 @@
       "Retries the current live HLS session once before tearing it down.",
       "Waits for presented video frames before clearing the recovery state.",
       "Keeps the existing full fresh-resolve path for persistent HLS failures."
+    ]
+  },
+  {
+    "date": "2026-10-05",
+    "product": "Streammaxxing",
+    "productSlug": "streammaxxing",
+    "version": "v0.1.63",
+    "title": "Streammaxxing keeps tournament tracking moving.",
+    "body": "Once you select the event and show it on stream, tournament points and cutoff refresh in the background while the overlay stays responsive.",
+    "items": [
+      "Refreshes the selected Epic event's cutoff and current-day points about every 75 seconds.",
+      "Retries an unavailable tournament list and bounded API failures instead of leaving the card stuck.",
+      "Prevents overlapping standings requests and aborts hung public-board calls after 15 seconds.",
+      "Ships the signed v0.1.63 updater release."
+    ]
+  },
+  {
+    "date": "2026-09-26",
+    "product": "AdBlock-Maxxer",
+    "productSlug": "adblockmaxxer",
+    "version": "v1.6.23",
+    "title": "AdBlock-Maxxer now includes one-click YouTube Companion setup.",
+    "body": "The Chrome/Brave download now includes the YouTube Companion and clearer setup guidance for server-enforced YouTube playback.",
+    "items": [
+      "The companion installer is included with the extension download and registers the local helper for Brave, Chrome, and Edge.",
+      "Popup, welcome, and download copy explain that the companion makes enforced YouTube videos play ad-free.",
+      "The companion remains optional for normal ad blocking and uses negligible resources while idle."
+    ]
+  },
+  {
+    "date": "2026-09-24",
+    "product": "Optimizationmaxxing",
+    "productSlug": "optimizationmaxxing",
+    "version": "v0.4.11",
+    "title": "Optimizationmaxxing v0.4.11",
+    "items": [
+      "Pinnacle Asta previews live values for the rig-matched Fortnite catalog, lets you select exact rows, and keeps higher-risk review actions separately confirmed; firmware stays manual.",
+      "Asta rechecks selected settings immediately before applying and pauses for review if a setting changed while you were reviewing the plan.",
+      "Tune Now and Your Tune report mismatches without guessing what caused them; Optimization Lab distinguishes local proxy evidence from real Fortnite capture."
+    ]
+  },
+  {
+    "date": "2026-09-24",
+    "product": "Optimizationmaxxing",
+    "productSlug": "optimizationmaxxing",
+    "version": "v0.4.10",
+    "title": "Optimizationmaxxing v0.4.10",
+    "items": [
+      "Verified transactional tuning captures pre-state, reads eligible actions back, and attempts reverse-order rollback with per-action receipts.",
+      "Rig-aware closed-loop evidence uses exact board/CPU/SPD guidance and named per-game PresentMon capture contracts instead of treating proxies as Fortnite proof.",
+      "NVIDIA profiles carry review/hash/rollback metadata, exported profiles can be diffed read-only, and driver guidance keeps a schema-checked last-known-good response offline."
     ]
   },
   {

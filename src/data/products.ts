@@ -39,11 +39,6 @@ export type ProductZone = {
         kind: 'chips';
         chips: Array<{ label: string; value: string; emphasize?: boolean }>;
         caption?: string;
-      }
-    | {
-        kind: 'tiles';
-        tiles: Array<{ label: string; value: string; mark?: string }>;
-        caption?: string;
       };
 };
 
@@ -502,7 +497,7 @@ export const products: Product[] = [
     slug: 'dropmaxxer',
     name: 'Dropmaxxer',
     category: 'Fortnite',
-    status: 'beta',
+    status: 'dev',
     version: releaseRegistry.dropmaxxer.version ?? undefined,
     tagline: 'Stop guessing your drop.',
     description:
@@ -540,7 +535,7 @@ export const products: Product[] = [
     icon: '/logos/dropmaxxer-icon.svg',
     accentHex: '#4c51f7',
     accent2Hex: '#ffb454',
-    screenshots: ['/screenshots/dropmaxxer/season42-override-map.webp'],
+    screenshots: ['/screenshots/dropmaxxer/current-season-map.webp'],
     heroStat: { value: '2', label: 'routes per drop · fastest + safe' },
     zones: [
       {
@@ -574,8 +569,8 @@ export const products: Product[] = [
         body: 'POIs are sourced from the current same-origin season bundle and refreshed with the map build. No legacy names. No arrows pointing at last-chapter rubble.',
         visual: {
           kind: 'image',
-          src: '/screenshots/dropmaxxer/season42-override-map.webp',
-          alt: 'Current Fortnite Chapter 7 Season 4 Override map with labeled POIs',
+          src: '/screenshots/dropmaxxer/current-season-map.webp',
+          alt: 'Current Fortnite Infinite Season 1 Barrier Bay map with labeled POIs',
         },
       },
     ],
@@ -614,21 +609,21 @@ export const products: Product[] = [
     slug: 'aimmaxxer',
     name: 'Aimmaxxer',
     category: 'Training',
-    status: 'soon',
+    status: 'beta',
     version: releaseRegistry.aimmaxxer.version ?? undefined,
-    tagline: 'Warm up right. Per game.',
+    tagline: 'Find your limiter. Warm up with purpose.',
     description:
-      'Best aim-routine warmups for now — plus mouse-skate guidance and the setup details that shape your feel. The real-deal Aimmaxxer V2 is currently in the works.',
+      "A quick aim check that helps identify your limiter and points you to a focused KovaaK's warm-up. If that's not enough, Aimmaxer V2 is out now — assist your aim today.",
     longDescription:
-      "Start with a focused ten-minute warmup in KovaaK's for the game you actually play, then learn which mouse skates and setup choices change your feel. Aimmaxxer V2 — the full trainer — is currently in the works.",
+      "Run a local, no-account check of flicking, tracking, and switching with enough time for a useful sample. Then copy a game-specific KovaaK's routine and retest after your block. Aimmaxxer V2 adaptive training is in development.",
     features: [
       {
-        title: '4 metrics. 4 drills.',
-        body: 'Sensitivity, prediction, anchor, trigger — measured separately, drilled separately.',
+        title: '3 aim signals. One next step.',
+        body: 'Flicking, tracking, and switching are measured in a short local browser run, then translated into a focused routine.',
       },
       {
-        title: 'Your sens. Your routine.',
-        body: 'Routine adapts to your DPI, sensitivity, and play style. Not the other way around.',
+        title: 'Your game. Your routine.',
+        body: "Choose the game and goal, copy a real KovaaK's share code, and start a focused ten-minute block. No account required.",
       },
     ],
     primaryCta: releaseRegistry.aimmaxxer.installerUrl
@@ -640,35 +635,35 @@ export const products: Product[] = [
     glyph: '◎',
     logo: '/logos/aimmaxxer.png',
     icon: '/logos/aimmaxxer-icon.png',
-    accentHex: '#f3af19',
+    accentHex: '#d11820',
     heroStat: { value: '6', label: 'games · a warmup for each' },
     zones: [
       {
-        eyebrow: '01 · The Metrics',
-        headline: "Aim is four things. Drilled four ways.",
-        body: 'Sensitivity, prediction, anchor, trigger. KovaaK\'s hands you 200 scenarios. We measure the 4 that fix what\'s actually broken, and drill each separately.',
+        eyebrow: '01 · The Read',
+        headline: 'Three skills. One clear next step.',
+        body: 'A short local run checks flicking, tracking, and switching. If there is not enough confirmed input, it stays inconclusive instead of inventing a weakness.',
         visual: {
           kind: 'chips',
           chips: [
-            { label: 'Sensitivity', value: 'drilled' },
-            { label: 'Prediction', value: 'drilled' },
-            { label: 'Anchor', value: 'drilled' },
-            { label: 'Trigger discipline', value: 'drilled' },
+            { label: 'Flicking', value: 'measured' },
+            { label: 'Tracking', value: 'measured' },
+            { label: 'Switching', value: 'measured' },
+            { label: 'Confidence', value: 'shown' },
           ],
-          caption: 'Four independent measurements · four independent drills',
+          caption: 'Confirmed input first · recommendation second',
         },
       },
       {
-        eyebrow: '02 · The Routine',
-        headline: "Adapts to your sens.",
-        body: 'Your DPI, your in-game sensitivity, your play style. The routine flexes around them — not the other way around. No "use 800 DPI" prescriptions.',
+        eyebrow: '02 · The Block',
+        headline: 'From read to routine.',
+        body: "Choose the game you play, copy a real KovaaK's share code, and spend ten focused minutes on the skill that needs the most attention. Retest after the block.",
         visual: {
           kind: 'chips',
           chips: [
-            { label: "KovaaK's — one fixed sens prescription", value: 'static' },
-            { label: 'Aimmaxxer — adapts to your DPI + style', value: 'adaptive', emphasize: true },
+            { label: 'Game-specific routine', value: 'selected' },
+            { label: '10 minute block', value: 'focused', emphasize: true },
           ],
-          caption: 'Calibration model · static vs adaptive',
+          caption: 'A useful next action, not a mystery score',
         },
       },
     ],
@@ -681,9 +676,9 @@ export const products: Product[] = [
     version: releaseRegistry.viewmaxxing.version ?? undefined,
     tagline: 'One app. Every mood. Zero bills.',
     description:
-      'The free Android TV app for VSeeBox V3, SuperBox V3, and other compatible boxes: ad-free YouTube, movies, TV, anime, and Twitch in one D-pad-first home, with search, Continue Watching, For You, captions, sub/dub, and automatic best-server selection. A new PC web version is in beta at view.maxxtopia.com — no subscription required.',
+      'The free Android TV app for VSeeBox V3, SuperBox V3, and other compatible boxes: ad-free YouTube, movies, TV, anime, and Twitch in one D-pad-first home, with search, Continue Watching, For You, captions, sub/dub, and automatic best-server selection. The new Windows desktop app is the better PC experience and is in beta; view.maxxtopia.com remains the quick no-install web beta. No subscription required.',
     longDescription:
-      'Viewmaxxing is the free, remote-first Android TV app for VSeeBox V3, SuperBox V3, and other compatible boxes. It puts ad-free YouTube, movies, TV, anime, and Twitch on one home screen, with search, Continue Watching, For You, captions, sub/dub, and automatic best-server selection. The new PC web version is in beta at view.maxxtopia.com; no subscription is required, and the box app needs no account.',
+      'Viewmaxxing is the free, remote-first Android TV app for VSeeBox V3, SuperBox V3, and other compatible boxes. It puts ad-free YouTube, movies, TV, anime, and Twitch on one home screen, with search, Continue Watching, For You, captions, sub/dub, and automatic best-server selection. On Windows, the new desktop app is the better PC experience, while the browser beta at view.maxxtopia.com is the quick no-install fallback. No subscription or account is required.',
     features: [
       {
         title: 'Five surfaces. One app.',
@@ -708,7 +703,7 @@ export const products: Product[] = [
       { label: 'Price', value: 'Free' },
       { label: 'Account', value: 'None' },
     ],
-    primaryCta: { label: 'Get it free — Discord #free-stuff', href: 'https://discord.gg/S78eecbWdx', external: true },
+    primaryCta: { label: 'Get it on your box', href: '#viewmaxxing-box-setup' },
     secondaryCta: { label: 'Launch PC Web Beta', href: 'https://view.maxxtopia.com', external: true },
     glyph: '◐',
     logo: '/logos/viewmaxxing.png',
@@ -817,7 +812,7 @@ export const products: Product[] = [
       },
       {
         title: 'Twitch ads gone. Quality comes back.',
-        body: 'A backup-stream swap hides the ad break — you may see a brief dip while it swaps, then it restores to your source quality (up to 1080p60). Other Twitch blockers just strand you at 480p with a "blocking ads" banner. Optional quality lock also stops Twitch\'s auto-quality from downgrading you the rest of the time.',
+        body: 'Twitch live midrolls and VOD ad decisions stay ad-free — AdBlock-Maxxer blocks the current VOD ad-decision route before it can replace the player, retires the picture-by-picture fallback that can expose a valid manifest without delivering media, and keeps the visible autoplay fallback with picture and sound. It avoids handing Twitch an ad-marked feed or parking you on a black "Blocking ads" loader. Optional quality lock also stops Twitch\'s auto-quality from downgrading you the rest of the time.',
       },
       {
         title: "YouTube that doesn't freeze.",
@@ -860,7 +855,7 @@ export const products: Product[] = [
       {
         eyebrow: '02 · The Quality',
         headline: 'Twitch ads gone. The quality comes back.',
-        body: 'Most Twitch blockers "work" by quietly leaving you on a low-res ad-free feed — you lose the ad and the quality. AdBlockMaxxer swaps in a backup stream to hide the break, then restores your source quality once it\'s over (a brief dip during the swap is normal). An optional quality lock keeps Twitch\'s auto-quality from downgrading you the rest of the time.',
+        body: 'Most Twitch blockers "work" by quietly leaving you on a low-res ad-free feed — you lose the ad and the quality. AdBlockMaxxer blocks Twitch\'s current VOD ad-decision request before playback sees it, then uses the visible autoplay fallback only during live ad breaks, retires picture-by-picture candidates that can stall without delivering media, strips fresh recovery segments, and demotes a stalled fallback once before rebuilding playback. It keeps showing picture and sound instead of waiting on a black loading screen or intentionally allowing the ad-marked feed, then restores source quality when recovery is stable. An optional quality lock keeps Twitch\'s auto-quality from downgrading you the rest of the time.',
         visual: {
           kind: 'bars',
           bars: [
@@ -1307,7 +1302,7 @@ export const products: Product[] = [
     description:
       'A native Windows crosshair studio for competitive players: build a reticle, assign it to gameplay states, and keep the runtime separate from the editor.',
     longDescription:
-      'Create a centered crosshair with vector layers or imported media, assign different looks to slots and ADS, then launch the small Runtime when you play. The current preview is portable and intentionally non-invasive: no injection, game-memory reads, DirectX hooks, or synthetic input.',
+      'Create a centered crosshair with vector layers or imported media, assign different looks to slots and ADS, then launch the small Runtime when you play. The public Windows build is portable and intentionally non-invasive: no injection, game-memory reads, DirectX hooks, or synthetic input.',
     features: [
       {
         title: 'Build it without a mystery box.',
@@ -1395,15 +1390,15 @@ export const products: Product[] = [
       },
       {
         eyebrow: '04 / RELEASE',
-        headline: 'A preview you can actually inspect.',
-        body: 'v0.1.14 is published as a portable Windows x64 ZIP. The public download and updater manifest are live; package integrity, app installation, and the physical pass-through acceptance are verified separately.',
+        headline: 'A public build you can inspect.',
+        body: 'v0.1.14 is published as a portable Windows x64 ZIP. The public download and updater manifest are live, with package integrity verified separately.',
         visual: {
           kind: 'bars',
           bars: [
             { label: 'Source + release build', value: 'Passed', ratio: 1, emphasize: true },
             { label: 'Extracted package smoke', value: 'Passed', ratio: 1, emphasize: true },
             { label: 'Public download host', value: 'Live', ratio: 1 },
-            { label: 'Real Fortnite + Notepad', value: 'Passed', ratio: 1 },
+            { label: 'Fullscreen path', value: 'DX12 / Flip Model', ratio: 1 },
           ],
           caption: 'The download, manifest, updater, and physical pass are all named gates.',
         },

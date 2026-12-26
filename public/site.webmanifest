@@ -1,0 +1,17 @@
+{
+  "name": "Maxxtopia",
+  "short_name": "Maxxtopia",
+  "description": "Native gaming utilities for the players who count frame times.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0612",
+  "theme_color": "#0a0612",
+  "icons": [
+    {
+      "src": "/maxxtopia-clavicular-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

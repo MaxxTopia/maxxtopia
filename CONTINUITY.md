@@ -1,5 +1,139 @@
 # Maxxtopia continuity addendum
 
+## Playlistmaxxing skip-sections update -- 2026-12-15
+
+- Added one newest-first `src/data/changelog.json` entry for Playlistmaxxing's
+  `Skip sections` timing feature. The approved title, body, and three bullets
+  describe multiple middle-section skip ranges, preview-before-save, and
+  timing persistence through playlists and shared codes.
+- Verification passed in isolated checkout
+  `C:\Users\Diggy\.codex\worktrees\playlistmaxxing-update-20261215\maxxtopia`:
+  JSON/schema checks, `git diff --check`, `npm ci`, and `npm run build` with
+  release-truth and sitemap checks. The generated `/updates`, `/updates.json`,
+  and RSS artifacts contained the approved entry.
+- Commit `c3c6e6e` was pushed to `origin/main`. GitHub Actions deployment
+  `49596117352` completed successfully, including the production build and
+  Cloudflare Pages deploy. Live `/updates/`, `/updates.json`, and `/rss.xml`
+  returned HTTP 200 and matched the exact approved copy.
+- The update was mirrored once through the Maxxbot API to `#updates` as
+  message `1582442515766968473`. The read-back matched the title, body,
+  bullets, product link, established Playlistmaxxing thumbnail, author/footer
+  format, and Discord's `SUPPRESS_NOTIFICATIONS` flag. No channel permissions,
+  reactions, mentions, DMs, or other update cards were changed.
+- The Playlistmaxxing feature itself remains live-verified from its existing
+  release state, with Diggy still owing the hard-refresh, YouTube/SoundCloud
+  cut, iPhone Brave + Tribit lock-screen, Discover Mix, and unattended queue
+  checks recorded in the Playlistmaxxing continuity note. Best next move:
+  run those user/device checks and keep the optional DJ-style crossfade
+  deferred until the cut behavior is accepted.
+
+## Standings command center UX pass - 2026-10-29
+
+- Implemented the next standings UX pass in the isolated worktree
+  `C:\Users\Diggy\projects\maxxtopia-standings-command-center`, based on the
+  published `30c1a88` source. The canonical dirty checkout was not edited.
+- The standings page now leads with a live event desk separated into Live now,
+  Next up, and Recently completed; uses a readable event-path stage navigator;
+  defaults to Top 10; persists event, round, region, board size, and player
+  search state in the URL; and keeps the compact Format & Scoring control.
+- Search now accepts events, rounds, regions, and loaded provider-snapshot
+  player names. A player match is visibly highlighted and labeled above the
+  board; clearing search restores the normal board. Search-result copy wraps
+  without text clipping.
+- Added explicit board trust states for live provisional data, upcoming data,
+  completed provider snapshots, stale last-good data, and unavailable data.
+  Payout display continues to use the deployed prize-pool Worker contract.
+- Provider catalog check on 2026-10-29 returned HTTP 200, 500 rounds total,
+  0 currently live, 70 upcoming, and 430 recent. Direct FNCS Solo Final EU
+  standings returned HTTP 200 with 10 rows and the published $253,500 prize
+  pool. This is evidence of the upstream route, not a production UI release.
+- Verification passed in the isolated checkout: `npm run build`, release-truth
+  check, sitemap check, `npm run test:standings-search` (6/6),
+  `npm run test:standings-pagination` (3/3), and `git diff --check`. Worker-backed
+  local preview was exercised at `http://127.0.0.1:4326/standings/`; deep-link,
+  event search, player search, clear-search, stage switching, and desktop
+  no-horizontal-overflow checks passed.
+- Release state: source changes are local and uncommitted in the isolated
+  worktree; nothing was pushed or deployed in this pass. The previously
+  deployed payout Worker and published `30c1a88` site remain the production
+  baseline. Diggy still owes explicit approval for publish plus production
+  browser verification after deployment. Best next move: review this local
+  preview, then authorize the normal Pages release if the UI is accepted.
+
+## Standings cumulative and stream-overlay clarity pass - 2026-10-29
+
+- Added a provider-safe cumulative affordance for multi-stage events. The UI
+  renders a real cumulative board only when the provider supplies explicit
+  cumulative/overall metadata. When the catalog exposes separate days but no
+  combined board, it shows a clearly marked `NOT PUBLISHED` card with an
+  explanation; it never adds partial day snapshots together.
+- Made the board details and `Why snapshot?` trust note foldable so the page
+  opens on the standings instead of a wall of metadata. The details summary
+  still exposes the selected day, round, region, board size, and update time.
+- Stream overlay URLs now retain the selected event and window while removing
+  player/search filters, so the overlay is a clean top snapshot. Overlay mode
+  keeps its provider auto-refresh status and next-check indicator, and the
+  normal page explains that cumulative/full-field views appear only when
+  published by the provider.
+- Local verification passed after the final source edit: `npm run build`,
+  `npm run test:standings-search` (6/6), `npm run test:standings-pagination`
+  (3/3), `git diff --check`, local desktop browser review, cumulative-
+  unavailable explanation click, and expanded board-details review. The local
+  overlay route was verified separately after fixing the root overlay CSS
+  selectors: discovery, stage navigation, and board metadata are hidden while
+  the selected provider snapshot, 10 rows, and auto-refresh status remain.
+  Production overlay behavior remains unverified until release.
+- Release state: these source changes are built and locally reviewed but not
+  committed, pushed, or deployed. The canonical dirty checkout remains
+  untouched, `.wrangler/` remains untracked and unstaged, and the existing
+  production release is still the baseline. Diggy approval is required before
+  pushing `main` and triggering the normal Cloudflare Pages workflow.
+
+## Standings cumulative and stream-overlay release - 2026-10-29
+
+- Diggy authorized publication of commit `4c96240`. The focused commit was
+  pushed from the isolated checkout to `origin/main`; the canonical dirty
+  checkout remained untouched.
+- GitHub Actions deployment run `40867329401` completed successfully. It ran
+  the repository build and deployed the Cloudflare Pages project `maxxtopia`.
+  The only annotations were the existing Node 20 action-transition and Ubuntu
+  26 runner notices; they did not fail the release.
+- Production verification passed on 2026-10-29. The normal standings URL and
+  the overlay URL returned HTTP 200 and rendered the new cumulative-availability
+  card, foldable board metadata, provider-ranked snapshot, and live `$253,500`
+  prize pool for the selected FNCS Solo Final EU Day 2 board.
+- The deployed overlay rendered only the selected top-ten snapshot, showed
+  `Auto-updating · next check 90s`, hid discovery/stage/metadata clutter, and
+  kept the full-board return link. The browser console error check was empty.
+- Release state: the source is deployed and browser-verified live. The public
+  provider currently exposes Day 1 and Day 2 but no authoritative cumulative
+  board, so the UI correctly marks cumulative standings as not published
+  instead of adding partial snapshots. The next useful user-owned check is to
+  try the live cumulative explanation and overlay URL during a real stream
+  layout.
+
+## Standings command center production release - 2026-10-29
+
+- Diggy authorized the normal Pages release after the local review. Focused
+  commit `7246b10` was pushed from the isolated checkout to `origin/main`;
+  the canonical dirty checkout remained untouched.
+- GitHub Actions deployment run `40865167205` completed successfully. The
+  workflow ran `npm ci`, `npm run build`, and the production Cloudflare Pages
+  deployment for project `maxxtopia`. The only annotations were upstream
+  runner warnings about the Node 20 action transition and Ubuntu 26 migration;
+  they did not fail the release.
+- Production verification passed on 2026-10-29: `https://maxxtopia.com` and
+  the standings route returned HTTP 200 with security headers; the documented
+  `/snipemaxxer` route returned a normal 308 slash redirect followed by HTTP
+  200. The public catalog and standings API returned HTTP 200; the selected
+  FNCS Solo Final EU snapshot returned 10 rows and a `$253,500` prize pool.
+- The deployed browser review showed the event desk, stage path, search bar,
+  compact Format & Scoring control, Top 10 board, published payouts, and
+  completed provider-snapshot state. Browser console errors were empty.
+- The final live state is deployed and verified. The next useful check is a
+  fresh mobile visual pass during a normal user review; no mobile viewport
+  claim is made here because the available browser tab remained desktop-sized.
+
 ## Viewmaxxing provider reliability update and accent separation - 2026-08-20
 
 - Published a significant Viewmaxxing web update for bounded provider failure
@@ -865,3 +999,272 @@ For future Betmaxxing source updates, rebuild its `dist`, replace only `public/b
 - Existing unrelated tracked and untracked work remains preserved. No Diggy-
   owed field test is required. Best next action: use an explicit
   `publicVersion` only when a real product milestone warrants `v2` or later.
+
+## Snipemaxxer companion CTA refresh -- 2026-10-09
+
+- Updated only `src/data/products.ts` so the already-published Snipemaxxer mobile companion section links to the live 0.1.8 installer instead of retired 0.1.6.
+- `npm run build` passed release-truth, sitemap, and Astro checks. The local `/snipemaxxer/` route rendered the companion section at desktop and mobile sizes with the install, pair, play, download, and mobile-view actions visible.
+- This is a site-only CTA refresh; the companion and mobile Worker were released separately. The remaining field gate is a real gaming-PC, Riot Client, phone, and lobby test.
+
+## Snipemaxxer companion CTA refresh -- 2026-10-26
+
+- Updated only `src/data/products.ts` so the public Snipemaxxer mobile companion
+  section links to the live 0.1.9 installer. The previous 0.1.8 artifact was
+  retired after the 0.1.9 release, so keeping the older link would have made
+  the site's download button return 404.
+- Verification target: `npm run build`, then the live `/snipemaxxer/` page must
+  show `Maxxtopia-Companion-Setup-0.1.9.exe` and no retired 0.1.8 CTA.
+- The companion and mobile Worker remain separately released. The remaining
+  field gate is still a real gaming-PC, Riot Client, phone, and known-history
+  lobby test after the companion updates.
+
+## Standings full finals field and computed cumulative -- 2026-10-29
+
+- Scoped continuation uses the isolated frontend worktree
+  `C:\Users\Diggy\projects\maxxtopia-standings-command-center` and isolated
+  Worker worktree `C:\Users\Diggy\projects\snipemaxxer-standings-full-field-cumulative`.
+  The canonical dirty checkouts were not edited. The site release is committed
+  as `d7343bf`, pushed to `origin/main`, and deployed through Pages workflow
+  `40870559829`. The Worker release is committed as `c89e79d` in the isolated
+  worktree, pushed to `snipemaxxer` `origin/master`, and deployed as Worker version
+  `bf613e63-84e9-4731-b523-b9b6b8e25845`.
+- Updated `src/pages/standings.astro` so the public finals board requests and
+  displays the provider field up to a 100-player safety cap. It clearly marks
+  a scan as partial when the provider proves there are more rows, keeps player
+  search bounded to the loaded field, and keeps the stream overlay at Top 5 or
+  Top 10.
+- Updated `worker/src/index.js` so `limit=100` scans provider pages with a
+  terminal/total check instead of silently returning the first snapshot. The
+  overlay can request `cumulative=1`; when the provider has no combined board,
+  the Worker merges complete sibling day boards by stable team/player IDs and
+  sums their points. It only labels cumulative data complete after every
+  required day scan is complete and within the cap. Otherwise it returns the
+  selected provider board with an explicit cumulative-unavailable reason.
+- A complete cumulative calculation can still be more than 100 distinct
+  players across day boards. The cumulative Top 10 remains usable, while the
+  public cumulative field is marked capped at 100. No fabricated full-field or
+  cumulative claim is made when pagination or identity data is incomplete.
+- Verification passed after the final patch: `npm run build` (28 Astro pages),
+  `npm run test:standings-search` (6/6),
+  `npm run test:standings-pagination` (3/3), `node --check worker/src/index.js`,
+  `git diff --check`, and `npx wrangler deploy --dry-run --config
+  worker/wrangler.toml` (137.61 KiB upload, expected bindings).
+- Production verification passed on the live Europe FNCSSolo Final Day 2
+  route. The full-field API and browser board returned 100 rows with
+  `scanComplete=true` and `scanLimited=false`; the exact cumulative overlay
+  request (`limit=10&cumulative=1`) returned 10 rows with
+  `cumulativeAvailable=true`, `cumulativeAccuracy=complete`, and Day 1 plus
+  Day 2 windows. The refreshed live browser overlay showed `CUMULATIVE ·
+  COMPLETE`, 12 games per player, and the expected Top 10.
+- The remaining gate is Diggy's visual/stream acceptance of the deployed
+  routes. The public API is intentionally capped at 100 rows for resource
+  safety; the overlay remains Top 5 or Top 10. If the provider exposes more
+  than the cap or cannot prove pagination/identity completeness, the UI must
+  retain its explicit partial/unavailable state rather than inventing a full
+  field or cumulative result.
+
+## MontageMaxxer truthful controls preview -- 2026-10-29 (local, not published)
+
+- Replaced the retired marketing-page editor mockup with a dedicated
+  `/montagemaxxer/preview/` route. The hero `See the controls` CTA now lands
+  there, while the preserved `#controls` section remains the canonical
+  `01 · The controls` copy the user approved.
+- The new preview uses four captures from the real public MontageMaxxer beta
+  editor for the overview, title/outro controls, audio controls, and timeline
+  states. It does not draw fake controls or imply that the marketing page is
+  the editor. It links directly to the beta workspace for the interactive
+  experience and explains that the page itself is read-only.
+- Added the four image assets under
+  `public/screenshots/montagemaxxer/`, added the route to
+  `src/pages/sitemap.xml.ts`, removed the deleted mockup markup and CSS, and
+  removed the unused orbit/noise background rules from the landing page.
+- Verification completed locally: `npm run build` passed (30 Astro pages,
+  release-truth and sitemap checks included), `git diff --check` passed, the
+  local preview route rendered with its expected headings, links, and four
+  image assets, and the local landing-page AX tree confirms the CTA resolves
+  to `/montagemaxxer/preview/`.
+- Production remains the previous release `4d44408` with Pages workflow
+  `40890620283` and Worker deployment `414ad807-cf6d-4cb6-a3be-bf2f254d7ef1`.
+  No commit, push, or deploy was made for this correction. The next action is
+  Diggy's visual acceptance of the local route; publish only after approval.
+
+## MontageMaxxer preview CTA privacy correction -- 2026-10-29 (local, not published)
+
+- Replaced both `Open the live beta editor` links on
+  `/montagemaxxer/preview/` with the existing direct download CTA for the free
+  Windows beta. The public preview no longer points visitors at the private
+  machine-backed editor or its sign-in prompt.
+- Kept the read-only controls preview and its `Read the controls` navigation.
+  Updated the supporting copy so users understand that the downloaded editor
+  runs locally and keeps clips on their Windows PC by default.
+- No commit, push, or Pages deployment was made. The source checkout remains
+  dirty with unrelated work preserved. Verify the local route, then publish
+  only after Diggy approves the final CTA wording.
+
+## MontageMaxxer controls preview published -- 2026-10-29
+
+- Diggy approved publication of the focused preview release. The changes were
+  committed as `aff99ca` on top of remote `main` `2166428`, pushed to
+  `origin/main`, and deployed by Pages workflow `40897524419`. The deploy
+  completed successfully; Wrangler reported deployment
+  `https://10e246a4.maxxtopia.pages.dev`.
+- The public `/montagemaxxer/preview/` route is read-only and keeps the four
+  real editor screenshots. Both former live-editor CTAs now download the free
+  Windows beta from `dl.maxxtopia.com`; the page explains that clips stay on
+  the user's own PC. The landing-page `See the controls` CTA resolves to the
+  preview route.
+- Production verification passed with GET requests: the preview and landing
+  routes returned 200; the preview contained two download CTAs and download
+  URLs, one `Read the controls` link, the local-PC privacy copy, and zero
+  `Open the live beta editor` labels. All four screenshot assets returned 200
+  as `image/png` from `maxxtopia.com`.
+- Local and CI verification passed: release-truth and sitemap checks,
+  `astro build` for 30 pages, and `git diff --check`. GitHub Actions emitted
+  only the existing Node.js 20 and ubuntu-latest migration warnings; the
+  deployment itself succeeded.
+- Remaining gate: Diggy's visual acceptance of the live route and a normal
+  download/install test of the Windows beta. Do not restore a public link to
+  the machine-backed editor unless its access boundary is intentionally
+  changed.
+
+## Event desk region filters -- 2026-10-29
+
+- Added a visible `Event desk region` selector to the live event desk in
+  `src/pages/standings.astro`. It uses the existing canonical `region` state,
+  so changing it reloads the live, next-up, and recently completed catalog as
+  well as the selected board. The old duplicate selector was removed from the
+  collapsed Board details panel so region choice is no longer hidden.
+- The selector includes All regions, NAC, NAW, EU, BR, ASIA, OCE, and ME.
+  The live-count pill now names the active scope, and the mobile layout keeps
+  the selector full width. The Board details controls were reduced to the
+  search and public-board view without an empty desktop column.
+- Verification passed: `npm run build`, standings search tests (6/6),
+  standings pagination tests (3/3), `git diff --check`, and a local browser
+  preview. The local preview visibly selected `NAW` from the URL state. A
+  read-only production API check returned 211 NAW windows and only `NAW`
+  regions for `region=NAW`, while the all-region catalog returned 500 windows
+  across seven regions.
+- Local code commit is `cc0c2d9`. No push or deployment was performed in this
+  scoped feature turn; the release gate remains Diggy's authorization to push
+  and publish this frontend change. The existing `.wrangler/` untracked state
+  was preserved. Best next move: publish, then verify the live event desk by
+  switching from All regions to NAW and confirming both Next up and Recently
+  completed cards change.
+
+## Search-focused guide expansion -- 2026-11-19
+
+- Expanded the existing guide system with two new, search-intent-led guides:
+  `/guides/set-up-stream-alerts-obs/` for Streammaxxing and
+  `/guides/combine-music-library/` for Playlistmaxxing. Updated the Discord
+  guide title, metadata, and opening copy to target lightweight Discord use on
+  Windows, and refreshed the guide hub copy for players, streamers, and
+  listeners.
+- Kept the established guide architecture and visual language: `GuideLayout`,
+  shared gx hero/card/callout styles, product accent colors, breadcrumbs,
+  Article and Breadcrumb JSON-LD, related guides, and product CTAs. No new
+  visual system or external assets were introduced. Claims are tied to the
+  existing Streammaxxing and Playlistmaxxing product copy and state honest
+  limits where playback or provider behavior can vary.
+- Verification passed: `npm run build` (32 Astro pages, release-truth and
+  sitemap checks), `git diff --check`, generated HTML contract checks for one
+  H1 plus canonical/Article/Breadcrumb metadata, local GETs, and in-app browser
+  visual/DOM checks confirming the shared aesthetic, headings, related links,
+  CTAs, canonical metadata, and sitemap entries. Metadata descriptions were
+  tightened to 144-159 characters for the three affected guides.
+- Published as commit `4ead62d` from isolated checkout
+  `C:\Users\Diggy\projects\maxxtopia-seo-20261117` via GitHub Actions run
+  `44606524356`; the Cloudflare Pages deployment succeeded. Production GETs
+  returned 200 for the guide hub, Discord guide, both new guides, and
+  `sitemap-0.xml`; live content and both new sitemap URLs were confirmed. The
+  canonical dirty checkout was not modified.
+- Search performance is intentionally unclaimed until Google recrawls the new
+  URLs. No Diggy-owed product or device test remains for this content-only
+  release; the next useful action is to watch Search Console and Cloudflare
+  analytics after 7-14 days and compare impressions, clicks, queries, and
+  guide-to-product paths against the existing baseline.
+
+## Valorant and Aimmaxxer guide release -- 2026-11-19 (local checkpoint)
+
+- Added two focused guides to the existing `GuideLayout`/`gx-*` system:
+  `/guides/snipemaxxer-valorant-mobile-setup/` covers Valorant rank/RR,
+  teammate intel, conditional skins, reports, and the single-PC, two-PC, and
+  companion-backed phone routes. `/guides/use-aimmaxxer-aim-trainer/` covers
+  the current local read, flicking/tracking/switching evidence, the focused
+  KovaaK's block, retest loop, and the fact that V2 adaptive training remains
+  in development.
+- Removed the homepage-only `Find your fix` / `Start with the problem` block
+  from `src/pages/index.astro`. The dedicated `/guides/` hub remains and now
+  lists both new guides through `src/data/guides.ts`.
+- Kept claims within current product evidence: Snipemaxxer remains read-only,
+  phone view requires Maxxtopia Companion on the Riot Client PC, and missing
+  Riot identities/skins stay unavailable. No Riot password, login automation,
+  session-token exposure, or guaranteed aim improvement is promised.
+- Local verification passed: `npm run build` (34 Astro pages, release-truth
+  and sitemap checks), `git diff --check`, generated title/description/
+  canonical checks, local preview GETs, and in-app browser DOM/screenshot
+  checks for both guide pages and the cleaned homepage. The canonical dirty
+  checkout was not modified.
+- Published as commit `1be23ad` from isolated checkout
+  `C:\Users\Diggy\projects\maxxtopia-seo-20261117` via Pages workflow
+  `44610034447`; the workflow completed successfully in 54 seconds.
+  Production GETs with a release query returned 200 for the homepage, guide
+  hub, both new guides, and `sitemap-0.xml`. Live checks confirmed the removed
+  homepage copy is absent, both new guide titles are served, the mobile
+  companion link is present, and both new guide URLs are in the sitemap. The
+  canonical dirty checkout was not modified.
+- Remaining state: Google recrawl and search performance are intentionally
+  unclaimed. No Diggy-owed product or device test remains for this
+  content-only release. Watch Search Console and Cloudflare analytics after
+  7-14 days for impressions, clicks, queries, and guide-to-product paths.
+
+## Snipemaxxer guide visual refresh -- 2026-11-19 (local checkpoint)
+
+- Refreshed only `src/pages/guides/snipemaxxer-valorant-mobile-setup.astro`.
+  The guide keeps the shared `GuideLayout` and `gx-*` system, but now has a
+  Snipemaxxer-specific amber/oxide hero treatment, a clearly labeled session
+  desk UI map, a Riot Client -> Snipemaxxer -> PC/phone setup path, and more
+  distinctive setup cards. The visual data panel is explicitly marked as a
+  UI map and not live data so it cannot be mistaken for a player result.
+- No SEO metadata, product boundaries, homepage content, or other guides were
+  changed. The page still states read-only Riot context, labeled freshness,
+  conditional skins, the companion requirement for phone view, and no Riot
+  password or login automation.
+- Verification passed: `npm run build` (34 Astro pages, release-truth and
+  sitemap checks), `git diff --check`, local preview startup, and in-app
+  browser screenshot/DOM checks across the hero, mid-page guide content, setup
+  map, and setup cards. The canonical dirty checkout was not modified.
+- Published as commit `bdad870` from isolated checkout
+  `C:\Users\Diggy\projects\maxxtopia-seo-20261117` via Pages workflow
+  `44617014769`; the workflow completed successfully. Production GETs for the
+  refreshed guide returned 200 and served the new session-desk marker, UI-map
+  disclaimer, setup-path marker, read-only boundary, and mobile link. The
+  canonical dirty checkout was not modified.
+- Current state: visual acceptance and publication are complete. Keep the
+  Google recrawl/search analytics gate separate from visual acceptance; the
+  next useful SEO action remains reviewing Search Console and Cloudflare
+  analytics after the existing 7-14 day recrawl window.
+
+## Homepage brand-focused stats -- 2026-11-19 (released)
+
+- Updated only `src/components/Hero.astro` to replace mixed product metrics with
+  a suite-level brand message: Tweaks available, Apps live now, Guides to start,
+  and Our mission / Win.
+- The app and guide cards are data-driven from the existing product and guide
+  registries. The tweaks card is data-driven from `omTotalTweaks`; it currently
+  renders 100 exactly because the catalog source says 100, so the homepage does
+  not overstate the count as 100+ before the catalog actually exceeds 100.
+- Verification passed: `npm run build` (34 Astro pages, release-truth and
+  sitemap checks), `git diff --check`, and local preview visual/DOM checks.
+- Published as commit `2c1706c` from isolated checkout
+  `C:\Users\Diggy\projects\maxxtopia-seo-20261117` via Pages workflow
+  `44649235737`; the workflow completed successfully. Production homepage
+  verification passed at `https://maxxtopia.com/?codex=2c1706c`: browser DOM and
+  visual checks showed 100 tweaks, 5 live apps, 10 guides, and Win, while the
+  retired Discord RAM / tuner installer / subscriptions claims were absent.
+  The Snipemaxxer route returned 200. The canonical dirty checkout was not
+  modified.
+- Current state: visual acceptance and publication are complete. Keep the
+  exact `100` value until the source catalog exceeds 100; the component is
+  data-driven and will update automatically when that happens. The next useful
+  SEO action remains reviewing Search Console and Cloudflare analytics after
+  the existing 7-14 day recrawl window.

@@ -6,18 +6,22 @@
  * the game (and the aim each game demands — clicking / tracking / mixed), plus a
  * "drill one skill" library, an honest mouse-skate note, and the v2 teaser.
  *
- * Every share code below was resolved live against the official kovaaks.com
- * backend (2026-06-28) — each `playlistCode` matched exactly, so these are real,
- * currently-importable tokens, not guesses. Sub counts are the real subscriber
- * counts from that API. These are *curated community routines* (individual
- * creators: COLD, Shah, m0narcS, higheuphoria, AveryPvP), not official Voltaic
- * benchmarks — labelled as such on purpose. Nothing here is fabricated.
+ * The original game/skill entries were resolved live against the official
+ * kovaaks.com backend on 2026-06-28. The expanded focus catalog was checked
+ * against the current official playlist directory on 2026-11-15. Each
+ * `playlistCode` matched exactly, so these are real, currently-importable tokens,
+ * not guesses. Subscriber counts are directory popularity signals, not quality
+ * scores or pro endorsements. These are curated community routines, not official
+ * Voltaic benchmarks — labelled as such on purpose. Nothing here is fabricated.
  */
 type Props = { accentHex: string };
 const { accentHex } = Astro.props;
 
 const fmtSubs = (n: number): string =>
   n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : String(n);
+
+const routineAnchorId = (code: string, index: number, group: 'game' | 'skill' | 'course'): string =>
+  `aim-routine-${code.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${group}-${index}`;
 
 type Routine = { name: string; code: string; subs: number };
 
@@ -110,6 +114,97 @@ const skillRoutines: Skill[] = [
   },
 ];
 
+type FocusCourse = {
+  name: string;
+  code: string;
+  subs: number;
+  duration: number;
+  lane: 'Flick / click' | 'Tracking' | 'Switching' | 'Mixed';
+  level: 'Foundation' | 'Benchmark' | 'Pressure';
+  source: string;
+  fit: string;
+};
+
+// A larger, searchable-by-eye catalog. Names, share codes and subscriber counts
+// are taken from the live KovaaK's playlist directory; the fit labels are our
+// training map, not a claim that subscriber count equals quality or pro approval.
+const focusCourses: FocusCourse[] = [
+  {
+    name: 'Voltaic Fundamentals · Iron', code: 'KovaaKsFinishingGreenAdventure', subs: 38076, duration: 65,
+    lane: 'Mixed', level: 'Foundation', source: 'Voltaic foundation', fit: 'Build a measured baseline across clicking, tracking, and switching.',
+  },
+  {
+    name: '1 · Basic', code: 'KovaaKsAfking360Cashdrop', subs: 58859, duration: 23,
+    lane: 'Mixed', level: 'Foundation', source: "KovaaK's popular", fit: 'A broad entry block when your read says the basics are not stable yet.',
+  },
+  {
+    name: 'Voltaic Novice Benchmarks S4', code: 'KovaaKsClearingPetulantScoutrifle', subs: 51854, duration: 11,
+    lane: 'Mixed', level: 'Benchmark', source: 'Voltaic benchmark', fit: 'A short cross-skill check for clicking, tracking, and target switching.',
+  },
+  {
+    name: 'Voltaic Novice Benchmarks S5', code: 'KovaaKsBouncingSilverBinding', subs: 47489, duration: 0,
+    lane: 'Mixed', level: 'Benchmark', source: 'Voltaic benchmark', fit: 'Use the current novice benchmark when you want a repeatable scorecard.',
+  },
+  {
+    name: 'Voltaic Intermediate Benchmarks S4', code: 'KovaaKsCrackingPrismaticPull', subs: 35870, duration: 15,
+    lane: 'Mixed', level: 'Pressure', source: 'Voltaic benchmark', fit: 'Step up after novice targets feel controlled, not merely familiar.',
+  },
+  {
+    name: 'Voltaic Intermediate Benchmarks S5', code: 'KovaaKsBottingShinyDoor', subs: 39647, duration: 0,
+    lane: 'Mixed', level: 'Pressure', source: 'Voltaic benchmark', fit: 'A harder current benchmark for separating speed from control.',
+  },
+  {
+    name: 'MICRO GOLD MINE', code: 'KovaaKsTrollingDesertsandGasmask', subs: 100234, duration: 1,
+    lane: 'Flick / click', level: 'Pressure', source: "KovaaK's popular", fit: 'Tiny targets and fast corrections when your clicks are accurate but slow.',
+  },
+  {
+    name: 'GON MACHINE for VALO v2', code: 'KovaaKsCrankingScaredAttrition', subs: 98168, duration: 26,
+    lane: 'Mixed', level: 'Pressure', source: "KovaaK's popular", fit: 'High-volume tac-FPS work for faster first shots and transfers.',
+  },
+  {
+    name: 'VALORANT', code: 'KovaaKsClippingBrownBottomfrag', subs: 80966, duration: 0,
+    lane: 'Flick / click', level: 'Pressure', source: "KovaaK's popular", fit: 'Tac-FPS clicking practice when first-shot speed is the visible limiter.',
+  },
+  {
+    name: 'VALORANT · Freakazoid', code: 'KovaaKsBoomstickingJitteryDink', subs: 60187, duration: 12,
+    lane: 'Flick / click', level: 'Pressure', source: "KovaaK's popular", fit: 'Precision and speed for small corrections around a stable crosshair.',
+  },
+  {
+    name: 'smth valorant', code: 'KovaaKsSwitchingDiagonalAimbot', subs: 52536, duration: 18,
+    lane: 'Switching', level: 'Pressure', source: "KovaaK's popular", fit: 'Target changes and reaction pressure when transfers are the gap.',
+  },
+  {
+    name: 'Matty Routine 1 · Statics', code: 'KovaaKsDeathballingCloseAds', subs: 51374, duration: 9,
+    lane: 'Flick / click', level: 'Benchmark', source: "KovaaK's popular", fit: 'Static click precision and repeatable stopping.',
+  },
+  {
+    name: 'iiTzTimmy · Warmup', code: 'KovaaKsBuyingCapturedDink', subs: 40533, duration: 6,
+    lane: 'Mixed', level: 'Foundation', source: "KovaaK's popular", fit: 'A short all-round warm-up before a game or a longer block.',
+  },
+  {
+    name: 'Viscose Benchmarks · Beginner', code: 'KovaaKsGearingMehLowground', subs: 40051, duration: 9,
+    lane: 'Tracking', level: 'Foundation', source: 'Viscose benchmark', fit: 'Build smoothness and target connection before adding speed.',
+  },
+  {
+    name: 'Viscose Benchmark S2 · Easier', code: 'KovaaKsScreamingPulledEgg', subs: 31276, duration: 3,
+    lane: 'Tracking', level: 'Foundation', source: 'Viscose benchmark', fit: 'A low-friction tracking entry when your contact time is the problem.',
+  },
+  {
+    name: 'e1se Tracking · Intermediate', code: 'KovaaKsGriefingMahoganyRifle', subs: 30539, duration: 18,
+    lane: 'Tracking', level: 'Pressure', source: "KovaaK's popular", fit: 'More demanding tracking volume after smoothness work is consistent.',
+  },
+  {
+    name: 'Apex · Crylix', code: 'KovaaKsPeakingFraggedFinisher', subs: 32920, duration: 5,
+    lane: 'Tracking', level: 'Pressure', source: "KovaaK's popular", fit: 'Close and long tracking pressure for movement-heavy fights.',
+  },
+  {
+    name: 'Fortnite · MrSavage', code: 'KovaaKsBaitingAcedEntryfragger', subs: 30898, duration: 16,
+    lane: 'Mixed', level: 'Pressure', source: "KovaaK's popular", fit: 'Shotgun-style flicks, transfers, and movement-oriented practice.',
+  },
+];
+
+const routeCount = games.length + skillRoutines.length + focusCourses.length;
+
 const importSteps = [
   { n: '01', t: 'Copy the code', d: 'Hit copy on any routine above.' },
   { n: '02', t: 'Open ONLINE PLAYLISTS', d: "In KovaaK's, open the Online Playlists tab." },
@@ -140,8 +235,13 @@ const skates = [
     </header>
 
     <div class="aim-warmup__grid">
-      {games.map((g) => (
-        <article class="aim-warmup__card reveal-on-scroll">
+      {games.map((g, index) => (
+        <article
+          id={routineAnchorId(g.routine.code, index, 'game')}
+          class="aim-warmup__card reveal-on-scroll"
+          data-aim-routine-code={g.routine.code}
+          data-aim-routine-name={g.routine.name}
+        >
           <div class="aim-warmup__card-head">
             <h3 class="aim-warmup__game">{g.game}</h3>
             <span class:list={['aim-warmup__tag', `aim-warmup__tag--${g.style.toLowerCase()}`]}>{g.style}</span>
@@ -206,8 +306,13 @@ const skates = [
         </p>
       </header>
       <div class="aim-warmup__grid aim-warmup__grid--skill">
-        {skillRoutines.map((s) => (
-          <article class="aim-warmup__card reveal-on-scroll">
+        {skillRoutines.map((s, index) => (
+          <article
+            id={routineAnchorId(s.routine.code, index, 'skill')}
+            class="aim-warmup__card reveal-on-scroll"
+            data-aim-routine-code={s.routine.code}
+            data-aim-routine-name={s.routine.name}
+          >
             <div class="aim-warmup__card-head">
               <h4 class="aim-warmup__routine-name aim-warmup__routine-name--lg">{s.name}</h4>
               <span class:list={['aim-warmup__tag', `aim-warmup__tag--${s.tag.toLowerCase()}`]}>{s.tag}</span>
@@ -230,6 +335,45 @@ const skates = [
         ))}
       </div>
     </div>
+
+    <section class="aim-warmup__catalog" aria-labelledby="aim-course-library-heading">
+      <header class="aim-warmup__catalog-head reveal-on-scroll">
+        <div>
+          <p class="aim-warmup__eyebrow">The deeper library</p>
+          <h3 id="aim-course-library-heading" class="aim-warmup__catalog-title">Pick the block that fixes the <span class="aim-warmup__accent">actual gap.</span></h3>
+        </div>
+        <p class="aim-warmup__catalog-note"><strong>{routeCount} verified routes</strong> · Popularity is a signal, not a rating or pro endorsement. Start with the lane your diagnostic highlights, then retest.</p>
+      </header>
+      <div class="aim-warmup__course-grid">
+        {focusCourses.map((c, index) => (
+          <article
+            id={routineAnchorId(c.code, index, 'course')}
+            class="aim-warmup__course-card reveal-on-scroll"
+            data-aim-routine-code={c.code}
+            data-aim-routine-name={c.name}
+            data-aim-course-lane={c.lane}
+          >
+            <div class="aim-warmup__course-topline">
+              <span class="aim-warmup__course-level">{c.level}</span>
+              <span class="aim-warmup__course-duration">{c.duration ? `${c.duration} min` : 'varied length'}</span>
+            </div>
+            <div class="aim-warmup__course-heading">
+              <h4>{c.name}</h4>
+              <span class="aim-warmup__course-lane">{c.lane}</span>
+            </div>
+            <p class="aim-warmup__course-fit">{c.fit}</p>
+            <div class="aim-warmup__course-source"><span>{c.source}</span><span>{fmtSubs(c.subs)} subscribers</span></div>
+            <div class="aim-warmup__code aim-warmup__code--course">
+              <code class="aim-warmup__code-text">{c.code}</code>
+              <button type="button" class="aim-warmup__copy" data-copy={c.code} aria-label={`Copy the ${c.name} KovaaK's share code`}>
+                <svg class="aim-warmup__copy-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                <span class="aim-warmup__copy-label">Copy</span>
+              </button>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
 
     <p class="aim-warmup__system reveal-on-scroll">
       Want one system, not a pick-list? Run the <strong>Voltaic Daily Improvement Method (VDIM)</strong> —
@@ -737,4 +881,141 @@ const skates = [
     box-shadow: 0 12px 40px color-mix(in srgb, var(--aim-accent) 45%, transparent);
   }
   .aim-warmup__v2-cta:active { transform: scale(0.98); }
+
+  /* Keep the new focus library in the original warm-up visual system. */
+  .aim-warmup__catalog {
+    margin: 56px 0 0;
+    padding-top: 44px;
+    border-top: 1px solid var(--color-line);
+  }
+  .aim-warmup__catalog-head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 30px;
+    margin: 0 0 28px;
+  }
+  .aim-warmup__catalog-title {
+    max-width: 680px;
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: clamp(24px, 3.4vw, 36px);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    color: var(--color-text);
+  }
+  .aim-warmup__catalog-note {
+    max-width: 34ch;
+    margin: 0;
+    color: var(--color-text-mid);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .aim-warmup__catalog-note strong {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--color-text);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .aim-warmup__course-grid {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  }
+  .aim-warmup__course-card {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid rgba(209, 24, 32, .48);
+    border-radius: 16px;
+    background: linear-gradient(145deg, rgba(42, 7, 12, .95), rgba(14, 4, 7, .98));
+    transition: border-color 200ms ease, transform 200ms ease, background 200ms ease, box-shadow 200ms ease;
+  }
+  .aim-warmup__course-card:hover {
+    border-color: rgba(185, 152, 255, .78);
+    transform: translateY(-2px);
+    background: linear-gradient(145deg, rgba(39, 22, 63, .95), rgba(15, 7, 28, .98));
+    box-shadow: 0 0 24px rgba(185, 152, 255, .16);
+  }
+  .aim-warmup__course-topline,
+  .aim-warmup__course-source {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    color: var(--color-subtle);
+    font: 700 9px/1 var(--font-mono), monospace;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .aim-warmup__course-level { color: var(--color-text-mid); }
+  .aim-warmup__course-duration { color: var(--color-subtle); white-space: nowrap; }
+  .aim-warmup__course-heading {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 17px;
+  }
+  .aim-warmup__course-heading h4 {
+    min-width: 0;
+    margin: 0;
+    color: var(--color-text);
+    font: 600 20px/1.04 var(--font-sans), sans-serif;
+    letter-spacing: -.02em;
+  }
+  .aim-warmup__course-lane {
+    flex-shrink: 0;
+    padding: 5px 7px;
+    border: 1px solid rgba(185, 152, 255, .34);
+    border-radius: 999px;
+    color: #b998ff;
+    background: rgba(185, 152, 255, .08);
+    font: 700 8px/1 var(--font-mono), monospace;
+    letter-spacing: .03em;
+  }
+  .aim-warmup__course-fit {
+    min-height: 42px;
+    margin: 12px 0 15px;
+    color: var(--color-text-mid);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .aim-warmup__course-source {
+    padding-top: 12px;
+    border-top: 1px solid var(--color-line);
+    font-size: 8px;
+    letter-spacing: .04em;
+    text-transform: none;
+  }
+  .aim-warmup__course-source span:first-child { color: var(--color-text-mid); }
+  .aim-warmup__code--course { margin-top: 13px; }
+  .aim-warmup__code--course .aim-warmup__code-text { font-size: 10px; }
+
+  /* Game routes: a quiet red idle state, then the purple hover signal. */
+  .aim-warmup__grid:not(.aim-warmup__grid--skill) > .aim-warmup__card,
+  .aim-warmup__course-card {
+    border-color: rgba(209, 24, 32, .48);
+    background: linear-gradient(145deg, rgba(42, 7, 12, .95), rgba(14, 4, 7, .98));
+  }
+  .aim-warmup__grid:not(.aim-warmup__grid--skill) > .aim-warmup__card:hover,
+  .aim-warmup__course-card:hover {
+    border-color: rgba(185, 152, 255, .78);
+    background: linear-gradient(145deg, rgba(39, 22, 63, .95), rgba(15, 7, 28, .98));
+    box-shadow: 0 0 24px rgba(185, 152, 255, .16);
+  }
+
+  @media (max-width: 900px) {
+    .aim-warmup__catalog-head { align-items: start; flex-direction: column; gap: 16px; }
+    .aim-warmup__catalog-note { max-width: 58ch; }
+  }
+  @media (max-width: 620px) {
+    .aim-warmup__catalog { margin-top: 76px; }
+    .aim-warmup__course-grid { grid-template-columns: 1fr; }
+    .aim-warmup__course-fit { min-height: 0; }
+    .aim-warmup__course-heading h4 { font-size: 22px; }
+  }
 </style>

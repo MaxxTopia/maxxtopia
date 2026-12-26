@@ -28,9 +28,11 @@ import DropmaxxerHero from '../components/DropmaxxerHero.astro';
 import SnipemaxxerShowcase from '../components/SnipemaxxerShowcase.astro';
 import CrosshairMaxxingHero from '../components/CrosshairMaxxingHero.astro';
 import CrosshairMaxxingLaunch from '../components/CrosshairMaxxingLaunch.astro';
-import ViewmaxxingWindowsBeta from '../components/ViewmaxxingWindowsBeta.astro';
 import { releaseFor, releaseVersion } from '../data/release-registry';
+import ViewmaxxingWindowsBeta from '../components/ViewmaxxingWindowsBeta.astro';
+import ViewmaxxingBoxSetup from '../components/ViewmaxxingBoxSetup.astro';
 import { products } from '../data/products';
+import { guides } from '../data/guides';
 
 // Per-LIVE-product receipts-band config — version meta + two specs +
 // open-source repo. The 4-up replaces the old hero stats aside.
@@ -131,11 +133,11 @@ const reconvertConfig: Record<string, {
       },
       {
         q: "No TV box — can I run it on my PC?",
-        a: "Yes. It's a normal Android app, so a free Android emulator on Windows (BlueStacks is the easiest) runs it full-speed, and your keyboard's arrow keys drive it like a remote. Full step-by-step at maxxtopia.com/guides/viewmaxxing-on-pc — about ten minutes, no TV box required.",
+        a: "Yes. The Windows desktop beta is the better PC experience, and the browser beta at view.maxxtopia.com is the no-install fallback. You can also run the Android build in a free emulator such as BlueStacks if you specifically want the box version; full steps are at maxxtopia.com/guides/viewmaxxing-on-pc.",
       },
       {
         q: 'How do I get it?',
-        a: "Join the Maxxtopia Discord and open the #free-stuff channel — the latest build (updated often) is posted there with sideload steps. Invite: discord.gg/S78eecbWdx. Sideload it onto your box or a PC emulator and open it.",
+        a: "On a VSeeBox, SuperBox, or compatible box, open Downloader and enter maxxtopia.com/viewmaxxing-apk. Install the latest APK, then open Viewmaxxing. No Discord, account, or subscription is required. On Windows, use the desktop beta for the better PC experience or the browser beta for a quick no-install try.",
       },
     ],
   },
@@ -270,6 +272,7 @@ const productRelease = releaseFor(product.slug);
 const productVersion = releaseVersion(productRelease);
 
 const related = products.filter((p) => p.slug !== product.slug).slice(0, 3);
+const relatedGuides = guides.filter((g) => g.product === product.slug);
 const isLive = product.status === 'live';
 const isBeta = product.status === 'beta' || product.status === 'preview';
 const isSoon = product.status === 'soon' || product.status === 'dev';
@@ -314,8 +317,8 @@ const isPlaylist = product.slug === 'playlistmaxxing';
 // through the real app's surfaces (Home/Movies/TV/Anime/YouTube/Twitch/Search),
 // each a real captured screenshot. Replaces the shared hero.
 const isView = product.slug === 'viewmaxxing';
-// CrosshairMaxxing uses the shared product shell plus a launch section that
-// keeps local packaging separate from future public hosting.
+// CrosshairMaxxing gets a bespoke launch section while retaining the shared
+// product shell for the rest of the Maxxtopia architecture.
 const isCrosshair = product.slug === 'crosshairmaxxing';
 
 // Products that pull their hero media UP into the right column, filling the
@@ -347,19 +350,19 @@ const isExeDownload = !!product.primaryCta?.href?.toLowerCase().endsWith('.exe')
 // untouched. These lead with the real search keyword (nobody googles the
 // coined brand word) and keep the meta description ≤160 chars.
 const seoTitleOverride: Record<string, string> = {
-  discordmaxxer: 'Lightweight Discord Client — 750 MB Less RAM | Discordmaxxer',
+  discordmaxxer: 'Low-RAM Discord Client for Windows | Discordmaxxer',
   optimizationmaxxing: 'Windows Game Optimizer — 100 Audited FPS Tweaks | Maxxtopia',
   adblockmaxxer: 'Free YouTube & Twitch Ad Blocker + More | AdBlock-Maxxer',
   streammaxxing: 'Free Stream Alerts, Overlays & TTS | Streammaxxing',
-  crosshairmaxxing: 'Custom Crosshair Overlay for Windows | CrosshairMaxxing — Maxxtopia',
+  viewmaxxing: 'Free Android TV Streaming App for VSeeBox & SuperBox | Viewmaxxing',
 };
 const seoDescOverride: Record<string, string> = {
   discordmaxxer: 'A lightweight Discord client that runs at 288 MB instead of 1,041 — same servers, friends and pings, 753 MB lighter. Free, native, zero telemetry.',
   optimizationmaxxing: 'A free Windows game optimizer: 100 audited, reversible FPS tweaks with cited sources and one-click undo. No placebos, no bloat, no telemetry.',
   adblockmaxxer: 'Free ad blocker for YouTube, Twitch and Spotify across Chrome, Brave, Edge and Firefox. Manifest V3-ready, no Web Store gatekeeping — and more than ads.',
   streammaxxing: 'Free, local Twitch stream alerts, overlays and TTS — no cloud hop, no delay. Import Botrix, trim clips, normalize loudness. Runs on your PC.',
+  viewmaxxing: 'Free Android TV app for VSeeBox, SuperBox, and compatible boxes: ad-free YouTube, movies, TV, anime, and Twitch in one remote-first home.',
   snipemaxxer: 'Local competitive match intelligence for Fortnite tournaments and Valorant sessions: standing, replay scouting, live Riot context, reports, crosshairs, watchlists, and a voice coach.',
-  crosshairmaxxing: 'Build a centered custom crosshair for Windows with slot profiles, ADS overrides, imported media, and a separate event-driven overlay runtime.',
 };
 const pageTitle = seoTitleOverride[product.slug] ?? `${product.name} — ${product.tagline}`;
 const pageDescription = seoDescOverride[product.slug] ?? product.description;
@@ -382,6 +385,7 @@ const receiptVersion = releaseVersion(productRelease);
 const receiptVersionDate = fmtReleaseDate(productRelease?.publishedAt);
 const receiptLink = receiptsConfig[product.slug]?.repoUrl ?? productRelease?.installerUrl ?? null;
 const desktopBetaRelease = product.slug === 'viewmaxxing' ? productRelease?.desktopBeta ?? null : null;
+const androidBoxRelease = product.slug === 'viewmaxxing' ? productRelease?.androidBox ?? null : null;
 
 // Per-product feature-section header. Each lands on the product's own
 // register — generic "What's inside" is a fallback for products that
@@ -398,7 +402,7 @@ const featureHeadings: Record<string, FeatureHeading> = {
   streammaxxing:       { eyebrow: 'The latency',     left: 'No cloud hop.',            right: 'No delay.' },
   snipemaxxer:         { eyebrow: 'The desk',        left: 'Two games.',              right: 'One honest read.' },
   playlistmaxxing:     { eyebrow: 'What you can do',  left: 'More than playlists.',         right: 'A library you control.' },
-  crosshairmaxxing:    { eyebrow: 'The workflow',     left: 'Pick it.',                  right: 'Play focused.' },
+  crosshairmaxxing:    { eyebrow: 'The sightline',    left: 'Every slot.',                right: 'Zero delay.' },
 };
 const featureHeading: FeatureHeading | undefined = featureHeadings[product.slug];
 
@@ -416,8 +420,8 @@ const softwareKeywords: Record<string, string> = {
   adblockmaxxer: 'ad blocker, youtube ad blocker, twitch ad blocker, manifest v3 ad blocker, ublock origin alternative, ad blocker for chrome brave edge firefox, spotify ad blocker, twitch ads 1080p, ad blocker not on chrome web store, free ad blocker',
   streammaxxing: 'stream alerts, twitch alerts, local stream alerts, botrix alternative, streamlabs alerts alternative, twitch eventsub overlay, donation tts, voice clone tts alerts, obs alert overlay, free stream alerts, clip trimmer, loudness normalize alerts',
   snipemaxxer: 'fortnite tournament coach, fortnite replay scout, fncs scout, cash cup helper, fortnite lobby analyzer, fortnite points calculator, fortnite qualify calculator, valorant match history, valorant lobby tracker, valorant rank tracker, valorant crosshair vault, valorant live lobby, riot client companion, competitive match reports',
-  crosshairmaxxing: 'custom crosshair overlay, crosshair maker Windows, Fortnite crosshair, crosshair editor, crosshair profiles, ADS crosshair, custom reticle',
   playlistmaxxing: 'cross-platform music library, combine spotify soundcloud youtube, one playlist all platforms, unified music player, music discovery, playlist import, library transfer, no login music player, listen to soundcloud and youtube together, music aggregator, web music hub, playlist across services, songs not on spotify',
+  crosshairmaxxing: 'custom crosshair overlay, crosshair maker Windows, Fortnite crosshair, crosshair editor, crosshair profiles, ADS crosshair, custom reticle',
 };
 
 const softwareSchema = {
@@ -438,17 +442,21 @@ const softwareSchema = {
   } as Record<string, string>)[product.category] ?? 'GameApplication',
   applicationSubCategory: product.category,
   operatingSystem:
-    product.slug === 'viewmaxxing' ? 'Android'
+    product.slug === 'viewmaxxing' ? 'Android, Windows 10, Windows 11'
     : product.slug === 'playlistmaxxing' ? 'Web browser'
     : 'Windows 10, Windows 11',
   ...(productVersion && { softwareVersion: productVersion }),
   ...(softwareKeywords[product.slug] && { keywords: softwareKeywords[product.slug] }),
-  offers: {
-    '@type': 'Offer',
-    price: '0',
-    priceCurrency: 'USD',
-  },
-  publisher: { '@type': 'Organization', name: 'Maxxtopia', url: 'https://maxxtopia.com' },
+  ...(isLive && {
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+      availability: 'https://schema.org/InStock',
+    },
+  }),
+  isAccessibleForFree: isLive,
+  publisher: { '@id': 'https://maxxtopia.com/#organization' },
   url: `https://maxxtopia.com/${product.slug}/`,
 };
 
@@ -460,13 +468,14 @@ const softwareSchema = {
 const ogImage = `/og/${product.slug}.png`;
 
 // VideoObject JSON-LD — lets Google surface the demo in video rich results.
-// Only products with a demoVideo get one; uploadDate borrows the matching
-// release date so the timestamp is honest rather than fabricated.
+// Google requires uploadDate for this markup. Only emit the object when the
+// matching release record contains a verified date; omitting incomplete
+// markup is safer than inventing a publication timestamp.
 const firstVideo = product.demoVideo
   ? (Array.isArray(product.demoVideo) ? product.demoVideo[0] : product.demoVideo)
   : undefined;
 const videoUploadDate = productRelease?.publishedAt ?? undefined;
-const videoSchema = firstVideo
+const videoSchema = firstVideo && videoUploadDate
   ? {
       '@context': 'https://schema.org',
       '@type': 'VideoObject',
@@ -474,7 +483,7 @@ const videoSchema = firstVideo
       description: product.description,
       thumbnailUrl: new URL(firstVideo.poster, Astro.site).href,
       contentUrl: new URL(firstVideo.src, Astro.site).href,
-      ...(videoUploadDate && { uploadDate: videoUploadDate }),
+      uploadDate: videoUploadDate,
       publisher: { '@type': 'Organization', name: 'Maxxtopia', url: 'https://maxxtopia.com' },
     }
   : null;
@@ -524,7 +533,8 @@ const faqSchema = product.heroStat && faqEntry && faqEntry.faqs.length
   {isExt && <AdBlockDivide product={product} />}
   {isDM && <DiscordExhibitHero product={product} />}
   {isOM && <OMDiagnosticHero product={product} />}
-  {isView && <ViewmaxxingHero product={product} />}
+  {isView && <ViewmaxxingHero product={product} desktopBeta={desktopBetaRelease} />}
+  {isView && androidBoxRelease && <ViewmaxxingBoxSetup release={androidBoxRelease} />}
   {desktopBetaRelease && <ViewmaxxingWindowsBeta release={desktopBetaRelease} />}
   {isSnipe && <SnipeMaxxerHero product={product} />}
   {isSnipe && <SnipemaxxerShowcase product={product} />}
@@ -845,7 +855,7 @@ const faqSchema = product.heroStat && faqEntry && faqEntry.faqs.length
         <LiveEmbed
           url={product.primaryCta.href}
           title={product.name}
-          poster={isDrop ? '/screenshots/dropmaxxer/preview.webp' : screenshotMain}
+          poster={isDrop ? '/screenshots/dropmaxxer/preview-current-season.webp' : screenshotMain}
           accentHex={product.accentHex}
           host="dropmaxxer.pages.dev"
         />
@@ -898,7 +908,7 @@ const faqSchema = product.heroStat && faqEntry && faqEntry.faqs.length
                 The whole client stays free. Explore{' '}
                 <span style="color: #55FF55; text-shadow: 0 0 10px rgba(85,255,85,0.28);">MAXXER</span>,{' '}
                 <span style="color: #55FFFF; text-shadow: 0 0 10px rgba(85,255,255,0.28);">MAXXER+</span>,{' '}
-                <span style="color: #F3D27A; text-shadow: 0 0 10px rgba(243,210,122,0.28);">MAXXER<span style="color: #8F1D3B;">++</span></span>, and{' '}
+                <span style="color: #FFAA00; text-shadow: 0 0 10px rgba(255,170,0,0.28);">MAXXER<span style="color: #FF5555;">++</span></span>, and{' '}
                 <span style="color: #FFD27A; text-shadow: 0 0 10px rgba(255,210,122,0.24);">Founder</span> slots for extra cosmetics and profile flair.
               </p>
             </div>
@@ -957,8 +967,8 @@ const faqSchema = product.heroStat && faqEntry && faqEntry.faqs.length
 
   {/* Features — bespoke zones for LIVE products, card grid fallback for SOON.
       Aimmaxxer swaps this whole section for the bespoke AimWarmup below. */}
-  {!isAim && !isSnipe && !isCrosshair && (
-  <section id={isCrosshair ? 'inside' : undefined} class="relative overflow-hidden">
+  {!isAim && !isCrosshair && (
+  <section class="relative overflow-hidden">
     <div class="mx-auto max-w-7xl px-5 sm:px-8 py-24">
       <div class="reveal-on-scroll mb-12">
         <p class="text-[12px] uppercase tracking-[0.1em] text-[var(--color-magenta)] font-mono">
@@ -1020,7 +1030,7 @@ const faqSchema = product.heroStat && faqEntry && faqEntry.faqs.length
       pre-empt the three obvious objections. Available for every product
       that has both a heroStat and reconvert copy (LIVE downloads,
       BETA + SOON waitlists). */}
-  {!isSnipe && product.heroStat && reconvertConfig[product.slug] && (
+  {product.heroStat && reconvertConfig[product.slug] && (
     <ReconversionCTA
       heroStat={product.heroStat}
       closingLine={reconvertConfig[product.slug].closingLine}
@@ -1030,6 +1040,34 @@ const faqSchema = product.heroStat && faqEntry && faqEntry.faqs.length
       faqs={reconvertConfig[product.slug].faqs}
       accentHex={product.accentHex}
     />
+  )}
+
+  {/* Contextual guide links complete the product ↔ guide loop. The guides
+      already link back to the product through GuideLayout's CTA; surfacing
+      them here gives crawlers and humans a second, relevant path in. */}
+  {relatedGuides.length > 0 && (
+    <section class="relative">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8 py-20 border-t border-[var(--color-line)]">
+        <div class="max-w-2xl">
+          <p class="text-[11px] uppercase tracking-[0.12em] font-mono text-[var(--color-cyan)]">From the guide desk</p>
+          <h2 class="mt-3 text-[30px] sm:text-[42px] font-semibold tracking-[-0.035em] leading-[1.04]">
+            Want the practical version?
+          </h2>
+          <p class="mt-4 text-[15px] leading-relaxed text-[var(--color-text-mid)]">
+            Read the walkthrough before you install, tune, or change anything.
+          </p>
+        </div>
+        <div class="mt-9 grid grid-cols-1 md:grid-cols-2 gap-5">
+          {relatedGuides.map((guide) => (
+            <a href={`/guides/${guide.slug}/`} class="group block rounded-2xl border border-[var(--color-line)] bg-[var(--color-bg-card)] p-6 hover:border-[var(--color-line-strong)] hover:bg-[var(--color-bg-card-hover)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-cyan)]">
+              <h3 class="text-[18px] font-semibold leading-snug group-hover:text-[var(--color-cyan)] transition-colors">{guide.title}</h3>
+              <p class="mt-3 text-[14px] leading-relaxed text-[var(--color-text-mid)]">{guide.excerpt}</p>
+              <span class="mt-5 inline-block text-[11px] uppercase tracking-[0.1em] font-mono text-[var(--color-magenta)]">Read the guide ↗</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
   )}
 
   <!-- Related -->

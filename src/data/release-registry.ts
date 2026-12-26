@@ -20,6 +20,7 @@ export type ReleaseRecord = {
   publishedAt: string | null;
   source: 'release-ci' | 'public-manifest' | 'public-site' | 'web';
   desktopBeta?: DesktopBetaRelease;
+  androidBox?: AndroidBoxRelease;
 };
 
 export type DesktopBetaRelease = {
@@ -27,6 +28,14 @@ export type DesktopBetaRelease = {
   installerUrl: string;
   releasePageUrl: string;
   manifestUrl: string;
+};
+
+export type AndroidBoxRelease = {
+  /** Stable Maxxtopia route that forwards to the current public APK artifact. */
+  downloadUrl: string;
+  /** Short address that is practical to type into Downloader on a TV box. */
+  shortUrl: string;
+  releasePageUrl: string;
 };
 
 type SyncedRelease = Pick<ReleaseRecord, 'version' | 'installerUrl' | 'releasePageUrl' | 'publishedAt'>;
@@ -53,26 +62,32 @@ export const releaseRegistry = {
     publishedAt: null,
     source: 'public-site',
     desktopBeta: {
-      version: '0.1.0',
-      installerUrl: 'https://github.com/dtman-gif/viewmaxxing/releases/download/v0.1.0/Viewmaxxing_0.1.0_x64-setup.exe',
-      releasePageUrl: 'https://github.com/dtman-gif/viewmaxxing/releases/tag/v0.1.0',
+      version: '0.1.1',
+      installerUrl: 'https://github.com/dtman-gif/viewmaxxing/releases/download/v0.1.1/Viewmaxxing_0.1.1_x64-setup.exe',
+      releasePageUrl: 'https://github.com/dtman-gif/viewmaxxing/releases/tag/v0.1.1',
       manifestUrl: 'https://github.com/dtman-gif/viewmaxxing/releases/latest/download/latest.json',
+    },
+    androidBox: {
+      downloadUrl: '/viewmaxxing-apk',
+      shortUrl: 'maxxtopia.com/viewmaxxing-apk',
+      releasePageUrl: 'https://github.com/MaxxTopia/dt-streamz/releases/latest',
     },
   },
 
   adblockmaxxer: {
-    version: '1.6.39',
-    installerUrl: 'https://dl.maxxtopia.com/adblockmaxxer-chrome-v1.6.39.zip?v=1.6.39',
+    version: '1.6.50',
+    installerUrl: 'https://dl.maxxtopia.com/adblockmaxxer-chrome-v1.6.50.zip?v=1.6.50',
     releasePageUrl: null,
-    publishedAt: '2026-12-05T09:37:11Z',
+    publishedAt: '2026-12-20T03:45:14Z',
     source: 'public-manifest',
   },
 
   streammaxxing: {
-    version: '0.1.59',
-    installerUrl: 'https://dl.maxxtopia.com/streammaxxing/streammaxxing-latest-x64-setup.exe',
+    version: '0.1.81',
+    installerUrl:
+        'https://dl.maxxtopia.com/streammaxxing/streammaxxing_0.1.81_x64-setup.exe?sha256=f6abeaff268e0054574bf2c7d225a52467e9bdeff08530966a04cb04f6bcf6c2',
     releasePageUrl: null,
-    publishedAt: '2026-09-01T21:57:47Z',
+    publishedAt: '2026-11-18T08:13:32Z',
     source: 'public-manifest',
   },
 

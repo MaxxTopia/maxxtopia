@@ -9,8 +9,19 @@ const { slug } = Astro.props;
 const guide = getGuide(slug);
 if (!guide) throw new Error(`GuideLayout: no guide found for slug "${slug}"`);
 const product = guide.product ? getProduct(guide.product) : undefined;
+const relatedGuides = (guide.related ?? [])
+  .map((relatedSlug) => getGuide(relatedSlug))
+  .filter((related): related is NonNullable<typeof related> => Boolean(related));
+const guideDate = guide.updated ?? guide.date;
+const guideDateLabel = new Intl.DateTimeFormat('en-US', {
+  month: 'short',
+  day: 'numeric',
+  year: 'numeric',
+  timeZone: 'UTC',
+}).format(new Date(`${guideDate}T00:00:00Z`));
 
 const canonical = new URL(`/guides/${guide.slug}/`, Astro.site).toString();
+const guideImage = product ? `/og/${product.slug}.png` : '/og.png';
 
 const articleSchema = {
   '@context': 'https://schema.org',
@@ -19,13 +30,17 @@ const articleSchema = {
   description: guide.description,
   datePublished: guide.date,
   dateModified: guide.updated ?? guide.date,
-  image: 'https://maxxtopia.com/og.png',
+  image: new URL(guideImage, Astro.site).toString(),
+  inLanguage: 'en-US',
+  articleSection: product?.category ?? 'Guides',
   author: { '@type': 'Organization', name: 'Maxxtopia', url: 'https://maxxtopia.com' },
   publisher: {
     '@type': 'Organization',
+    '@id': 'https://maxxtopia.com/#organization',
     name: 'Maxxtopia',
     logo: { '@type': 'ImageObject', url: 'https://maxxtopia.com/maxxtopia-clavicular-512.png' },
   },
+  isPartOf: { '@id': 'https://maxxtopia.com/#website' },
   mainEntityOfPage: canonical,
 };
 
@@ -55,6 +70,7 @@ const breadcrumbSchema = {
 
   <main class="guide" style={product ? `--accent: ${product.accentHex}` : ''}>
     <nav class="guide__crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a><span aria-hidden="true">/</span>
       <a href="/guides/">Guides</a><span aria-hidden="true">/</span>
       <span>{guide.title}</span>
     </nav>
@@ -63,6 +79,7 @@ const breadcrumbSchema = {
       <div class="guide__meta">
         {product && <a class="guide__tag" href={`/${product.slug}/`}>{product.name}</a>}
         <span class="guide__mins">{guide.readMins} min read</span>
+        <span class="guide__updated">Updated <time datetime={guideDate}>{guideDateLabel}</time></span>
       </div>
       <h1 class="guide__title">{guide.title}</h1>
     </header>
@@ -70,6 +87,24 @@ const breadcrumbSchema = {
     <article class="guide-prose">
       <slot />
     </article>
+
+    {relatedGuides.length > 0 && (
+      <section class="guide__related" aria-labelledby="guide-related-title">
+        <div class="guide__related-head">
+          <p class="guide__related-eyebrow">Keep going</p>
+          <h2 id="guide-related-title">More from the guide desk</h2>
+        </div>
+        <div class="guide__related-grid">
+          {relatedGuides.map((relatedGuide) => (
+            <a class="guide__related-card" href={`/guides/${relatedGuide.slug}/`}>
+              <span class="guide__related-title">{relatedGuide.title}</span>
+              <span class="guide__related-excerpt">{relatedGuide.excerpt}</span>
+              <span class="guide__related-meta">{relatedGuide.readMins} min read →</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
 
     {product && (
       <aside class="guide__cta" aria-label="Related tool">
@@ -91,14 +126,14 @@ const breadcrumbSchema = {
     display: flex; gap: 0.5rem; margin-bottom: 2rem;
   }
   .guide__crumbs a { color: var(--accent, #e25bff); text-decoration: none; }
-  .guide__meta { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1rem; }
+  .guide__meta { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 1rem; }
   .guide__tag {
     font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em;
     text-transform: uppercase; color: var(--accent, #e25bff); text-decoration: none;
     border: 1px solid color-mix(in srgb, var(--accent, #e25bff) 40%, transparent);
     border-radius: 999px; padding: 0.15rem 0.6rem;
   }
-  .guide__mins { font-family: var(--font-mono); font-size: 0.72rem; color: #7d7a8a; }
+  .guide__mins, .guide__updated { font-family: var(--font-mono); font-size: 0.72rem; color: #7d7a8a; }
   .guide__title {
     font-family: var(--font-display); font-size: clamp(2.1rem, 5vw, 3.2rem);
     line-height: 1.05; margin: 0;
@@ -152,6 +187,29 @@ const breadcrumbSchema = {
     background: var(--accent, #e25bff); color: #0a0612; font-weight: 700;
     padding: 0.7rem 1.1rem; border-radius: 0.6rem; text-decoration: none;
   }
+  .guide__related { margin-top: 3.5rem; }
+  .guide__related-head { margin-bottom: 1rem; }
+  .guide__related-eyebrow {
+    font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent, #e25bff); margin: 0 0 0.35rem; font-weight: 700;
+  }
+  .guide__related h2 { font-size: 1.45rem; line-height: 1.25; margin: 0; color: #f3f1f8; }
+  .guide__related-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; }
+  .guide__related-card {
+    display: flex; flex-direction: column; gap: 0.5rem; min-width: 0;
+    padding: 1rem; border: 1px solid #ffffff16; border-radius: 0.8rem;
+    background: #ffffff06; color: #cbc8d6; text-decoration: none;
+    transition: border-color 140ms ease, background 140ms ease, transform 140ms ease;
+  }
+  .guide__related-card:hover, .guide__related-card:focus-visible {
+    border-color: color-mix(in srgb, var(--accent, #e25bff) 55%, transparent);
+    background: color-mix(in srgb, var(--accent, #e25bff) 8%, transparent);
+    transform: translateY(-1px);
+  }
+  .guide__related-title { color: #f3f1f8; font-weight: 700; line-height: 1.3; }
+  .guide__related-excerpt { font-size: 0.91rem; line-height: 1.45; color: #aaa7b8; }
+  .guide__related-meta { margin-top: auto; color: var(--accent, #e25bff); font-family: var(--font-mono); font-size: 0.72rem; }
+  @media (max-width: 560px) { .guide__related-grid { grid-template-columns: 1fr; } }
 </style>
 
 <!-- Shared "scannable guide" visual system (gx-*). Accent-driven: each guide
