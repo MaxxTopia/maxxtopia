@@ -37,8 +37,8 @@ This work is isolated in the `codex/crosshairmaxxing-page-polish-v2` worktree. T
 
 - Local page build: verified.
 - Commit: `2d81f6a` (`merge main: ship CrosshairMaxxing page polish`).
-- Push: `origin/main` updated from `bbc2539` to `2d81f6a`.
-- Deployment: GitHub Actions run `51998349456` succeeded; Cloudflare Pages deploy job completed in 41 seconds.
+- Push: `origin/main` updated from `bbc2539` to `2d81f6a` for the page, then to `7a6d781` for the final continuity evidence.
+- Deployment: GitHub Actions runs `51998349456` (page) and `51998612868` (continuity follow-up) both succeeded; Cloudflare Pages deploy jobs completed in 41 and 50 seconds.
 - Live URL: `https://maxxtopia.com/crosshairmaxxing/` returned HTTP 200 with the new hero/library/release copy and no audited leaks.
 - Live browser check: production page opened at 1440px; hero reported the expected title and ZIP href, had no horizontal overflow, and ADS switched the hero readout to `TenZ` before restoring Slot 1.
 - v0.1.14 ZIP/latest manifest: already live and unchanged; ZIP SHA-256 is `559f5aefc6ad7d15a8737ffd2b18e99374c64a45dce946bf42b41e4c1aaf31f6`.
