@@ -36,11 +36,13 @@ This work is isolated in the `codex/crosshairmaxxing-page-polish-v2` worktree. T
 ## Release and deployment state
 
 - Local page build: verified.
-- Commit: pending at note creation.
-- Push/deployment: pending at note creation.
-- Live URL check: pending at note creation.
+- Commit: `2d81f6a` (`merge main: ship CrosshairMaxxing page polish`).
+- Push: `origin/main` updated from `bbc2539` to `2d81f6a`.
+- Deployment: GitHub Actions run `51998349456` succeeded; Cloudflare Pages deploy job completed in 41 seconds.
+- Live URL: `https://maxxtopia.com/crosshairmaxxing/` returned HTTP 200 with the new hero/library/release copy and no audited leaks.
+- Live browser check: production page opened at 1440px; hero reported the expected title and ZIP href, had no horizontal overflow, and ADS switched the hero readout to `TenZ` before restoring Slot 1.
 - v0.1.14 ZIP/latest manifest: already live and unchanged; ZIP SHA-256 is `559f5aefc6ad7d15a8737ffd2b18e99374c64a45dce946bf42b41e4c1aaf31f6`.
 
 ## Next action
 
-Commit the isolated page polish, verify `origin/main` has not advanced, push the intended branch state to `main`, monitor the deployment, and verify the live `/crosshairmaxxing/` route plus the live ZIP CTA. Update this note with the final commit, deployment, and live-check evidence.
+Keep the page aligned with the v0.1.14 release rail. The next meaningful change should be a new, separately verified page or release update; do not edit native CrosshairMaxxing runtime code from this site worktree.
