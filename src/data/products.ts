@@ -11,7 +11,7 @@ export const AIMMAXXER_V2_CHANNEL_URL =
 const WAITLIST_BASE = 'https://optmaxxing-vip.maxxtopia.workers.dev/waitlist/start';
 const waitlistUrl = (slug: string) => `${WAITLIST_BASE}?product=${slug}`;
 
-export type ProductStatus = 'live' | 'beta' | 'waitlist' | 'soon' | 'dev';
+export type ProductStatus = 'live' | 'preview' | 'beta' | 'waitlist' | 'soon' | 'dev';
 
 export type DemoVariant = {
   src: string;       // 1080p mp4
@@ -1299,6 +1299,118 @@ export const products: Product[] = [
     heroStat: { value: '2', label: 'games · one local command desk' },
   },
   {
+    slug: 'crosshairmaxxing',
+    name: 'Crosshairmaxxing',
+    category: 'Competitive Overlay',
+    status: 'preview',
+    tagline: 'Zero-Delay Custom Crosshairs. Built for Every Slot.',
+    description:
+      'A native Windows crosshair studio for competitive players: build a reticle, assign it to gameplay states, and keep the runtime separate from the editor.',
+    longDescription:
+      'Create a centered crosshair with vector layers or imported media, assign different looks to slots and ADS, then launch the small Runtime when you play. The current preview is portable and intentionally non-invasive: no injection, game-memory reads, DirectX hooks, or synthetic input.',
+    features: [
+      {
+        title: 'Build it without a mystery box.',
+        body: 'Edit arms, gaps, thickness, outline, opacity, full-range color, and layered effects with a live preview that keeps the center locked by default.',
+      },
+      {
+        title: 'Give every state a read.',
+        body: 'Assign crosshairs to gameplay slots and an ADS override, so the reticle can change when your current weapon or aim state changes.',
+      },
+      {
+        title: 'Bring your own art.',
+        body: 'Import PNG, JPG, SVG, or GIF assets, scale them inside the bounded preview, and keep animation clearly labeled as an optional extra workload.',
+      },
+      {
+        title: 'Keep Studio out of the fast path.',
+        body: 'Studio edits and saves. Runtime stays tiny, click-through, event-driven, and independent when you close the editor for Tournament Mode.',
+      },
+      {
+        title: 'Use the input you already use.',
+        body: 'Keyboard bindings use the native Raw Input path; controller cycling is configured separately so the editor does not pretend a controller is a keyboard.',
+      },
+      {
+        title: 'Boundaries stay visible.',
+        body: 'The architecture avoids DLL injection, DirectX/Present hooks, process-memory reads, kernel drivers, synthetic input, and virtual controllers. That is a design boundary, not an Epic endorsement.',
+      },
+    ],
+    stats: [
+      { label: 'Release state', value: 'Preview' },
+      { label: 'Package', value: 'Portable ZIP' },
+      { label: 'Target', value: 'Windows x64' },
+      { label: 'Editor path', value: 'Build → assign → save' },
+    ],
+    primaryCta: { label: 'See the Windows preview', href: '#download' },
+    secondaryCta: { label: 'See how it works', href: '#inside' },
+    glyph: '◎',
+    logo: '/logos/crosshairmaxxing.png',
+    icon: '/logos/crosshairmaxxing.png',
+    accentHex: '#00e5ff',
+    accent2Hex: '#e25bff',
+    zones: [
+      {
+        eyebrow: '01 / BUILD',
+        headline: 'Start with one clean reticle.',
+        body: 'The first screen should answer one question: what do I want to see? Pick a preset or build from the centered default, then use the deeper layer editor only when you need it.',
+        visual: {
+          kind: 'chips',
+          chips: [
+            { label: 'Vector layers', value: 'Arms, dot, ring and outline', emphasize: true },
+            { label: 'Color Lab', value: 'Hue, saturation, value and alpha', emphasize: true },
+            { label: 'Import', value: 'PNG · JPG · SVG · GIF' },
+            { label: 'Alignment', value: 'Centered by default' },
+          ],
+          caption: 'Simple starting point. Deep editor when you want it.',
+        },
+      },
+      {
+        eyebrow: '02 / ASSIGN',
+        headline: 'One profile. Every moment that matters.',
+        body: 'Keep your normal and ADS looks together, then map them to the gameplay slots you actually use. The editor shows the assignment before you save it.',
+        visual: {
+          kind: 'chips',
+          chips: [
+            { label: 'Normal', value: 'Primary slot crosshair', emphasize: true },
+            { label: 'ADS override', value: 'Optional held-state look', emphasize: true },
+            { label: 'Keyboard', value: 'Raw Input slot bindings' },
+            { label: 'Controller', value: 'Cycle path configured separately' },
+          ],
+          caption: 'A visible assignment beats a hidden rule.',
+        },
+      },
+      {
+        eyebrow: '03 / RUNTIME',
+        headline: 'Close the editor. Keep the reticle.',
+        body: 'Studio and Runtime are separate on purpose. Runtime uses a small bounded overlay and redraws on state changes; animation is opt-in and clearly marked as a different performance class.',
+        visual: {
+          kind: 'tiles',
+          tiles: [
+            { label: 'Studio', value: 'Create · preview · save', mark: 'EDIT' },
+            { label: 'Runtime', value: 'Show · hide · switch', mark: 'PLAY' },
+            { label: 'Tournament mode', value: 'Studio closes', mark: 'FOCUS' },
+            { label: 'Visibility', value: 'Matched profile only', mark: 'SAFE' },
+          ],
+          caption: 'The editor is optional while you play.',
+        },
+      },
+      {
+        eyebrow: '04 / RELEASE',
+        headline: 'A preview you can actually inspect.',
+        body: 'v0.1.14 is published as a portable Windows x64 ZIP. The public download and updater manifest are live; package integrity, app installation, and the physical pass-through acceptance are verified separately.',
+        visual: {
+          kind: 'bars',
+          bars: [
+            { label: 'Source + release build', value: 'Passed', ratio: 1, emphasize: true },
+            { label: 'Extracted package smoke', value: 'Passed', ratio: 1, emphasize: true },
+            { label: 'Public download host', value: 'Live', ratio: 1 },
+            { label: 'Real Fortnite + Notepad', value: 'Passed', ratio: 1 },
+          ],
+          caption: 'The download, manifest, updater, and physical pass are all named gates.',
+        },
+      },
+    ],
+  },
+  {
     slug: 'playlistmaxxing',
     name: 'Playlistmaxxing',
     category: 'Music',
@@ -1462,6 +1574,8 @@ export function statusLabel(status: ProductStatus): string {
   switch (status) {
     case 'live':
       return 'Live';
+    case 'preview':
+      return 'Preview';
     case 'beta':
       return 'Beta';
     case 'waitlist':

@@ -26,8 +26,10 @@ import StreammaxxingBroadcastHero from '../components/StreammaxxingBroadcastHero
 import AimDiagnosticHero from '../components/AimDiagnosticHero.astro';
 import DropmaxxerHero from '../components/DropmaxxerHero.astro';
 import SnipemaxxerShowcase from '../components/SnipemaxxerShowcase.astro';
-import { releaseFor, releaseVersion } from '../data/release-registry';
+import CrosshairMaxxingHero from '../components/CrosshairMaxxingHero.astro';
+import CrosshairMaxxingLaunch from '../components/CrosshairMaxxingLaunch.astro';
 import ViewmaxxingWindowsBeta from '../components/ViewmaxxingWindowsBeta.astro';
+import { releaseFor, releaseVersion } from '../data/release-registry';
 import { products } from '../data/products';
 
 // Per-LIVE-product receipts-band config — version meta + two specs +
@@ -265,10 +267,11 @@ if (!product) {
   return Astro.redirect('/404');
 }
 const productRelease = releaseFor(product.slug);
+const productVersion = releaseVersion(productRelease);
 
 const related = products.filter((p) => p.slug !== product.slug).slice(0, 3);
 const isLive = product.status === 'live';
-const isBeta = product.status === 'beta';
+const isBeta = product.status === 'beta' || product.status === 'preview';
 const isSoon = product.status === 'soon' || product.status === 'dev';
 const root = product.name.replace(/maxx(er|ing)$/i, '');
 const suffix = product.name.match(/maxx(er|ing)$/i)?.[0] ?? '';
@@ -311,6 +314,9 @@ const isPlaylist = product.slug === 'playlistmaxxing';
 // through the real app's surfaces (Home/Movies/TV/Anime/YouTube/Twitch/Search),
 // each a real captured screenshot. Replaces the shared hero.
 const isView = product.slug === 'viewmaxxing';
+// Crosshairmaxxing uses the shared product shell plus a launch section that
+// keeps local packaging separate from future public hosting.
+const isCrosshair = product.slug === 'crosshairmaxxing';
 
 // Products that pull their hero media UP into the right column, filling the
 // empty space beside the giant hero number/tagline instead of the full-width
@@ -345,6 +351,7 @@ const seoTitleOverride: Record<string, string> = {
   optimizationmaxxing: 'Windows Game Optimizer — 100 Audited FPS Tweaks | Maxxtopia',
   adblockmaxxer: 'Free YouTube & Twitch Ad Blocker + More | AdBlock-Maxxer',
   streammaxxing: 'Free Stream Alerts, Overlays & TTS | Streammaxxing',
+  crosshairmaxxing: 'Custom Crosshair Overlay for Windows | Crosshairmaxxing — Maxxtopia',
 };
 const seoDescOverride: Record<string, string> = {
   discordmaxxer: 'A lightweight Discord client that runs at 288 MB instead of 1,041 — same servers, friends and pings, 753 MB lighter. Free, native, zero telemetry.',
@@ -352,6 +359,7 @@ const seoDescOverride: Record<string, string> = {
   adblockmaxxer: 'Free ad blocker for YouTube, Twitch and Spotify across Chrome, Brave, Edge and Firefox. Manifest V3-ready, no Web Store gatekeeping — and more than ads.',
   streammaxxing: 'Free, local Twitch stream alerts, overlays and TTS — no cloud hop, no delay. Import Botrix, trim clips, normalize loudness. Runs on your PC.',
   snipemaxxer: 'Local competitive match intelligence for Fortnite tournaments and Valorant sessions: standing, replay scouting, live Riot context, reports, crosshairs, watchlists, and a voice coach.',
+  crosshairmaxxing: 'Build a centered custom crosshair for Windows with slot profiles, ADS overrides, imported media, and a separate event-driven overlay runtime.',
 };
 const pageTitle = seoTitleOverride[product.slug] ?? `${product.name} — ${product.tagline}`;
 const pageDescription = seoDescOverride[product.slug] ?? product.description;
@@ -390,6 +398,7 @@ const featureHeadings: Record<string, FeatureHeading> = {
   streammaxxing:       { eyebrow: 'The latency',     left: 'No cloud hop.',            right: 'No delay.' },
   snipemaxxer:         { eyebrow: 'The desk',        left: 'Two games.',              right: 'One honest read.' },
   playlistmaxxing:     { eyebrow: 'What you can do',  left: 'More than playlists.',         right: 'A library you control.' },
+  crosshairmaxxing:    { eyebrow: 'The workflow',     left: 'Pick it.',                  right: 'Play focused.' },
 };
 const featureHeading: FeatureHeading | undefined = featureHeadings[product.slug];
 
@@ -407,6 +416,7 @@ const softwareKeywords: Record<string, string> = {
   adblockmaxxer: 'ad blocker, youtube ad blocker, twitch ad blocker, manifest v3 ad blocker, ublock origin alternative, ad blocker for chrome brave edge firefox, spotify ad blocker, twitch ads 1080p, ad blocker not on chrome web store, free ad blocker',
   streammaxxing: 'stream alerts, twitch alerts, local stream alerts, botrix alternative, streamlabs alerts alternative, twitch eventsub overlay, donation tts, voice clone tts alerts, obs alert overlay, free stream alerts, clip trimmer, loudness normalize alerts',
   snipemaxxer: 'fortnite tournament coach, fortnite replay scout, fncs scout, cash cup helper, fortnite lobby analyzer, fortnite points calculator, fortnite qualify calculator, valorant match history, valorant lobby tracker, valorant rank tracker, valorant crosshair vault, valorant live lobby, riot client companion, competitive match reports',
+  crosshairmaxxing: 'custom crosshair overlay, crosshair maker Windows, Fortnite crosshair, crosshair editor, crosshair profiles, ADS crosshair, custom reticle',
   playlistmaxxing: 'cross-platform music library, combine spotify soundcloud youtube, one playlist all platforms, unified music player, music discovery, playlist import, library transfer, no login music player, listen to soundcloud and youtube together, music aggregator, web music hub, playlist across services, songs not on spotify',
 };
 
@@ -431,7 +441,7 @@ const softwareSchema = {
     product.slug === 'viewmaxxing' ? 'Android'
     : product.slug === 'playlistmaxxing' ? 'Web browser'
     : 'Windows 10, Windows 11',
-  ...(product.version && { softwareVersion: product.version }),
+  ...(productVersion && { softwareVersion: productVersion }),
   ...(softwareKeywords[product.slug] && { keywords: softwareKeywords[product.slug] }),
   offers: {
     '@type': 'Offer',
@@ -504,6 +514,7 @@ const faqSchema = product.heroStat && faqEntry && faqEntry.faqs.length
   title={pageTitle}
   description={pageDescription}
   image={ogImage}
+  hideQuote={isCrosshair}
 >
   <script type="application/ld+json" set:html={JSON.stringify(softwareSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
@@ -520,6 +531,7 @@ const faqSchema = product.heroStat && faqEntry && faqEntry.faqs.length
   {isStream && <StreammaxxingBroadcastHero product={product} />}
   {isAim && <AimDiagnosticHero product={product} />}
   {isDrop && <DropmaxxerHero product={product} />}
+  {isCrosshair && <CrosshairMaxxingHero version={productVersion} accentHex={product.accentHex} />}
   {isPlaylist && (
     <PlaylistShowcase
       accentHex={product.accentHex}
@@ -528,11 +540,11 @@ const faqSchema = product.heroStat && faqEntry && faqEntry.faqs.length
       appUrl={product.primaryCta.href}
     />
   )}
-  {!isExt && !isDM && !isOM && !isView && !isSnipe && !isPlaylist && !isStream && !isAim && !isDrop && (
+  {!isExt && !isDM && !isOM && !isView && !isSnipe && !isPlaylist && !isStream && !isAim && !isDrop && !isCrosshair && (
   <section class="relative overflow-hidden">
     <Aurora intensity="med" />
     <div class="absolute inset-0 bg-grid opacity-50"></div>
-    {isBeta && <StatusTape variant="beta" />}
+    {product.status === 'beta' && <StatusTape variant="beta" />}
 
     <div class="relative mx-auto max-w-7xl px-5 sm:px-8 pt-20 sm:pt-24 pb-16">
       {isDM && <DiscordKillshot />}
@@ -563,7 +575,7 @@ const faqSchema = product.heroStat && faqEntry && faqEntry.faqs.length
             </div>
             <div class="ml-auto flex items-center gap-2">
               <StatusPill status={product.status} />
-              {product.version && <span class="pill">{product.version}</span>}
+              {productVersion && <span class="pill">{productVersion}</span>}
             </div>
           </div>
 
@@ -812,6 +824,13 @@ const faqSchema = product.heroStat && faqEntry && faqEntry.faqs.length
   </section>
   )}
 
+  {isCrosshair && (
+    <CrosshairMaxxingLaunch
+      version={productVersion}
+      accentHex={product.accentHex}
+    />
+  )}
+
   {/* Dropmaxxer keeps the real app below its bespoke flight-planning hero. */}
   {isDrop && (
     <section class="relative overflow-hidden">
@@ -938,8 +957,8 @@ const faqSchema = product.heroStat && faqEntry && faqEntry.faqs.length
 
   {/* Features — bespoke zones for LIVE products, card grid fallback for SOON.
       Aimmaxxer swaps this whole section for the bespoke AimWarmup below. */}
-  {!isAim && !isSnipe && (
-  <section class="relative overflow-hidden">
+  {!isAim && !isSnipe && !isCrosshair && (
+  <section id={isCrosshair ? 'inside' : undefined} class="relative overflow-hidden">
     <div class="mx-auto max-w-7xl px-5 sm:px-8 py-24">
       <div class="reveal-on-scroll mb-12">
         <p class="text-[12px] uppercase tracking-[0.1em] text-[var(--color-magenta)] font-mono">
