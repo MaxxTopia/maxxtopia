@@ -14,8 +14,10 @@
  * so they interpolate smoothly; the JS sets them per surface.
  */
 import type { Product } from '../data/products';
-type Props = { product: Product };
+import type { DesktopBetaRelease } from '../data/release-registry';
+type Props = { product: Product; desktopBeta?: DesktopBetaRelease | null };
 const { product } = Astro.props;
+const { desktopBeta = null } = Astro.props;
 const primary = product.primaryCta;
 const stat = product.stats ?? [];
 const heroVal = product.heroStat?.value ?? '5';
@@ -85,19 +87,28 @@ const shots = [
         <div class="vm-num"><b class="gradient-view">{heroVal}</b><small>{statTop}<br>{statBot}</small></div>
         <h1 class="vm-h1"><span>One app.</span><br><span class="vm-h1-accent">Every mood.</span></h1>
         <p class="vm-sub"><b>5 apps, 1 remote.</b> Ad-free YouTube, movies, anime &amp; <b>live</b> Twitch &mdash;
-          running local on your box. <b class="vm-hl">No ads. No login. $0 forever.</b></p>
+          running local on your box. <b class="vm-hl">No ads. No login. $0 forever.</b> The Windows desktop app is the better PC experience; the web beta is the quick no-install option.</p>
         <p class="vm-beta-note" role="status">
-          <span class="vm-beta-kicker">PC WEB</span>
+          <span class="vm-beta-kicker">PC APP</span>
           <strong>BETA</strong>
-          <span>Browser playback is still being hardened.</span>
+          <span>Native desktop is the better PC route. Browser playback stays available.</span>
         </p>
         <div class="vm-cta">
           <a class="vm-btn" href={primary.href} target={primary.external ? '_blank' : undefined} rel={primary.external ? 'noopener' : undefined}>
             {primary.label}
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
+          {desktopBeta && (
+            <a class="vm-btn vm-btn-download" href={desktopBeta.installerUrl} target="_blank" rel="noopener" download>
+              <span class="vm-btn-copy">
+                <strong>Download PC App Beta</strong>
+                <small>Windows 10 / 11 · v{desktopBeta.version}</small>
+              </span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          )}
           {product.secondaryCta && (
-            <a class="vm-btn vm-btn-sec" href={product.secondaryCta.href} target="_blank" rel="noopener">
+            <a class="vm-btn vm-btn-sec" href={product.secondaryCta.href} target={product.secondaryCta.external ? '_blank' : undefined} rel={product.secondaryCta.external ? 'noopener' : undefined}>
               {product.secondaryCta.label}
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
@@ -218,12 +229,18 @@ const shots = [
   .viewmaxxing-tv .vm-beta-note{ display:flex; align-items:center; gap:9px; flex-wrap:wrap; margin:15px 0 0; color:var(--vm-muted); font-family:var(--font-mono); font-size:11px; line-height:1.4; letter-spacing:.03em; }
   .viewmaxxing-tv .vm-beta-kicker{ color:var(--em2); font-weight:800; letter-spacing:.13em; }
   .viewmaxxing-tv .vm-beta-note strong{ padding:3px 7px; border:1px solid color-mix(in oklab,var(--em) 55%,transparent); border-radius:999px; color:#eefaf3; background:color-mix(in oklab,var(--em) 13%,transparent); font-size:10px; letter-spacing:.12em; }
-  .viewmaxxing-tv .vm-cta{ margin-top:30px; display:flex; gap:13px; align-items:center; flex-wrap:wrap; }
-  .viewmaxxing-tv .vm-btn{ text-decoration:none; font-family:var(--font-mono); font-size:14px; font-weight:700; color:#04140d; padding:14px 22px; border-radius:12px;
-    background:linear-gradient(120deg,var(--em2),var(--em) 60%,var(--em3)); display:inline-flex; align-items:center; gap:9px;
+  .viewmaxxing-tv .vm-cta{ margin-top:30px; display:grid; gap:10px; width:min(100%,360px); }
+  .viewmaxxing-tv .vm-btn{ width:100%; min-height:52px; justify-content:space-between; text-decoration:none; font-family:var(--font-mono); font-size:14px; font-weight:700; color:#04140d; padding:12px 16px 12px 19px; border-radius:12px;
+    background:linear-gradient(120deg,var(--em2),var(--em) 60%,var(--em3)); display:inline-flex; align-items:center; gap:12px;
     box-shadow:0 8px 30px color-mix(in oklab,var(--em) 40%,transparent); transition:transform .18s, box-shadow .3s; border:none; }
   .viewmaxxing-tv .vm-btn:hover{ transform:translateY(-2px); box-shadow:0 12px 40px color-mix(in oklab,var(--em) 55%,transparent); }
   .viewmaxxing-tv .vm-btn svg{ width:14px; height:14px; fill:none; stroke:#04140d; stroke-width:2.5; }
+  .viewmaxxing-tv .vm-btn-copy{ display:grid; gap:3px; text-align:left; }
+  .viewmaxxing-tv .vm-btn-copy strong{ font:inherit; }
+  .viewmaxxing-tv .vm-btn-copy small{ color:rgba(219,255,240,.72); font-size:10px; font-weight:600; letter-spacing:.03em; }
+  .viewmaxxing-tv .vm-btn-download{ color:#dffff2; background:linear-gradient(120deg,rgba(24,112,86,.62),rgba(12,58,49,.92)); border:1px solid rgba(52,230,168,.64); box-shadow:0 7px 24px rgba(16,185,129,.2); }
+  .viewmaxxing-tv .vm-btn-download:hover{ background:linear-gradient(120deg,rgba(33,145,109,.68),rgba(12,68,56,.95)); box-shadow:0 11px 30px rgba(16,185,129,.3); }
+  .viewmaxxing-tv .vm-btn-download svg{ stroke:#baffdf; }
   .viewmaxxing-tv .vm-btn-sec{ background:rgba(255,255,255,0.08); color:#eefaf3; border:1px solid rgba(226,91,255,0.4); box-shadow:0 4px 20px rgba(0,0,0,0.4); }
   .viewmaxxing-tv .vm-btn-sec:hover{ background:rgba(226,91,255,0.2); border-color:rgba(226,91,255,0.7); box-shadow:0 8px 30px rgba(226,91,255,0.3); }
   .viewmaxxing-tv .vm-btn-sec svg{ stroke:#eefaf3; }

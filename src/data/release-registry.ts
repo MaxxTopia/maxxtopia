@@ -20,6 +20,7 @@ export type ReleaseRecord = {
   publishedAt: string | null;
   source: 'release-ci' | 'public-manifest' | 'public-site' | 'web';
   desktopBeta?: DesktopBetaRelease;
+  androidBox?: AndroidBoxRelease;
 };
 
 export type DesktopBetaRelease = {
@@ -27,6 +28,14 @@ export type DesktopBetaRelease = {
   installerUrl: string;
   releasePageUrl: string;
   manifestUrl: string;
+};
+
+export type AndroidBoxRelease = {
+  /** Stable Maxxtopia route that forwards to the current public APK artifact. */
+  downloadUrl: string;
+  /** Short address that is practical to type into Downloader on a TV box. */
+  shortUrl: string;
+  releasePageUrl: string;
 };
 
 type SyncedRelease = Pick<ReleaseRecord, 'version' | 'installerUrl' | 'releasePageUrl' | 'publishedAt'>;
@@ -57,6 +66,11 @@ export const releaseRegistry = {
       installerUrl: 'https://github.com/dtman-gif/viewmaxxing/releases/download/v0.1.1/Viewmaxxing_0.1.1_x64-setup.exe',
       releasePageUrl: 'https://github.com/dtman-gif/viewmaxxing/releases/tag/v0.1.1',
       manifestUrl: 'https://github.com/dtman-gif/viewmaxxing/releases/latest/download/latest.json',
+    },
+    androidBox: {
+      downloadUrl: '/viewmaxxing-apk',
+      shortUrl: 'maxxtopia.com/viewmaxxing-apk',
+      releasePageUrl: 'https://github.com/MaxxTopia/dt-streamz/releases/latest',
     },
   },
 

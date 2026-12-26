@@ -676,9 +676,9 @@ export const products: Product[] = [
     version: releaseRegistry.viewmaxxing.version ?? undefined,
     tagline: 'One app. Every mood. Zero bills.',
     description:
-      'The free Android TV app for VSeeBox V3, SuperBox V3, and other compatible boxes: ad-free YouTube, movies, TV, anime, and Twitch in one D-pad-first home, with search, Continue Watching, For You, captions, sub/dub, and automatic best-server selection. A new PC web version is in beta at view.maxxtopia.com — no subscription required.',
+      'The free Android TV app for VSeeBox V3, SuperBox V3, and other compatible boxes: ad-free YouTube, movies, TV, anime, and Twitch in one D-pad-first home, with search, Continue Watching, For You, captions, sub/dub, and automatic best-server selection. The new Windows desktop app is the better PC experience and is in beta; view.maxxtopia.com remains the quick no-install web beta. No subscription required.',
     longDescription:
-      'Viewmaxxing is the free, remote-first Android TV app for VSeeBox V3, SuperBox V3, and other compatible boxes. It puts ad-free YouTube, movies, TV, anime, and Twitch on one home screen, with search, Continue Watching, For You, captions, sub/dub, and automatic best-server selection. The new PC web version is in beta at view.maxxtopia.com; no subscription is required, and the box app needs no account.',
+      'Viewmaxxing is the free, remote-first Android TV app for VSeeBox V3, SuperBox V3, and other compatible boxes. It puts ad-free YouTube, movies, TV, anime, and Twitch on one home screen, with search, Continue Watching, For You, captions, sub/dub, and automatic best-server selection. On Windows, the new desktop app is the better PC experience, while the browser beta at view.maxxtopia.com is the quick no-install fallback. No subscription or account is required.',
     features: [
       {
         title: 'Five surfaces. One app.',
@@ -703,7 +703,7 @@ export const products: Product[] = [
       { label: 'Price', value: 'Free' },
       { label: 'Account', value: 'None' },
     ],
-    primaryCta: { label: 'Get it free — Discord #free-stuff', href: 'https://discord.gg/S78eecbWdx', external: true },
+    primaryCta: { label: 'Get it on your box', href: '#viewmaxxing-box-setup' },
     secondaryCta: { label: 'Launch PC Web Beta', href: 'https://view.maxxtopia.com', external: true },
     glyph: '◐',
     logo: '/logos/viewmaxxing.png',
