@@ -38,7 +38,7 @@ const packs = [
 ];
 
 const cards = [
-  { name: 'donk', filter: 'Pro Esports', tag: 'CS2 · Pro code', variant: 'donk', color: '#00e5ff', note: 'Tight CS2 rifler cross · verified code', favorite: true },
+  { name: 'donk', filter: 'Pro Esports', tag: 'CS2 · Pro code', variant: 'donk', color: '#39ff14', note: 'Tight CS2 green rifler cross · verified code', favorite: true },
   { name: 'TenZ', filter: 'Pro Esports', tag: 'Valorant · Pro code', variant: 'tenz', color: '#00e5ff', note: 'Classic cyan Valorant cross · verified code', favorite: true },
   { name: 'Pump Shotgun Box', filter: 'Pro Esports', tag: 'Fortnite · Comp', variant: 'pump', color: '#ffcc52', note: 'Open shotgun spread frame + center dot', favorite: false },
   { name: 'Halo Battle Rifle', filter: 'Iconic Games', tag: 'Halo · Iconic', variant: 'halo', color: '#83f7c4', note: 'Clean BR outer ring + center dot', favorite: false },
@@ -58,7 +58,6 @@ const slots = ['1', '2', '3', '4', '5', 'ADS'];
   aria-labelledby="cx-library-heading"
 >
   <div class="pointer-events-none absolute -right-28 top-12 h-80 w-80 rounded-full blur-3xl" style={'background: ' + accentHex + '10;'} aria-hidden="true"></div>
-  <div class="pointer-events-none absolute -left-36 bottom-[-12rem] h-96 w-96 rounded-full blur-3xl" style="background: rgba(226,91,255,.08);" aria-hidden="true"></div>
 
   <div class="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24">
     <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
@@ -259,7 +258,7 @@ const slots = ['1', '2', '3', '4', '5', 'ADS'];
           CrosshairMaxxing is deliberately shaped around a visible overlay and a local profile boundary. It does not reach into protected game processes.
         </p>
         <div class="cx-boundary-list mt-7">
-          <span><i aria-hidden="true">✓</i> Passive windowed overlay</span>
+          <span><i aria-hidden="true">✓</i> Passive bounded-box overlay (MPO)</span>
           <span><i aria-hidden="true">✓</i> No DLL injection</span>
           <span><i aria-hidden="true">✓</i> No memory reading</span>
           <span><i aria-hidden="true">✓</i> No blocking keyboard hooks</span>
@@ -314,7 +313,7 @@ const slots = ['1', '2', '3', '4', '5', 'ADS'];
         </p>
         <div class="cx-release-steps mt-9">
           <div><span>01</span><strong>Download</strong><small>Windows x64 portable ZIP</small></div>
-          <div><span>02</span><strong>Check</strong><small>Studio verifies latest.json over HTTPS</small></div>
+          <div><span>02</span><strong>Check</strong><small>One-click SHA-256 verified updates inside Settings</small></div>
           <div><span>03</span><strong>Play</strong><small>Runtime stays bounded and separate</small></div>
         </div>
       </div>
@@ -335,7 +334,7 @@ const slots = ['1', '2', '3', '4', '5', 'ADS'];
         </div>
         <div class="cx-release-note mt-6">
           <p class="font-semibold text-[var(--color-text)]">Release channel is live.</p>
-          <p class="mt-1.5 text-[12.5px] leading-[1.5] text-[var(--color-muted)]">v0.1.14 is a public portable build. Studio checks the release manifest and verifies the archive hash before extraction.</p>
+          <p class="mt-1.5 text-[12.5px] leading-[1.5] text-[var(--color-muted)]">Portable Windows x64 build — unzip and launch crosshair-studio.exe. Future updates install cleanly from Settings -&gt; Check for Updates.</p>
         </div>
         <a
           class="cx-release-link mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full px-4 py-3 text-[12px] font-mono uppercase tracking-[0.08em]"
@@ -460,7 +459,7 @@ const slots = ['1', '2', '3', '4', '5', 'ADS'];
   .cx-library-proof__dot { width: 7px; height: 7px; border-radius: 50%; background: #00e5ff; box-shadow: 0 0 13px rgba(0,229,255,.85); }
   .cx-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; padding: 13px; border: 1px solid #1e2534; border-radius: 16px; background: rgba(6, 9, 16, .82); }
   .cx-filter-wrap, .cx-surface-wrap, .cx-search-field { min-width: 0; }
-  .cx-toolbar-label { display: block; margin-bottom: 8px; color: var(--color-subtle); font: 10px var(--font-mono); letter-spacing: .12em; text-transform: uppercase; }
+  .cx-toolbar-label { display: block; margin-bottom: 8px; color: #aebed0; font: 10px var(--font-mono); letter-spacing: .12em; text-transform: uppercase; }
   .cx-filter-list { display: flex; flex-wrap: wrap; gap: 7px; }
   .cx-filter-pill, .cx-surface-button { border: 1px solid #33445b; border-radius: 999px; color: #b7c6d5; background: #0b1019; font: 11px var(--font-mono); transition: border-color .18s ease, background .18s ease, color .18s ease, box-shadow .18s ease; }
   .cx-filter-pill { padding: 8px 11px; }
@@ -512,8 +511,8 @@ const slots = ['1', '2', '3', '4', '5', 'ADS'];
   .cx-card-index { color: var(--color-subtle); font: 10px var(--font-mono); }
   .cx-card-body > p { margin-top: 9px; color: #c0ccda; font-size: 11px; line-height: 1.45; }
   .cx-assign-row { display: flex; align-items: center; gap: 4px; margin-top: 14px; }
-  .cx-assign-label { margin-right: 2px; color: #9aabbe; font: 9px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
-  .cx-assign-pill { min-width: 24px; height: 24px; padding: 0 5px; border: 1px solid #33445b; border-radius: 7px; color: #bdcbd9; background: #0b1019; font: 10px var(--font-mono); transition: border-color .15s ease, color .15s ease, background .15s ease, box-shadow .15s ease; }
+  .cx-assign-label { margin-right: 2px; color: #b7c7d7; font: 9px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
+  .cx-assign-pill { min-width: 24px; height: 24px; padding: 0 5px; border: 1px solid #45566e; border-radius: 7px; color: #d8e4ef; background: #0b1019; font: 10px var(--font-mono); transition: border-color .15s ease, color .15s ease, background .15s ease, box-shadow .15s ease; }
   .cx-assign-pill:hover, .cx-assign-pill:focus-visible, .cx-assign-pill.is-assigned { border-color: #00e5ff; color: #001115; background: #00e5ff; box-shadow: 0 0 12px rgba(0,229,255,.22); outline: none; }
   .cx-filter-empty { padding: 25px; border: 1px dashed #1e2534; border-radius: 13px; color: var(--color-muted); font-size: 13px; text-align: center; }
   .cx-flow-section { background: #080b12; }
@@ -547,7 +546,7 @@ const slots = ['1', '2', '3', '4', '5', 'ADS'];
   .cx-architecture__node strong { display: block; margin-top: 30px; color: var(--color-text); font-size: 16px; }
   .cx-architecture__node small { display: block; margin-top: 6px; color: var(--color-muted); font-size: 11px; line-height: 1.35; }
   .cx-architecture__arrow { color: #00e5ff; font-size: 20px; }
-  .cx-architecture__rule { display: flex; grid-column: 1 / -1; align-items: center; gap: 9px; color: #aebdce; font: 10px var(--font-mono); letter-spacing: .07em; text-align: center; text-transform: uppercase; }
+  .cx-architecture__rule { display: flex; grid-column: 1 / -1; align-items: center; gap: 9px; color: #d6e2ef; font: 10px var(--font-mono); letter-spacing: .07em; text-align: center; text-transform: uppercase; }
   .cx-architecture__rule span { height: 1px; flex: 1; background: #1e2534; }
   .cx-release-section { background: linear-gradient(180deg, rgba(15, 10, 28, .52), rgba(10, 6, 18, .88)); }
   .cx-release-steps { display: grid; max-width: 640px; gap: 12px; }
@@ -567,8 +566,8 @@ const slots = ['1', '2', '3', '4', '5', 'ADS'];
   .cx-check { color: var(--cx-accent); font-style: normal; font-size: 13px; }
   :global(html[data-crosshair-surface='sky']) .cx-card-preview { background: radial-gradient(circle at center, rgba(255,255,255,.72), transparent 46%), #8fc9dc; }
   :global(html[data-crosshair-surface='sky']) .cx-card-preview::before { background-image: linear-gradient(rgba(0,34,50,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(0,34,50,.12) 1px, transparent 1px); }
-  :global(html[data-crosshair-surface='builds']) .cx-card-preview { background: linear-gradient(135deg, rgba(0,229,255,.06) 25%, transparent 25%) 0 0 / 26px 26px, linear-gradient(315deg, rgba(226,91,255,.08) 25%, transparent 25%) 0 0 / 26px 26px, #121025; }
-  :global(html[data-crosshair-surface='builds']) .cx-card-preview::before { opacity: .68; }
+  :global(html[data-crosshair-surface='builds']) .cx-card-preview { background-color: #b98245; background-image: linear-gradient(rgba(75,42,19,.34) 1px, transparent 1px), linear-gradient(90deg, rgba(75,42,19,.32) 1px, transparent 1px), repeating-linear-gradient(13deg, rgba(255,226,157,.14) 0 2px, transparent 2px 19px), linear-gradient(135deg, #d2a866, #a8733f 54%, #c28d4d); background-size: 96px 72px, 96px 72px, auto, auto; }
+  :global(html[data-crosshair-surface='builds']) .cx-card-preview::before { opacity: .28; background-image: linear-gradient(rgba(67,35,17,.38) 1px, transparent 1px), linear-gradient(90deg, rgba(67,35,17,.38) 1px, transparent 1px); background-size: 96px 72px; }
   @media (max-width: 1100px) {
     .cx-toolbar { align-items: stretch; flex-wrap: wrap; }
     .cx-pack-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }

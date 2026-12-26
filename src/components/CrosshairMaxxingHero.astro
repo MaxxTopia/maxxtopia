@@ -65,16 +65,18 @@ const downloadUrl = 'https://dl.maxxtopia.com/crosshairmaxxing/CrosshairMaxxing-
             </div>
             <div class="cx-preview-grid" aria-hidden="true"></div>
             <div class="cx-preview-target" aria-hidden="true">
-              <svg class="cx-hero-reticle" data-cx-hero-reticle data-cx-hero-active="donk" viewBox="0 0 200 200" role="img" aria-label="donk crosshair preview">
-                <g data-cx-hero-variant="donk" fill="none" stroke-linecap="square" stroke-linejoin="miter">
-                  <path d="M100 52V78 M100 122V148 M52 100H78 M122 100H148" stroke="#061017" stroke-width="6" />
-                  <path d="M100 52V78 M100 122V148 M52 100H78 M122 100H148" stroke="var(--cx-accent)" stroke-width="2.5" />
-                  <circle cx="100" cy="100" r="3" fill="#85f2b6" stroke="#061017" stroke-width="2" />
+              <svg class="cx-hero-reticle" data-cx-hero-reticle viewBox="0 0 200 200" role="img" aria-label="TenZ crosshair preview" style="--cx-hero-color: #00e5ff;">
+                <g data-cx-layer="lines" data-cx-enabled="true" fill="none" stroke-linecap="square" stroke-linejoin="miter">
+                  <path data-cx-lines-outline d="M100 52V78 M100 122V148 M52 100H78 M122 100H148" stroke="#061017" stroke-width="4" />
+                  <path data-cx-lines-color d="M100 52V78 M100 122V148 M52 100H78 M122 100H148" stroke="var(--cx-hero-color)" stroke-width="2" />
                 </g>
-                <g data-cx-hero-variant="TenZ" fill="none" stroke-linecap="square" stroke-linejoin="miter">
-                  <path d="M100 54V76 M100 124V146 M54 100H76 M124 100H146" stroke="#061017" stroke-width="6" />
-                  <path d="M100 54V76 M100 124V146 M54 100H76 M124 100H146" stroke="#00e5ff" stroke-width="2.5" />
-                  <rect x="98" y="98" width="4" height="4" fill="#00e5ff" stroke="#061017" stroke-width="2" />
+                <g data-cx-layer="dot" data-cx-enabled="true" fill="none">
+                  <circle data-cx-dot-outline cx="100" cy="100" r="4" fill="#061017" />
+                  <circle data-cx-dot-color cx="100" cy="100" r="2" fill="var(--cx-hero-color)" />
+                </g>
+                <g data-cx-layer="ring" data-cx-enabled="false" fill="none">
+                  <circle data-cx-ring-outline cx="100" cy="100" r="37" stroke="#061017" stroke-width="4" />
+                  <circle data-cx-ring-color cx="100" cy="100" r="37" stroke="var(--cx-hero-color)" stroke-width="2" />
                 </g>
               </svg>
             </div>
@@ -82,17 +84,39 @@ const downloadUrl = 'https://dl.maxxtopia.com/crosshairmaxxing/CrosshairMaxxing-
             <div class="cx-preview-context"><span data-cx-context-label>Dark surface</span><b>1:1</b></div>
           </div>
           <aside class="cx-inspector" aria-label="Illustrated Studio inspector">
-            <div class="cx-inspector__head"><span>Preset:</span><strong data-cx-hero-preset>donk</strong></div>
-            <div class="cx-inspector__tabs"><span class="is-active">Lines</span><span>Dot</span><span>Ring</span></div>
-            <div class="cx-inspector__control"><span>Thickness</span><b>2 px</b><i><em style="width: 45%"></em></i></div>
-            <div class="cx-inspector__control"><span>Gap</span><b>4 px</b><i><em style="width: 31%"></em></i></div>
-            <div class="cx-inspector__control"><span>Outline</span><b>1 px</b><i><em style="width: 22%"></em></i></div>
-            <div class="cx-inspector__color"><span>Color</span><i></i><strong>#00E5FF</strong></div>
+            <div class="cx-inspector__head"><span>Preset:</span><strong data-cx-hero-preset>TenZ</strong></div>
+            <div class="cx-inspector__tabs" role="group" aria-label="Toggle reticle layers">
+              <button type="button" data-cx-layer-toggle="lines" aria-pressed="true">Lines</button>
+              <button type="button" data-cx-layer-toggle="dot" aria-pressed="true">Dot</button>
+              <button type="button" data-cx-layer-toggle="ring" aria-pressed="false">Ring</button>
+            </div>
+            <label class="cx-inspector__control" for="cx-hero-thickness">
+              <span>Thickness</span><b data-cx-value="thickness">2 px</b>
+              <input id="cx-hero-thickness" type="range" min="1" max="6" step="1" value="2" data-cx-control="thickness" aria-label="Reticle thickness" />
+            </label>
+            <label class="cx-inspector__control" for="cx-hero-gap">
+              <span>Gap</span><b data-cx-value="gap">4 px</b>
+              <input id="cx-hero-gap" type="range" min="0" max="10" step="1" value="4" data-cx-control="gap" aria-label="Reticle gap" />
+            </label>
+            <label class="cx-inspector__control" for="cx-hero-outline">
+              <span>Outline</span><b data-cx-value="outline">1 px</b>
+              <input id="cx-hero-outline" type="range" min="0" max="4" step="1" value="1" data-cx-control="outline" aria-label="Reticle outline" />
+            </label>
+            <div class="cx-inspector__color">
+              <div class="cx-inspector__color-head"><span>Color</span><strong data-cx-color-readout>#00E5FF</strong></div>
+              <div class="cx-color-swatches" role="group" aria-label="Choose reticle color">
+                <button type="button" class="cx-color-swatch is-active" data-cx-color="#00E5FF" aria-label="Cyan #00E5FF" aria-pressed="true"></button>
+                <button type="button" class="cx-color-swatch" data-cx-color="#39FF14" aria-label="CS2 Green #39FF14" aria-pressed="false"></button>
+                <button type="button" class="cx-color-swatch" data-cx-color="#FFFFFF" aria-label="White #FFFFFF" aria-pressed="false"></button>
+                <button type="button" class="cx-color-swatch" data-cx-color="#FACC15" aria-label="Yellow #FACC15" aria-pressed="false"></button>
+                <button type="button" class="cx-color-swatch" data-cx-color="#FF2E93" aria-label="Magenta #FF2E93" aria-pressed="false"></button>
+              </div>
+            </div>
             <div class="cx-slot-line">
               <span>Active look</span>
               <div class="cx-hero-slot-switcher" role="group" aria-label="Choose active hero loadout">
-                <button type="button" class="is-active" data-cx-hero-slot="Slot 1" data-cx-hero-preset="donk" aria-pressed="true">Slot 1</button>
-                <button type="button" data-cx-hero-slot="ADS" data-cx-hero-preset="TenZ" aria-pressed="false">ADS</button>
+                <button type="button" class="is-active" data-cx-hero-slot="Slot 1" aria-pressed="true">Slot 1</button>
+                <button type="button" data-cx-hero-slot="ADS" aria-pressed="false">ADS</button>
               </div>
             </div>
           </aside>
@@ -113,20 +137,92 @@ const downloadUrl = 'https://dl.maxxtopia.com/crosshairmaxxing/CrosshairMaxxing-
     const heroPresetReadout = crosshairHero.querySelector('[data-cx-hero-preset]');
     const heroReticle = crosshairHero.querySelector('[data-cx-hero-reticle]');
     const heroSlotButtons = Array.from(crosshairHero.querySelectorAll('[data-cx-hero-slot]'));
+    const layerButtons = Array.from(crosshairHero.querySelectorAll('[data-cx-layer-toggle]'));
+    const controls = Array.from(crosshairHero.querySelectorAll('[data-cx-control]'));
+    const colorButtons = Array.from(crosshairHero.querySelectorAll('[data-cx-color]'));
+    const colorReadout = crosshairHero.querySelector('[data-cx-color-readout]');
+    const defaultState = { preset: 'TenZ', color: '#00E5FF', thickness: 2, gap: 4, outline: 1, layers: { lines: true, dot: true, ring: false } };
+    const slotStates = {
+      'Slot 1': { preset: 'TenZ', color: '#00E5FF', thickness: 2, gap: 4, outline: 1, layers: { lines: true, dot: true, ring: false } },
+      ADS: { preset: 'ADS Precision', color: '#00E5FF', thickness: 2, gap: 1, outline: 1, layers: { lines: true, dot: true, ring: false } },
+    };
+    const state = { ...defaultState, layers: { ...defaultState.layers } };
 
-    const setHeroPreset = (button) => {
-      const preset = button.dataset.cxHeroPreset || 'donk';
-      heroReticle?.setAttribute('data-cx-hero-active', preset);
-      heroReticle?.setAttribute('aria-label', preset + ' crosshair preview');
-      if (heroPresetReadout) heroPresetReadout.textContent = preset;
+    const setCustomPreset = () => {
+      if (heroPresetReadout) heroPresetReadout.textContent = 'Custom';
+    };
+
+    const updateReticle = () => {
+      if (!heroReticle) return;
+      const gap = 16 + Number(state.gap) * 3;
+      const end = 52;
+      const path = `M100 ${100 - end}V${100 - gap} M100 ${100 + gap}V${100 + end} M${100 - end} 100H${100 - gap} M${100 + gap} 100H${100 + end}`;
+      const thickness = Number(state.thickness);
+      const outline = Number(state.outline);
+      heroReticle.style.setProperty('--cx-hero-color', state.color);
+      heroReticle.querySelector('[data-cx-lines-outline]')?.setAttribute('d', path);
+      heroReticle.querySelector('[data-cx-lines-color]')?.setAttribute('d', path);
+      heroReticle.querySelector('[data-cx-lines-outline]')?.setAttribute('stroke-width', String(thickness + (outline * 2)));
+      heroReticle.querySelector('[data-cx-lines-color]')?.setAttribute('stroke-width', String(thickness));
+      heroReticle.querySelector('[data-cx-dot-outline]')?.setAttribute('r', String(Math.max(3, thickness + outline + 1)));
+      heroReticle.querySelector('[data-cx-dot-color]')?.setAttribute('r', String(Math.max(1.5, thickness)));
+      heroReticle.querySelector('[data-cx-ring-outline]')?.setAttribute('stroke-width', String(thickness + (outline * 2)));
+      heroReticle.querySelector('[data-cx-ring-color]')?.setAttribute('stroke-width', String(thickness));
+      heroReticle.querySelector('[data-cx-ring-outline]')?.setAttribute('r', String(31 + (Number(state.gap) * 2)));
+      heroReticle.querySelector('[data-cx-ring-color]')?.setAttribute('r', String(31 + (Number(state.gap) * 2)));
+      Object.entries(state.layers).forEach(([layer, enabled]) => {
+        heroReticle.querySelector(`[data-cx-layer="${layer}"]`)?.setAttribute('data-cx-enabled', String(enabled));
+      });
+      controls.forEach((control) => {
+        const key = control.dataset.cxControl;
+        const value = Number(state[key]);
+        control.value = String(value);
+        const output = crosshairHero.querySelector(`[data-cx-value="${key}"]`);
+        if (output) output.textContent = `${value} px`;
+      });
+      colorButtons.forEach((button) => {
+        const active = button.dataset.cxColor?.toUpperCase() === state.color.toUpperCase();
+        button.classList.toggle('is-active', active);
+        button.setAttribute('aria-pressed', String(active));
+      });
+      if (colorReadout) colorReadout.textContent = state.color.toUpperCase();
+    };
+
+    const applySlot = (button) => {
+      const slot = button.dataset.cxHeroSlot || 'Slot 1';
+      const next = slotStates[slot] || slotStates['Slot 1'];
+      Object.assign(state, next, { layers: { ...next.layers } });
       heroSlotButtons.forEach((slotButton) => {
         const active = slotButton === button;
         slotButton.classList.toggle('is-active', active);
         slotButton.setAttribute('aria-pressed', String(active));
       });
+      if (heroPresetReadout) heroPresetReadout.textContent = state.preset;
+      heroReticle?.setAttribute('aria-label', state.preset + ' crosshair preview');
+      updateReticle();
     };
 
-    heroSlotButtons.forEach((button) => button.addEventListener('click', () => setHeroPreset(button)));
+    controls.forEach((control) => control.addEventListener('input', () => {
+      const key = control.dataset.cxControl;
+      if (key) state[key] = Number(control.value);
+      setCustomPreset();
+      updateReticle();
+    }));
+    layerButtons.forEach((button) => button.addEventListener('click', () => {
+      const layer = button.dataset.cxLayerToggle;
+      if (!layer) return;
+      state.layers[layer] = !state.layers[layer];
+      button.setAttribute('aria-pressed', String(state.layers[layer]));
+      setCustomPreset();
+      updateReticle();
+    }));
+    colorButtons.forEach((button) => button.addEventListener('click', () => {
+      state.color = button.dataset.cxColor || defaultState.color;
+      setCustomPreset();
+      updateReticle();
+    }));
+    heroSlotButtons.forEach((button) => button.addEventListener('click', () => applySlot(button)));
+    applySlot(heroSlotButtons[0]);
   }
 </script>
 
@@ -164,14 +260,15 @@ const downloadUrl = 'https://dl.maxxtopia.com/crosshairmaxxing/CrosshairMaxxing-
   .cx-window-mark strong { color: #dbe9f3; font-weight: 600; }
   .cx-window-mark span { width: 8px; height: 8px; border-radius: 50%; background: var(--cx-accent); box-shadow: 0 0 10px var(--cx-accent); }
   .cx-live-dot, .cx-studio-footer i { width: 6px; height: 6px; border-radius: 50%; background: #85f2b6; box-shadow: 0 0 9px #85f2b6; }
-  .cx-studio-body { display: grid; grid-template-columns: minmax(0, 1fr) 170px; min-height: 365px; }
+  .cx-studio-body { display: grid; grid-template-columns: minmax(0, 1fr) 210px; min-height: 365px; }
   .cx-preview-pane { position: relative; overflow: hidden; min-height: 365px; background: #080d15; transition: background .35s ease; }
   .cx-preview-pane::before { content: ''; position: absolute; inset: 0; opacity: .7; background: radial-gradient(circle at 50% 50%, rgba(0,229,255,.1), transparent 13rem); transition: background .35s ease; }
   :root[data-crosshair-surface='sky'] .cx-preview-pane { background: linear-gradient(155deg, #172c48, #4d87b0 55%, #d2bba5); }
-  :root[data-crosshair-surface='builds'] .cx-preview-pane { background-color: #18222a; background-image: linear-gradient(135deg, rgba(109,233,255,.17) 12%, transparent 12.5%, transparent 50%, rgba(109,233,255,.17) 50.5%, rgba(109,233,255,.17) 62%, transparent 62.5%, transparent); background-size: 62px 62px; }
+  :root[data-crosshair-surface='builds'] .cx-preview-pane { background-color: #b98245; background-image: linear-gradient(rgba(75,42,19,.35) 1px, transparent 1px), linear-gradient(90deg, rgba(75,42,19,.32) 1px, transparent 1px), repeating-linear-gradient(13deg, rgba(255,226,157,.16) 0 2px, transparent 2px 19px), linear-gradient(135deg, #d2a866, #a8733f 54%, #c28d4d); background-size: 96px 72px, 96px 72px, auto, auto; }
   :root[data-crosshair-surface='sky'] .cx-preview-pane::before { background: radial-gradient(circle at 50% 50%, rgba(255,255,255,.3), transparent 13rem); }
-  :root[data-crosshair-surface='builds'] .cx-preview-pane::before { background: radial-gradient(circle at 50% 50%, rgba(0,229,255,.22), transparent 13rem); }
+  :root[data-crosshair-surface='builds'] .cx-preview-pane::before { background: radial-gradient(circle at 50% 50%, rgba(255,238,184,.25), transparent 13rem); }
   .cx-preview-grid { position: absolute; inset: 0; opacity: .35; background-image: linear-gradient(rgba(255,255,255,.09) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.09) 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(circle at center, black, transparent 76%); }
+  :root[data-crosshair-surface='builds'] .cx-preview-grid { opacity: .24; background-image: linear-gradient(rgba(67,35,17,.38) 1px, transparent 1px), linear-gradient(90deg, rgba(67,35,17,.38) 1px, transparent 1px); background-size: 96px 72px; mask-image: none; }
   .cx-preview-toolbar { position: absolute; z-index: 2; top: 13px; left: 13px; right: 13px; display: flex; align-items: center; justify-content: space-between; gap: 10px; color: rgba(236,248,255,.72); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
   .cx-preview-toolbar > span { padding: 5px 7px; border: 1px solid rgba(255,255,255,.14); border-radius: 6px; background: rgba(4,8,14,.55); }
   .cx-preview-toolbar .cx-surface-switcher { display: inline-flex; gap: 3px; padding: 3px; border: 1px solid rgba(255,255,255,.16); border-radius: 7px; background: rgba(4,8,14,.72); }
@@ -179,8 +276,7 @@ const downloadUrl = 'https://dl.maxxtopia.com/crosshairmaxxing/CrosshairMaxxing-
   .cx-preview-toolbar .cx-surface-switcher button:hover, .cx-preview-toolbar .cx-surface-switcher button[aria-pressed='true'] { color: #051217; background: var(--cx-accent); }
   .cx-preview-target { position: absolute; left: 50%; top: 50%; width: 170px; height: 170px; transform: translate(-50%, -50%); }
   .cx-hero-reticle { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 9px rgba(0,229,255,.5)); }
-  .cx-hero-reticle [data-cx-hero-variant] { display: none; }
-  .cx-hero-reticle[data-cx-hero-active='donk'] [data-cx-hero-variant='donk'], .cx-hero-reticle[data-cx-hero-active='TenZ'] [data-cx-hero-variant='TenZ'] { display: block; }
+  .cx-hero-reticle [data-cx-layer][data-cx-enabled='false'] { display: none; }
   .cx-preview-readout, .cx-preview-context { position: absolute; display: flex; align-items: center; gap: 8px; color: #8290a6; font: 9px var(--font-mono); letter-spacing: .05em; }
   .cx-preview-readout { left: 16px; bottom: 15px; flex-direction: column; align-items: flex-start; gap: 3px; }
   .cx-preview-readout strong { color: #b9f8ff; font-size: 10px; font-weight: 500; }
@@ -189,22 +285,30 @@ const downloadUrl = 'https://dl.maxxtopia.com/crosshairmaxxing/CrosshairMaxxing-
   .cx-inspector { padding: 15px 13px; border-left: 1px solid rgba(255,255,255,.08); background: #101823; }
   .cx-inspector__head { display: flex; flex-direction: column; gap: 5px; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,.08); color: #748197; font: 9px var(--font-mono); letter-spacing: .06em; }
   .cx-inspector__head strong { color: #edf7ff; font: 600 11px var(--font-sans); letter-spacing: -.01em; }
-  .cx-inspector__tabs { display: flex; gap: 11px; padding: 14px 0 11px; color: #748197; font: 9px var(--font-mono); }
-  .cx-inspector__tabs .is-active { color: var(--cx-accent); }
-  .cx-inspector__control { display: grid; grid-template-columns: 1fr auto; gap: 6px 8px; padding: 10px 0; color: #8290a6; font: 9px var(--font-mono); }
+  .cx-inspector__tabs { display: flex; gap: 4px; padding: 12px 0 10px; color: #a8b7c7; font: 9px var(--font-mono); }
+  .cx-inspector__tabs button { min-width: 0; flex: 1; padding: 6px 4px; border: 1px solid rgba(255,255,255,.14); border-radius: 6px; color: #a8b7c7; background: rgba(255,255,255,.035); font: inherit; cursor: pointer; transition: border-color .18s ease, color .18s ease, background .18s ease; }
+  .cx-inspector__tabs button:hover, .cx-inspector__tabs button[aria-pressed='true'] { border-color: var(--cx-accent); color: #07151a; background: var(--cx-accent); }
+  .cx-inspector__control { display: grid; grid-template-columns: 1fr auto; gap: 7px 8px; padding: 8px 0; color: #a8b7c7; font: 9px var(--font-mono); }
   .cx-inspector__control b { color: #dce8f2; font-weight: 500; }
-  .cx-inspector__control i { grid-column: 1 / -1; display: block; height: 3px; overflow: hidden; border-radius: 4px; background: rgba(255,255,255,.1); }
-  .cx-inspector__control em { display: block; height: 100%; border-radius: inherit; background: var(--cx-accent); box-shadow: 0 0 8px rgba(0,229,255,.5); }
-  .cx-inspector__color { display: flex; align-items: center; gap: 7px; padding: 12px 0; color: #8290a6; font: 9px var(--font-mono); }
-  .cx-inspector__color i { width: 16px; height: 16px; border: 1px solid rgba(255,255,255,.55); border-radius: 5px; background: var(--cx-accent); box-shadow: 0 0 10px rgba(0,229,255,.45); }
-  .cx-inspector__color strong { margin-left: auto; color: #dce8f2; font-weight: 500; }
+  .cx-inspector__control input[type='range'] { grid-column: 1 / -1; width: 100%; height: 4px; accent-color: var(--cx-accent); cursor: ew-resize; }
+  .cx-inspector__color { display: grid; gap: 8px; padding: 10px 0 8px; color: #a8b7c7; font: 9px var(--font-mono); }
+  .cx-inspector__color-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .cx-inspector__color strong { color: #dce8f2; font-weight: 500; }
+  .cx-color-swatches { display: flex; gap: 6px; }
+  .cx-color-swatch { width: 17px; height: 17px; padding: 0; border: 1px solid rgba(255,255,255,.42); border-radius: 50%; background: var(--swatch-color); box-shadow: 0 0 0 0 rgba(0,229,255,.25); cursor: pointer; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+  .cx-color-swatch[data-cx-color='#00E5FF'] { --swatch-color: #00e5ff; }
+  .cx-color-swatch[data-cx-color='#39FF14'] { --swatch-color: #39ff14; }
+  .cx-color-swatch[data-cx-color='#FFFFFF'] { --swatch-color: #fff; }
+  .cx-color-swatch[data-cx-color='#FACC15'] { --swatch-color: #facc15; }
+  .cx-color-swatch[data-cx-color='#FF2E93'] { --swatch-color: #ff2e93; }
+  .cx-color-swatch:hover, .cx-color-swatch.is-active { border-color: #fff; box-shadow: 0 0 0 3px rgba(0,229,255,.2); transform: scale(1.08); }
   .cx-slot-line { display: flex; align-items: center; justify-content: space-between; gap: 7px; margin-top: 12px; padding-top: 13px; border-top: 1px solid rgba(255,255,255,.08); color: #8290a6; font: 9px var(--font-mono); }
-  .cx-hero-slot-switcher { display: inline-flex; gap: 4px; }
-  .cx-hero-slot-switcher button { padding: 5px 6px; border: 1px solid rgba(255,255,255,.18); border-radius: 5px; color: #98a6ba; background: rgba(255,255,255,.05); font-size: 9px; font-weight: 600; cursor: pointer; transition: border-color .18s ease, color .18s ease, background .18s ease; }
+  .cx-hero-slot-switcher { display: inline-flex; flex: 0 0 auto; gap: 4px; }
+  .cx-hero-slot-switcher button { min-width: 51px; padding: 5px 7px; border: 1px solid rgba(255,255,255,.18); border-radius: 5px; color: #a8b7c7; background: rgba(255,255,255,.05); font-size: 9px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: border-color .18s ease, color .18s ease, background .18s ease; }
   .cx-hero-slot-switcher button:hover, .cx-hero-slot-switcher button.is-active { border-color: var(--cx-accent); color: #061017; background: var(--cx-accent); }
   .cx-studio-footer { border-top: 1px solid rgba(255,255,255,.08); border-bottom: 0; min-height: 38px; }
   .cx-studio-footer span:last-child { color: #647188; }
   @media (max-width: 1023px) { .cx-hero__grid { grid-template-columns: 1fr; } .cx-studio-frame { max-width: 760px; margin-inline: auto; transform: none; } .cx-hero__copy { max-width: 760px; } }
-  @media (max-width: 620px) { .cx-version-pill { display: none; } .cx-hero__title { font-size: clamp(38px, 12vw, 58px); } .cx-hero__lede { font-size: 15px; } .cx-proof-rail div { min-width: 33.33%; } .cx-proof-rail strong { font-size: 11px; } .cx-proof-rail span { font-size: 10px; } .cx-studio-body { grid-template-columns: 1fr; } .cx-inspector { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; border-top: 1px solid rgba(255,255,255,.08); border-left: 0; } .cx-inspector__head, .cx-inspector__tabs, .cx-slot-line { grid-column: 1 / -1; } .cx-inspector__tabs { padding-top: 11px; } .cx-preview-pane { min-height: 285px; } .cx-studio-body, .cx-preview-pane { min-height: 0; } .cx-preview-toolbar { align-items: flex-start; flex-direction: column; } }
+  @media (max-width: 620px) { .cx-version-pill { display: none; } .cx-hero__title { font-size: clamp(38px, 12vw, 58px); } .cx-hero__lede { font-size: 15px; } .cx-proof-rail div { min-width: 33.33%; } .cx-proof-rail strong { font-size: 11px; } .cx-proof-rail span { font-size: 10px; } .cx-studio-body { grid-template-columns: 1fr; } .cx-inspector { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; border-top: 1px solid rgba(255,255,255,.08); border-left: 0; } .cx-inspector__head, .cx-inspector__tabs, .cx-inspector__color, .cx-slot-line { grid-column: 1 / -1; } .cx-inspector__tabs { padding-top: 11px; } .cx-preview-pane { min-height: 285px; } .cx-studio-body, .cx-preview-pane { min-height: 0; } .cx-preview-toolbar { align-items: flex-start; flex-direction: column; } }
   @media (prefers-reduced-motion: reduce) { .cx-button, .cx-preview-toolbar button, .cx-hero-slot-switcher button, .cx-preview-pane { transition: none; } }
 </style>

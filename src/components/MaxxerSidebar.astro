@@ -190,7 +190,13 @@ const railProducts = [...products].sort((a, b) => railRank(a.slug) - railRank(b.
     }
     function playSidebarMinimize() { _playMenu(0.42, 0.74, 820); } // Banish (close) — down + muffled
     function playSidebarExpand()  { _playMenu(0.32, 1.0, null);  } // Unleash (open) — bright, full
-    _ensureAudio(); // preload + decode so the first click isn't silent
+    // Do not construct AudioContext during page load. Chromium blocks that
+    // until a user gesture and logs a warning. Prime it on the first gesture
+    // instead, before the corresponding click handler runs.
+    const armMenuAudio = () => _ensureAudio();
+    window.addEventListener('pointerdown', armMenuAudio, { once: true, passive: true, capture: true });
+    window.addEventListener('keydown', armMenuAudio, { once: true, capture: true });
+    window.addEventListener('touchstart', armMenuAudio, { once: true, passive: true, capture: true });
 
     closeBtn.addEventListener('click', () => { playSidebarMinimize(); apply(false); });
     openBtn.addEventListener('click', () => { playSidebarExpand(); apply(true); });

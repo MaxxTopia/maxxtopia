@@ -46,3 +46,30 @@ This work is isolated in the `codex/crosshairmaxxing-page-polish-v2` worktree. T
 ## Next action
 
 Keep the page aligned with the v0.1.14 release rail. The next meaningful change should be a new, separately verified page or release update; do not edit native CrosshairMaxxing runtime code from this site worktree.
+
+## 2026-12-26 final 10/10 page polish
+
+### Scope and decisions
+
+- Benchmarked the source patterns in `OMDiagnosticHero.astro`, `SnipeMaxxerHero.astro`, `DiscordExhibitHero.astro`, and `ViewmaxxingHero.astro`; kept CrosshairMaxxing's bespoke electric-cyan Studio editor instead of flattening it into a shared product hero.
+- `CrosshairMaxxingHero.astro` now has a genuinely live mini Studio: Lines, Dot, and Ring layer toggles; draggable Thickness, Gap, and Outline ranges with pixel readouts; five accessible color swatches; and distinct Slot 1 / ADS state with `Custom` preset feedback after edits.
+- Builds now uses a warm wood/plank and build-grid surface in the hero and library previews. The donk card is green while TenZ remains cyan.
+- Removed the faint left library orb; updated the MPO boundary copy, updater step, release-card callout, and low-contrast toolbar/quick-assign labels.
+- Deferred the shared Maxx sidebar `AudioContext` initialization until a real pointer, keyboard, or touch gesture so Chromium does not warn on page load. No native CrosshairMaxxing runtime file was changed; `src/runtime.rs` remains untouched.
+
+### Verification before publish
+
+- `npm run build` passed after the final source changes: release truth passed for 10 products, sitemap passed for 24 Astro routes plus `/play/spritecannon/`, and Astro generated 35 static pages including `/crosshairmaxxing/`.
+- `git diff --check` passed. The generated route contains the v0.1.14 ZIP href, new safety/update/release copy, live editor controls, and no audited forbidden copy.
+- Local browser verification passed at 1440x900 desktop and 390x844 mobile. The mobile route has no horizontal overflow, the hero title stays inside the viewport, and both viewports returned no console errors or warnings after the deferred audio initialization.
+- The earlier local interaction pass also verified Ring toggling changes the hero to `Custom`, slider edits update the pixel readouts, the green swatch updates the color readout to `#39FF14`, ADS restores its distinct state, and Builds changes both preview surfaces.
+- `npx astro check` was attempted but is not a release gate for this repository: it scans large pre-existing vendor bundles under `public/`, emits a very large warning stream from those bundles, and was stopped without changing source. The production `npm run build` remains the authoritative passing check.
+
+### Release state
+
+- Source changes are verified in this isolated worktree and are ready for the authorized `origin/main` push and Cloudflare Pages deployment. The exact commit and deployment run must be recorded here after publication.
+- User-facing v0.1.14 ZIP and manifest remain the previously verified live artifacts; ZIP SHA-256 remains `559f5aefc6ad7d15a8737ffd2b18e99374c64a45dce946bf42b41e4c1aaf31f6`.
+
+### Best next move
+
+Commit only the three changed components plus this continuity note, push the approved page release to `origin/main`, wait for the Pages workflow, then verify the live route at desktop and mobile and record the final commit/run/HTTP evidence here.
