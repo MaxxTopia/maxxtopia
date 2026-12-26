@@ -31,7 +31,7 @@ const version = `v${release.version.replace(/^v/i, '')}`;
         <h2 id="viewmaxxing-windows-beta-title">The native player, on your PC.</h2>
         <p>
           A focused Windows build with a local relay, resume persistence, and signed update checks.
-          Keep the browser beta as a fallback while the desktop canary matures.
+          Keep the browser beta available while the desktop beta matures.
         </p>
         <div class="vm-windows-beta__facts" aria-label="Windows beta details">
           <span>Windows 10 / 11</span>
@@ -65,7 +65,7 @@ const version = `v${release.version.replace(/^v/i, '')}`;
         </a>
 
         <p class="vm-windows-beta__warning">
-          This early installer is unsigned, so Windows SmartScreen may say <strong>Unknown publisher</strong>.
+          The updater bundle is signed for in-app verification, but the installer is not Authenticode-signed, so Windows SmartScreen may still say <strong>Unknown publisher</strong>.
           Only continue when the file came from the official release page: <strong>More info → Run anyway</strong>.
         </p>
       </div>
