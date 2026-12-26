@@ -4,6 +4,8 @@ type Props = {
   accentHex: string;
 };
 
+import CrosshairReticle from './CrosshairReticle.astro';
+
 const { version = 'v0.1.14', accentHex } = Astro.props;
 
 const filters = ['All', 'Favorites', 'Pro Esports', 'Iconic Games', 'Holiday', 'Creative', 'Custom'];
@@ -36,14 +38,14 @@ const packs = [
 ];
 
 const cards = [
-  { name: 'donk', filter: 'Pro Esports', tag: 'CS2 · Pro code', variant: 'diamond', color: '#00e5ff', note: 'Compact diamond', favorite: true },
-  { name: 'TenZ', filter: 'Pro Esports', tag: 'Valorant · Pro code', variant: 'dot', color: '#f2f7ff', note: 'Clean center dot', favorite: true },
-  { name: 'Pump Shotgun Box', filter: 'Pro Esports', tag: 'Fortnite · Comp', variant: 'box', color: '#ffcc52', note: 'Boxfight read', favorite: false },
-  { name: 'Halo Battle Rifle', filter: 'Iconic Games', tag: 'Halo · Iconic', variant: 'chevron', color: '#83f7c4', note: 'Battle rifle chevron', favorite: false },
-  { name: 'Christmas Ornament', filter: 'Holiday', tag: 'Holiday · Seasonal', variant: 'ornament', color: '#ff6b83', note: 'Dead-center pixel', favorite: false },
-  { name: 'Shuriken 4-Point', filter: 'Creative', tag: 'Creative · High contrast', variant: 'shuriken', color: '#e25bff', note: 'Four-point precision', favorite: false },
-  { name: 'Colorblind High-Contrast Yellow', filter: 'Creative', tag: 'Creative · Contrast', variant: 'cross', color: '#ffe65b', note: 'Yellow visibility', favorite: false },
-  { name: 'Double-Ring Precision', filter: 'Creative', tag: 'Creative · Precision', variant: 'ring', color: '#68efff', note: 'Bounded ring stack', favorite: false },
+  { name: 'donk', filter: 'Pro Esports', tag: 'CS2 · Pro code', variant: 'donk', color: '#00e5ff', note: 'Tight CS2 rifler cross · verified code', favorite: true },
+  { name: 'TenZ', filter: 'Pro Esports', tag: 'Valorant · Pro code', variant: 'tenz', color: '#00e5ff', note: 'Classic cyan Valorant cross · verified code', favorite: true },
+  { name: 'Pump Shotgun Box', filter: 'Pro Esports', tag: 'Fortnite · Comp', variant: 'pump', color: '#ffcc52', note: 'Open shotgun spread frame + center dot', favorite: false },
+  { name: 'Halo Battle Rifle', filter: 'Iconic Games', tag: 'Halo · Iconic', variant: 'halo', color: '#83f7c4', note: 'Clean BR outer ring + center dot', favorite: false },
+  { name: 'Christmas Ornament', filter: 'Holiday', tag: 'Holiday · Seasonal', variant: 'ornament', color: '#ff536d', note: 'Festive bauble silhouette + center aim dot', favorite: false },
+  { name: 'Shuriken 4-Point', filter: 'Creative', tag: 'Creative · High contrast', variant: 'shuriken', color: '#e25bff', note: '4-blade angled reticle + center dot', favorite: false },
+  { name: 'Colorblind High-Contrast Yellow', filter: 'Creative', tag: 'High contrast', variant: 'yellow', color: '#ffe65b', note: 'High-contrast yellow + heavy black outline', favorite: false },
+  { name: 'Double-Ring Precision', filter: 'Creative', tag: 'Creative · Precision', variant: 'double-ring', color: '#68efff', note: 'Concentric dual ring + precision core', favorite: false },
 ];
 
 const slots = ['1', '2', '3', '4', '5', 'ADS'];
@@ -61,7 +63,7 @@ const slots = ['1', '2', '3', '4', '5', 'ADS'];
   <div class="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24">
     <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
       <div class="max-w-3xl">
-        <p class="cx-kicker">The Pro Library · 60+ built-in presets</p>
+        <p class="cx-kicker">The Pro Library · 95 built-in presets</p>
         <h2 id="cx-library-heading" class="mt-3 text-[35px] font-semibold leading-[1.02] tracking-[-0.045em] sm:text-[52px]">
           Find the look.<br />
           <span class="serif-accent gradient-suite">Keep the slot.</span>
@@ -92,6 +94,11 @@ const slots = ['1', '2', '3', '4', '5', 'ADS'];
           ))}
         </div>
       </div>
+      <label class="cx-search-field">
+        <span class="sr-only">Search the Pro Library</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.2" /><path d="m16 16 4.2 4.2" /></svg>
+        <input type="search" data-cx-search placeholder="Search presets, games, or codes..." autocomplete="off" />
+      </label>
       <div class="cx-surface-wrap">
         <span class="cx-toolbar-label">Preview surface</span>
         <div class="cx-surface-switcher" role="group" aria-label="Preview background">
@@ -149,14 +156,8 @@ const slots = ['1', '2', '3', '4', '5', 'ADS'];
           data-cx-category={card.filter}
           data-cx-favorite={card.favorite ? 'true' : 'false'}
         >
-          <div class={'cx-card-preview cx-reticle-' + card.variant} style={'--reticle-color: ' + card.color} aria-hidden="true">
-            <span class="cx-reticle__center"></span>
-            <span class="cx-reticle__line cx-reticle__line--top"></span>
-            <span class="cx-reticle__line cx-reticle__line--right"></span>
-            <span class="cx-reticle__line cx-reticle__line--bottom"></span>
-            <span class="cx-reticle__line cx-reticle__line--left"></span>
-            <span class="cx-reticle__ring cx-reticle__ring--outer"></span>
-            <span class="cx-reticle__ring cx-reticle__ring--inner"></span>
+          <div class="cx-card-preview" style={'--reticle-color: ' + card.color} aria-hidden="true">
+            <CrosshairReticle variant={card.variant} color={card.color} label={card.name + ' reticle'} />
           </div>
           <div class="cx-card-body">
             <div class="cx-card-heading">
@@ -166,7 +167,7 @@ const slots = ['1', '2', '3', '4', '5', 'ADS'];
               </div>
               <span class="cx-card-index">0{cards.indexOf(card) + 1}</span>
             </div>
-            <p>{card.note} <span aria-hidden="true">·</span> center pixel locked</p>
+            <p>{card.note}</p>
             <div class="cx-assign-row" aria-label={'Quick assign ' + card.name}>
               <span class="cx-assign-label">Quick assign</span>
               {slots.map((slot) => (
@@ -179,7 +180,7 @@ const slots = ['1', '2', '3', '4', '5', 'ADS'];
     </div>
     <p class="cx-filter-empty" data-cx-filter-empty hidden>No saved presets in this view yet. Build one in Studio and it will land here as Custom.</p>
     <p class="mt-5 max-w-3xl text-[12px] leading-[1.6] text-[var(--color-subtle)]">
-      Preview controls on this page demonstrate the workflow. Assignments become real when you open Studio and save the local profile.
+      Page controls demonstrate the workflow. Assignments become real when you open Studio and save the local profile.
     </p>
   </div>
 </section>
@@ -202,19 +203,42 @@ const slots = ['1', '2', '3', '4', '5', 'ADS'];
     <div class="cx-flow-grid mt-10">
       <article class="cx-flow-card">
         <span class="cx-flow-card__number">01</span>
-        <span class="cx-flow-card__icon" aria-hidden="true">◈</span>
+        <div class="cx-flow-visual cx-flow-visual--layers" aria-hidden="true">
+          <svg viewBox="0 0 260 92" focusable="false">
+            <rect x="12" y="12" width="236" height="68" rx="9" />
+            <path d="M30 30H112 M30 44H96 M30 58H126" />
+            <circle cx="190" cy="46" r="20" />
+            <path d="M190 34V43 M190 49V58 M178 46H187 M193 46H202" class="cx-flow-visual__accent" />
+          </svg>
+        </div>
         <h3>Build the sightline</h3>
         <p>Start with a bounded preset or tune lines, dot, ring, image, and GIF in Studio.</p>
       </article>
       <article class="cx-flow-card cx-flow-card--accent">
         <span class="cx-flow-card__number">02</span>
-        <span class="cx-flow-card__icon" aria-hidden="true">↗</span>
+        <div class="cx-flow-visual cx-flow-visual--slots" aria-hidden="true">
+          <svg viewBox="0 0 260 92" focusable="false">
+            <path d="M16 21H244" />
+            <rect x="16" y="36" width="35" height="32" rx="6" /><rect x="57" y="36" width="35" height="32" rx="6" /><rect x="98" y="36" width="35" height="32" rx="6" /><rect x="139" y="36" width="35" height="32" rx="6" /><rect x="180" y="36" width="35" height="32" rx="6" /><rect x="221" y="36" width="23" height="32" rx="6" />
+            <text x="33.5" y="57">Z</text><text x="74.5" y="57">3</text><text x="115.5" y="57">T</text><text x="156.5" y="57">2</text><text x="197.5" y="57">R</text><text x="232.5" y="57">A</text>
+          </svg>
+        </div>
         <h3>Assign the slot</h3>
         <p>Map the result to Slots 1–5 or ADS. The selected profile stays explicit and local.</p>
       </article>
       <article class="cx-flow-card">
         <span class="cx-flow-card__number">03</span>
-        <span class="cx-flow-card__icon" aria-hidden="true">○</span>
+        <div class="cx-flow-visual cx-flow-visual--tournament" aria-hidden="true">
+          <svg viewBox="0 0 260 92" focusable="false">
+            <rect x="14" y="18" width="78" height="56" rx="8" />
+            <rect x="26" y="31" width="54" height="20" rx="4" />
+            <path d="M40 60H66" />
+            <path d="M108 46H150 M141 37L150 46L141 55" class="cx-flow-visual__accent" />
+            <rect x="170" y="12" width="76" height="68" rx="8" />
+            <path d="M189 46H201 M215 46H227 M208 39V53" class="cx-flow-visual__accent" />
+            <circle cx="208" cy="46" r="17" />
+          </svg>
+        </div>
         <h3>Close Studio</h3>
         <p>Runtime keeps the overlay visible while the editor gets out of the way for play.</p>
       </article>
@@ -226,7 +250,7 @@ const slots = ['1', '2', '3', '4', '5', 'ADS'];
   <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24">
     <div class="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] lg:items-center">
       <div>
-        <p class="cx-kicker">Concept E · the boundary stays clean</p>
+        <p class="cx-kicker">Safety architecture · zero injection</p>
         <h2 id="cx-boundary-heading" class="mt-3 max-w-xl text-[34px] font-semibold leading-[1.04] tracking-[-0.04em] sm:text-[48px]">
           Clean overlay.<br />
           <span class="serif-accent gradient-suite">No shortcuts.</span>
@@ -242,7 +266,7 @@ const slots = ['1', '2', '3', '4', '5', 'ADS'];
         </div>
       </div>
 
-      <div class="cx-architecture" aria-label="CrosshairMaxxing architecture">
+        <div class="cx-architecture" aria-label="CrosshairMaxxing architecture">
         <div class="cx-architecture__node cx-architecture__node--active">
           <span class="cx-architecture__eyebrow">01 · create</span>
           <strong>Studio</strong>
@@ -266,18 +290,27 @@ const slots = ['1', '2', '3', '4', '5', 'ADS'];
   </div>
 </section>
 
+<section class="cx-edge-section" aria-label="Competitive edge">
+  <div class="mx-auto grid max-w-7xl grid-cols-1 gap-2 px-5 py-5 sm:grid-cols-2 sm:px-8 lg:grid-cols-4">
+    <div class="cx-edge-pill"><strong>0ms Native Fullscreen</strong><span>No Xbox Game Bar required · optional legacy DX11 bridge</span></div>
+    <div class="cx-edge-pill"><strong>5-Slot + ADS Switching</strong><span>KBM &amp; controller bumper cycling</span></div>
+    <div class="cx-edge-pill"><strong>95 Presets + 1-Click Packs</strong><span>Pro codes, iconic games, holiday sets</span></div>
+    <div class="cx-edge-pill"><strong>100% Free &amp; Auto-Updating</strong><span>No account wall · SHA-256 verified updates</span></div>
+  </div>
+</section>
+
 <section id="download" class="cx-release-section relative overflow-hidden" style={'--cx-accent: ' + accentHex} aria-labelledby="cx-release-heading">
   <div class="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full blur-3xl" style={'background: ' + accentHex + '12;'} aria-hidden="true"></div>
   <div class="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24">
     <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(360px,0.72fr)] lg:items-start">
       <div>
-        <p class="cx-kicker">Concept F · release control</p>
+        <p class="cx-kicker">Download · Windows x64</p>
         <h2 id="cx-release-heading" class="mt-3 max-w-2xl text-[34px] font-semibold leading-[1.04] tracking-[-0.04em] sm:text-[48px]">
           Built, packaged,<br />
           <span class="serif-accent gradient-suite">ready when you are.</span>
         </h2>
         <p class="mt-5 max-w-xl text-[15px] leading-[1.65] text-[var(--color-text-mid)]">
-          v0.1.14 is live on the public release rail. Download the exact Windows x64 package, then use Studio Settings → Check for Updates whenever a new manifest is published.
+          Portable Windows x64 build with built-in updates. Open Settings → Check for Updates anytime for SHA-256 verified upgrades.
         </p>
         <div class="cx-release-steps mt-9">
           <div><span>01</span><strong>Download</strong><small>Windows x64 portable ZIP</small></div>
@@ -286,23 +319,23 @@ const slots = ['1', '2', '3', '4', '5', 'ADS'];
         </div>
       </div>
 
-      <aside class="cx-release-card" aria-label="Current Crosshairmaxxing release status">
+      <aside class="cx-release-card" aria-label="Current CrosshairMaxxing release status">
         <div class="flex items-start justify-between gap-4">
           <div>
             <p class="text-[10px] font-mono uppercase tracking-[0.14em] text-[var(--color-subtle)]">Current build</p>
             <p class="mt-1 text-[28px] font-semibold tracking-[-0.03em] text-[var(--color-text)]">{version}</p>
           </div>
-          <span class="cx-release-pill"><span aria-hidden="true"></span>Live preview</span>
+          <span class="cx-release-pill"><span aria-hidden="true"></span>Windows x64 · Free</span>
         </div>
         <div class="mt-6 space-y-3 border-t border-[var(--color-line)] pt-5 text-[13px]">
           <div class="cx-release-row"><span>Package</span><strong>Windows x64 ZIP</strong></div>
           <div class="cx-release-row"><span>Updater</span><strong>Included</strong></div>
           <div class="cx-release-row"><span>Public host</span><strong>Live · dl.maxxtopia.com</strong></div>
-          <div class="cx-release-row"><span>Real-game pass</span><strong>Passed · Fortnite + Notepad</strong></div>
+          <div class="cx-release-row"><span>Fullscreen</span><strong>DX12 / Performance Mode + Game Bar</strong></div>
         </div>
         <div class="cx-release-note mt-6">
           <p class="font-semibold text-[var(--color-text)]">Release channel is live.</p>
-          <p class="mt-1.5 text-[12.5px] leading-[1.5] text-[var(--color-muted)]">v0.1.14 is a public portable preview. The in-app updater uses this manifest and verifies the archive hash before extraction.</p>
+          <p class="mt-1.5 text-[12.5px] leading-[1.5] text-[var(--color-muted)]">v0.1.14 is a public portable build. Studio checks the release manifest and verifies the archive hash before extraction.</p>
         </div>
         <a
           class="cx-release-link mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full px-4 py-3 text-[12px] font-mono uppercase tracking-[0.08em]"
@@ -332,8 +365,11 @@ const slots = ['1', '2', '3', '4', '5', 'ADS'];
   const packStatus = document.querySelector('[data-cx-pack-status]');
   const slotNodes = Array.from(document.querySelectorAll('[data-cx-loadout-slot]'));
   const assignButtons = Array.from(document.querySelectorAll('[data-cx-assign]'));
+  const searchInput = document.querySelector('[data-cx-search]');
+  let activeFilter = 'All';
+  let activeQuery = '';
 
-  const surfaceLabel = (surface) => surface === 'sky' ? 'Sky' : surface === 'builds' ? 'Builds' : 'Dark';
+  const surfaceLabel = (surface) => surface === 'sky' ? 'Sky surface' : surface === 'builds' ? 'Builds surface' : 'Dark surface';
 
   const setSurface = (surface) => {
     document.documentElement.dataset.crosshairSurface = surface;
@@ -347,7 +383,8 @@ const slots = ['1', '2', '3', '4', '5', 'ADS'];
     });
   };
 
-  const applyFilter = (filter) => {
+  const applyLibraryVisibility = () => {
+    const filter = activeFilter;
     filterButtons.forEach((button) => {
       const active = button.dataset.cxFilter === filter;
       button.classList.toggle('is-active', active);
@@ -355,15 +392,25 @@ const slots = ['1', '2', '3', '4', '5', 'ADS'];
     });
     let visible = 0;
     cards.forEach((card) => {
-      const matches = filter === 'All'
+      const matchesFilter = filter === 'All'
         || (filter === 'Favorites' && card.dataset.cxFavorite === 'true')
         || card.dataset.cxCategory === filter;
+      const matchesQuery = !activeQuery || card.textContent.toLowerCase().includes(activeQuery);
+      const matches = matchesFilter && matchesQuery;
       card.toggleAttribute('hidden', !matches);
       if (matches) visible += 1;
     });
     if (filterEmpty) {
+      filterEmpty.textContent = activeQuery
+        ? 'No matching presets in this view. Try another search or category.'
+        : 'No saved presets in this view yet. Build one in Studio and it will land here as Custom.';
       filterEmpty.toggleAttribute('hidden', visible > 0);
     }
+  };
+
+  const applyFilter = (filter) => {
+    activeFilter = filter;
+    applyLibraryVisibility();
   };
 
   const applyPack = (button) => {
@@ -383,6 +430,10 @@ const slots = ['1', '2', '3', '4', '5', 'ADS'];
 
   surfaceButtons.forEach((button) => button.addEventListener('click', () => setSurface(button.dataset.cxSurface || 'dark')));
   filterButtons.forEach((button) => button.addEventListener('click', () => applyFilter(button.dataset.cxFilter || 'All')));
+  searchInput?.addEventListener('input', (event) => {
+    activeQuery = event.currentTarget.value.trim().toLowerCase();
+    applyLibraryVisibility();
+  });
   packButtons.forEach((button) => button.addEventListener('click', () => applyPack(button)));
   assignButtons.forEach((button) => {
     button.addEventListener('click', () => {
@@ -407,15 +458,21 @@ const slots = ['1', '2', '3', '4', '5', 'ADS'];
   .cx-library-proof { display: inline-flex; align-items: center; gap: 9px; padding: 9px 12px; border: 1px solid rgba(0,229,255,.22); border-radius: 999px; background: rgba(0,229,255,.05); color: var(--color-subtle); font: 10px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
   .cx-library-proof strong { color: #b9f7ff; font-weight: 500; }
   .cx-library-proof__dot { width: 7px; height: 7px; border-radius: 50%; background: #00e5ff; box-shadow: 0 0 13px rgba(0,229,255,.85); }
-  .cx-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; padding: 13px; border: 1px solid #1e2534; border-radius: 16px; background: rgba(6, 9, 16, .82); }
-  .cx-filter-wrap, .cx-surface-wrap { min-width: 0; }
+  .cx-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; padding: 13px; border: 1px solid #1e2534; border-radius: 16px; background: rgba(6, 9, 16, .82); }
+  .cx-filter-wrap, .cx-surface-wrap, .cx-search-field { min-width: 0; }
   .cx-toolbar-label { display: block; margin-bottom: 8px; color: var(--color-subtle); font: 10px var(--font-mono); letter-spacing: .12em; text-transform: uppercase; }
   .cx-filter-list { display: flex; flex-wrap: wrap; gap: 7px; }
-  .cx-filter-pill, .cx-surface-button { border: 1px solid #1e2534; border-radius: 999px; color: var(--color-muted); background: #0b1019; font: 11px var(--font-mono); transition: border-color .18s ease, background .18s ease, color .18s ease, box-shadow .18s ease; }
+  .cx-filter-pill, .cx-surface-button { border: 1px solid #33445b; border-radius: 999px; color: #b7c6d5; background: #0b1019; font: 11px var(--font-mono); transition: border-color .18s ease, background .18s ease, color .18s ease, box-shadow .18s ease; }
   .cx-filter-pill { padding: 8px 11px; }
   .cx-surface-button { padding: 8px 12px; }
   .cx-filter-pill:hover, .cx-surface-button:hover { border-color: rgba(0,229,255,.55); color: #e7fbff; }
   .cx-filter-pill.is-active, .cx-surface-button.is-active { border-color: #00e5ff; color: #001115; background: #00e5ff; box-shadow: 0 0 18px rgba(0,229,255,.18); }
+  .cx-search-field { display: flex; min-height: 36px; flex: 1 1 220px; align-items: center; gap: 8px; padding: 0 10px; border: 1px solid #1e2534; border-radius: 10px; background: #0b1019; transition: border-color .18s ease, box-shadow .18s ease; }
+  .cx-search-field:focus-within { border-color: #00e5ff; box-shadow: 0 0 0 3px rgba(0,229,255,.1); }
+  .cx-search-field svg { width: 15px; height: 15px; flex: 0 0 15px; fill: none; stroke: #718198; stroke-linecap: round; stroke-width: 1.7; }
+  .cx-search-field input { width: 100%; min-width: 0; border: 0; outline: 0; color: #e8f7ff; background: transparent; font: 11px var(--font-mono); }
+  .cx-search-field input::placeholder { color: #68788f; opacity: 1; }
+  .cx-search-field input::-webkit-search-cancel-button { filter: invert(1) opacity(.55); }
   .cx-surface-wrap { flex: 0 0 auto; }
   .cx-surface-switcher { display: flex; gap: 6px; }
   .cx-pack-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
@@ -446,55 +503,42 @@ const slots = ['1', '2', '3', '4', '5', 'ADS'];
   .cx-card:hover { transform: translateY(-3px); border-color: rgba(0,229,255,.55); box-shadow: 0 18px 40px rgba(0,0,0,.22); }
   .cx-card[hidden] { display: none; }
   .cx-card-preview { position: relative; display: grid; min-height: 164px; place-items: center; overflow: hidden; border-bottom: 1px solid #1e2534; background: radial-gradient(circle at center, rgba(0,229,255,.07), transparent 44%), #0a0f18; transition: background .2s ease; }
-  .cx-card-preview::before, .cx-card-preview::after { position: absolute; content: ''; pointer-events: none; }
+  .cx-card-preview::before { position: absolute; content: ''; pointer-events: none; }
   .cx-card-preview::before { inset: 0; background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 28px 28px; opacity: .38; }
-  .cx-card-preview::after { top: 50%; left: 50%; width: 180px; height: 180px; border: 1px solid color-mix(in srgb, var(--reticle-color) 22%, transparent); border-radius: 50%; transform: translate(-50%, -50%); opacity: .65; }
-  .cx-reticle__center, .cx-reticle__line, .cx-reticle__ring { position: absolute; z-index: 1; display: block; background: var(--reticle-color); box-shadow: 0 0 9px color-mix(in srgb, var(--reticle-color) 65%, transparent); }
-  .cx-reticle__center { width: 5px; height: 5px; border-radius: 50%; }
-  .cx-reticle__line--top, .cx-reticle__line--bottom { width: 3px; height: 35px; left: calc(50% - 1.5px); }
-  .cx-reticle__line--top { bottom: calc(50% + 10px); }
-  .cx-reticle__line--bottom { top: calc(50% + 10px); }
-  .cx-reticle__line--right, .cx-reticle__line--left { width: 35px; height: 3px; top: calc(50% - 1.5px); }
-  .cx-reticle__line--right { left: calc(50% + 10px); }
-  .cx-reticle__line--left { right: calc(50% + 10px); }
-  .cx-reticle__ring { width: 64px; height: 64px; border: 2px solid var(--reticle-color); border-radius: 50%; background: transparent; box-shadow: 0 0 12px color-mix(in srgb, var(--reticle-color) 38%, transparent); }
-  .cx-reticle__ring--inner { width: 20px; height: 20px; border-width: 1px; }
-  .cx-reticle-dot .cx-reticle__line, .cx-reticle-dot .cx-reticle__ring { display: none; }
-  .cx-reticle-box .cx-reticle__ring--outer { width: 76px; height: 76px; border-radius: 5px; }
-  .cx-reticle-box .cx-reticle__ring--inner { display: none; }
-  .cx-reticle-chevron .cx-reticle__line { width: 30px; height: 3px; transform-origin: center; }
-  .cx-reticle-chevron .cx-reticle__line--top, .cx-reticle-chevron .cx-reticle__line--bottom { transform: rotate(45deg); }
-  .cx-reticle-chevron .cx-reticle__line--left, .cx-reticle-chevron .cx-reticle__line--right { transform: rotate(-45deg); }
-  .cx-reticle-ornament .cx-reticle__ring--outer { width: 72px; height: 72px; border-color: var(--reticle-color); }
-  .cx-reticle-shuriken .cx-reticle__ring { display: none; }
-  .cx-reticle-shuriken .cx-reticle__line--top, .cx-reticle-shuriken .cx-reticle__line--bottom { transform: rotate(45deg); }
-  .cx-reticle-shuriken .cx-reticle__line--left, .cx-reticle-shuriken .cx-reticle__line--right { transform: rotate(-45deg); }
-  .cx-reticle-cross .cx-reticle__ring { display: none; }
-  .cx-reticle-cross .cx-reticle__line { width: 48px; height: 4px; }
-  .cx-reticle-ring .cx-reticle__line { display: none; }
-  .cx-reticle-ring .cx-reticle__ring--outer { width: 86px; height: 86px; }
   .cx-card-body { padding: 14px; }
   .cx-card-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
   .cx-card-tag { display: block; overflow: hidden; color: #00e5ff; font: 9px var(--font-mono); letter-spacing: .09em; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
   .cx-card h3 { overflow: hidden; margin-top: 6px; color: var(--color-text); font-size: 14px; font-weight: 600; letter-spacing: -.02em; text-overflow: ellipsis; white-space: nowrap; }
   .cx-card-index { color: var(--color-subtle); font: 10px var(--font-mono); }
-  .cx-card-body > p { margin-top: 9px; color: var(--color-muted); font-size: 11px; line-height: 1.4; }
+  .cx-card-body > p { margin-top: 9px; color: #c0ccda; font-size: 11px; line-height: 1.45; }
   .cx-assign-row { display: flex; align-items: center; gap: 4px; margin-top: 14px; }
-  .cx-assign-label { margin-right: 2px; color: var(--color-subtle); font: 9px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
-  .cx-assign-pill { min-width: 24px; height: 24px; padding: 0 5px; border: 1px solid #1e2534; border-radius: 7px; color: var(--color-muted); background: #0b1019; font: 10px var(--font-mono); transition: border-color .15s ease, color .15s ease, background .15s ease; }
-  .cx-assign-pill:hover, .cx-assign-pill.is-assigned { border-color: #00e5ff; color: #001115; background: #00e5ff; }
+  .cx-assign-label { margin-right: 2px; color: #9aabbe; font: 9px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
+  .cx-assign-pill { min-width: 24px; height: 24px; padding: 0 5px; border: 1px solid #33445b; border-radius: 7px; color: #bdcbd9; background: #0b1019; font: 10px var(--font-mono); transition: border-color .15s ease, color .15s ease, background .15s ease, box-shadow .15s ease; }
+  .cx-assign-pill:hover, .cx-assign-pill:focus-visible, .cx-assign-pill.is-assigned { border-color: #00e5ff; color: #001115; background: #00e5ff; box-shadow: 0 0 12px rgba(0,229,255,.22); outline: none; }
   .cx-filter-empty { padding: 25px; border: 1px dashed #1e2534; border-radius: 13px; color: var(--color-muted); font-size: 13px; text-align: center; }
   .cx-flow-section { background: #080b12; }
   .cx-flow-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-  .cx-flow-card { position: relative; min-height: 240px; padding: 22px; overflow: hidden; border: 1px solid #1e2534; border-radius: 16px; background: linear-gradient(145deg, rgba(16, 22, 35, .76), rgba(7, 10, 17, .88)); }
+  .cx-flow-card { position: relative; min-height: 250px; padding: 22px; overflow: hidden; border: 1px solid #1e2534; border-radius: 16px; background: linear-gradient(145deg, rgba(16, 22, 35, .76), rgba(7, 10, 17, .88)); }
   .cx-flow-card--accent { border-color: rgba(0,229,255,.45); background: linear-gradient(145deg, rgba(0,229,255,.10), rgba(7, 10, 17, .88)); }
   .cx-flow-card__number { color: #00e5ff; font: 11px var(--font-mono); letter-spacing: .1em; }
-  .cx-flow-card__icon { display: block; margin-top: 30px; color: #dffcff; font-size: 30px; line-height: 1; }
-  .cx-flow-card h3 { margin-top: 28px; color: var(--color-text); font-size: 18px; letter-spacing: -.02em; }
-  .cx-flow-card p { margin-top: 9px; max-width: 290px; color: var(--color-muted); font-size: 13px; line-height: 1.55; }
+  .cx-flow-visual { display: grid; height: 92px; margin-top: 17px; place-items: center; }
+  .cx-flow-visual svg { display: block; width: 100%; height: 92px; overflow: visible; }
+  .cx-flow-visual rect { fill: rgba(4, 9, 16, .76); stroke: #3a4b61; stroke-width: 1.5; }
+  .cx-flow-visual path { fill: none; stroke: #8393a7; stroke-linecap: round; stroke-width: 2; }
+  .cx-flow-visual circle { fill: rgba(0,229,255,.08); stroke: #657a91; stroke-width: 2; }
+  .cx-flow-visual text { fill: #dffcff; font: 600 14px var(--font-mono); text-anchor: middle; }
+  .cx-flow-visual .cx-flow-visual__accent { stroke: #00e5ff; }
+  .cx-flow-visual--slots rect { fill: rgba(0,229,255,.07); stroke: rgba(0,229,255,.45); }
+  .cx-flow-visual--tournament circle { fill: rgba(0,229,255,.12); stroke: #00e5ff; }
+  .cx-flow-card h3 { margin-top: 18px; color: var(--color-text); font-size: 18px; letter-spacing: -.02em; }
+  .cx-flow-card p { margin-top: 9px; max-width: 290px; color: #bdc9d8; font-size: 13px; line-height: 1.55; }
+  .cx-edge-section { border-top: 1px solid rgba(255,255,255,.07); border-bottom: 1px solid rgba(255,255,255,.08); background: #070a11; }
+  .cx-edge-pill { min-height: 64px; padding: 11px 13px; border: 1px solid #1e2534; border-radius: 11px; background: rgba(12,17,28,.68); }
+  .cx-edge-pill strong { display: block; color: #e7fbff; font: 10px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
+  .cx-edge-pill span { display: block; margin-top: 6px; color: #93a3b7; font-size: 10px; line-height: 1.35; }
   .cx-boundary-section { background: linear-gradient(180deg, rgba(12, 18, 29, .72), rgba(8, 11, 18, .9)); }
   .cx-boundary-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 18px; }
-  .cx-boundary-list span { color: var(--color-text-mid); font-size: 13px; }
+  .cx-boundary-list span { color: #c0ccda; font-size: 13px; }
   .cx-boundary-list i { margin-right: 8px; color: #00e5ff; font-style: normal; }
   .cx-architecture { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: 12px; padding: 25px; border: 1px solid #1e2534; border-radius: 18px; background: rgba(4, 7, 13, .75); box-shadow: 0 24px 65px rgba(0,0,0,.2); }
   .cx-architecture__node { min-height: 145px; padding: 17px; border: 1px solid #1e2534; border-radius: 12px; background: #0b1019; }
@@ -503,7 +547,7 @@ const slots = ['1', '2', '3', '4', '5', 'ADS'];
   .cx-architecture__node strong { display: block; margin-top: 30px; color: var(--color-text); font-size: 16px; }
   .cx-architecture__node small { display: block; margin-top: 6px; color: var(--color-muted); font-size: 11px; line-height: 1.35; }
   .cx-architecture__arrow { color: #00e5ff; font-size: 20px; }
-  .cx-architecture__rule { display: flex; grid-column: 1 / -1; align-items: center; gap: 9px; color: var(--color-subtle); font: 10px var(--font-mono); letter-spacing: .07em; text-align: center; text-transform: uppercase; }
+  .cx-architecture__rule { display: flex; grid-column: 1 / -1; align-items: center; gap: 9px; color: #aebdce; font: 10px var(--font-mono); letter-spacing: .07em; text-align: center; text-transform: uppercase; }
   .cx-architecture__rule span { height: 1px; flex: 1; background: #1e2534; }
   .cx-release-section { background: linear-gradient(180deg, rgba(15, 10, 28, .52), rgba(10, 6, 18, .88)); }
   .cx-release-steps { display: grid; max-width: 640px; gap: 12px; }
@@ -523,16 +567,17 @@ const slots = ['1', '2', '3', '4', '5', 'ADS'];
   .cx-check { color: var(--cx-accent); font-style: normal; font-size: 13px; }
   :global(html[data-crosshair-surface='sky']) .cx-card-preview { background: radial-gradient(circle at center, rgba(255,255,255,.72), transparent 46%), #8fc9dc; }
   :global(html[data-crosshair-surface='sky']) .cx-card-preview::before { background-image: linear-gradient(rgba(0,34,50,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(0,34,50,.12) 1px, transparent 1px); }
-  :global(html[data-crosshair-surface='sky']) .cx-card-preview::after { border-color: color-mix(in srgb, var(--reticle-color) 48%, transparent); }
   :global(html[data-crosshair-surface='builds']) .cx-card-preview { background: linear-gradient(135deg, rgba(0,229,255,.06) 25%, transparent 25%) 0 0 / 26px 26px, linear-gradient(315deg, rgba(226,91,255,.08) 25%, transparent 25%) 0 0 / 26px 26px, #121025; }
   :global(html[data-crosshair-surface='builds']) .cx-card-preview::before { opacity: .68; }
   @media (max-width: 1100px) {
+    .cx-toolbar { align-items: stretch; flex-wrap: wrap; }
     .cx-pack-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .cx-pack-intro { grid-column: 1 / -1; min-height: 78px; }
     .cx-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 820px) {
     .cx-toolbar, .cx-loadout-status { align-items: stretch; flex-direction: column; }
+    .cx-search-field { flex-basis: auto; }
     .cx-surface-wrap { align-self: flex-start; }
     .cx-slot-strip { width: 100%; overflow-x: auto; grid-template-columns: repeat(6, minmax(94px, 1fr)); }
     .cx-architecture { grid-template-columns: 1fr; }

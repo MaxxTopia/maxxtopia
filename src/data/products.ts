@@ -1300,9 +1300,9 @@ export const products: Product[] = [
   },
   {
     slug: 'crosshairmaxxing',
-    name: 'Crosshairmaxxing',
+    name: 'CrosshairMaxxing',
     category: 'Competitive Overlay',
-    status: 'preview',
+    status: 'live',
     tagline: 'Zero-Delay Custom Crosshairs. Built for Every Slot.',
     description:
       'A native Windows crosshair studio for competitive players: build a reticle, assign it to gameplay states, and keep the runtime separate from the editor.',
@@ -1335,12 +1335,12 @@ export const products: Product[] = [
       },
     ],
     stats: [
-      { label: 'Release state', value: 'Preview' },
+      { label: 'Release state', value: 'Live' },
       { label: 'Package', value: 'Portable ZIP' },
       { label: 'Target', value: 'Windows x64' },
       { label: 'Editor path', value: 'Build → assign → save' },
     ],
-    primaryCta: { label: 'See the Windows preview', href: '#download' },
+    primaryCta: { label: 'Download v0.1.14 (Free)', href: '#download' },
     secondaryCta: { label: 'See how it works', href: '#inside' },
     glyph: '◎',
     logo: '/logos/crosshairmaxxing.png',

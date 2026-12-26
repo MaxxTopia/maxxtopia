@@ -1,0 +1,90 @@
+---
+type Props = {
+  variant: string;
+  color: string;
+  label: string;
+};
+
+const { variant, color, label } = Astro.props;
+---
+
+<svg
+  class="cx-reticle-svg"
+  style={'--reticle-color: ' + color}
+  viewBox="0 0 200 200"
+  role="img"
+  aria-label={label}
+>
+  {variant === 'donk' && (
+    <g fill="none" stroke-linecap="square" stroke-linejoin="miter">
+      <path d="M100 52V78 M100 122V148 M52 100H78 M122 100H148" stroke="#05080e" stroke-width="7" />
+      <path d="M100 52V78 M100 122V148 M52 100H78 M122 100H148" stroke="var(--reticle-color)" stroke-width="2.6" />
+      <circle cx="100" cy="100" r="3" fill="#85f2b6" stroke="#05080e" stroke-width="2" />
+    </g>
+  )}
+
+  {variant === 'tenz' && (
+    <g fill="none" stroke-linecap="square" stroke-linejoin="miter">
+      <path d="M100 54V76 M100 124V146 M54 100H76 M124 100H146" stroke="#05080e" stroke-width="7" />
+      <path d="M100 54V76 M100 124V146 M54 100H76 M124 100H146" stroke="var(--reticle-color)" stroke-width="2.8" />
+      <rect x="98" y="98" width="4" height="4" fill="var(--reticle-color)" stroke="#05080e" stroke-width="2" />
+    </g>
+  )}
+
+  {variant === 'pump' && (
+    <g fill="none" stroke-linecap="square" stroke-linejoin="miter">
+      <path d="M58 58H84 M58 58V84 M142 58H116 M142 58V84 M58 142H84 M58 142V116 M142 142H116 M142 142V116" stroke="#05080e" stroke-width="8" />
+      <path d="M58 58H84 M58 58V84 M142 58H116 M142 58V84 M58 142H84 M58 142V116 M142 142H116 M142 142V116" stroke="var(--reticle-color)" stroke-width="3.4" />
+      <circle cx="100" cy="100" r="4" fill="var(--reticle-color)" stroke="#05080e" stroke-width="2" />
+    </g>
+  )}
+
+  {variant === 'halo' && (
+    <g fill="none">
+      <circle cx="100" cy="100" r="48" stroke="#05080e" stroke-width="7" />
+      <circle cx="100" cy="100" r="48" stroke="var(--reticle-color)" stroke-width="2.8" />
+      <circle cx="100" cy="100" r="3.2" fill="var(--reticle-color)" stroke="#05080e" stroke-width="2" />
+    </g>
+  )}
+
+  {variant === 'ornament' && (
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="100" cy="105" r="42" stroke="#05080e" stroke-width="7" />
+      <circle cx="100" cy="105" r="42" stroke="var(--reticle-color)" stroke-width="3" />
+      <path d="M95 62V54H105V62 M94 54C94 43 106 43 106 54" stroke="#05080e" stroke-width="7" />
+      <path d="M95 62V54H105V62 M94 54C94 43 106 43 106 54" stroke="#f3c969" stroke-width="3" />
+      <circle cx="100" cy="105" r="3.6" fill="#fff5d0" stroke="#05080e" stroke-width="2" />
+    </g>
+  )}
+
+  {variant === 'shuriken' && (
+    <g fill="none" stroke-linejoin="round">
+      <path d="M100 43L112 83L100 76L88 83Z M157 100L117 112L124 100L117 88Z M100 157L88 117L100 124L112 117Z M43 100L83 88L76 100L83 112Z" stroke="#05080e" stroke-width="8" />
+      <path d="M100 43L112 83L100 76L88 83Z M157 100L117 112L124 100L117 88Z M100 157L88 117L100 124L112 117Z M43 100L83 88L76 100L83 112Z" stroke="var(--reticle-color)" stroke-width="3" />
+      <circle cx="100" cy="100" r="3" fill="var(--reticle-color)" stroke="#05080e" stroke-width="2" />
+    </g>
+  )}
+
+  {variant === 'yellow' && (
+    <g fill="none" stroke-linecap="square" stroke-linejoin="miter">
+      <path d="M100 49V80 M100 120V151 M49 100H80 M120 100H151" stroke="#05080e" stroke-width="9" />
+      <path d="M100 49V80 M100 120V151 M49 100H80 M120 100H151" stroke="var(--reticle-color)" stroke-width="5" />
+      <rect x="97" y="97" width="6" height="6" fill="var(--reticle-color)" stroke="#05080e" stroke-width="2" />
+    </g>
+  )}
+
+  {variant === 'double-ring' && (
+    <g fill="none">
+      <circle cx="100" cy="100" r="53" stroke="#05080e" stroke-width="7" />
+      <circle cx="100" cy="100" r="53" stroke="var(--reticle-color)" stroke-width="2.8" />
+      <circle cx="100" cy="100" r="31" stroke="#05080e" stroke-width="6" />
+      <circle cx="100" cy="100" r="31" stroke="var(--reticle-color)" stroke-width="2.4" />
+      <circle cx="100" cy="100" r="3" fill="var(--reticle-color)" stroke="#05080e" stroke-width="2" />
+    </g>
+  )}
+</svg>
+
+<style>
+  .cx-reticle-svg { display: block; width: min(64%, 132px); height: auto; overflow: visible; filter: drop-shadow(0 0 9px color-mix(in srgb, var(--reticle-color) 45%, transparent)); }
+  @media (max-width: 620px) { .cx-reticle-svg { width: min(62%, 122px); } }
+</style>

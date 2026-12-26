@@ -92,8 +92,8 @@ export const releaseRegistry = {
     source: 'web',
   },
 
-  // Public Windows portable preview. The ZIP and manifest are published on the
-  // Maxxtopia release rail; the app still presents itself as a preview build.
+  // Public Windows portable build. The ZIP and manifest are published on the
+  // Maxxtopia release rail and the page presents the current live release.
   crosshairmaxxing: {
     version: '0.1.14',
     installerUrl: 'https://dl.maxxtopia.com/crosshairmaxxing/CrosshairMaxxing-v0.1.14-windows-x64.zip',

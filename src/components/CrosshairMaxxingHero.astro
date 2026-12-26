@@ -5,6 +5,7 @@ type Props = {
 };
 
 const { version = 'v0.1.14', accentHex } = Astro.props;
+const downloadUrl = 'https://dl.maxxtopia.com/crosshairmaxxing/CrosshairMaxxing-v0.1.14-windows-x64.zip';
 ---
 
 <section
@@ -12,9 +13,6 @@ const { version = 'v0.1.14', accentHex } = Astro.props;
   style={'--cx-accent: ' + accentHex + '; --cx-accent-2: #e25bff;'}
   aria-labelledby="cx-hero-heading"
 >
-  <div class="cx-hero__noise pointer-events-none absolute inset-0" aria-hidden="true"></div>
-  <div class="cx-hero__crosshair pointer-events-none absolute" aria-hidden="true"><span></span></div>
-
   <div class="relative mx-auto max-w-7xl px-5 pb-16 pt-10 sm:px-8 sm:pb-24 sm:pt-16">
     <a href="/#apps" class="cx-back-link">All products</a>
 
@@ -24,9 +22,9 @@ const { version = 'v0.1.14', accentHex } = Astro.props;
           <span class="cx-logo-box" aria-hidden="true"><img src="/logos/crosshairmaxxing.png" alt="" width="42" height="42" /></span>
           <div>
             <p class="cx-kicker">Competitive overlay · Windows Studio</p>
-            <p class="cx-product-name">Crosshair<span>maxxing</span></p>
+            <p class="cx-product-name">Crosshair<span>Maxxing</span></p>
           </div>
-          <span class="cx-version-pill">Preview · {version}</span>
+          <span class="cx-version-pill">{version} · Live</span>
         </div>
 
         <p class="cx-eyebrow mt-12">A cleaner center starts here</p>
@@ -39,14 +37,14 @@ const { version = 'v0.1.14', accentHex } = Astro.props;
         </p>
 
         <div class="cx-hero__actions">
-          <a href="#inside" class="cx-button cx-button--primary">Open the Pro Library</a>
-          <a href="#download" class="cx-button cx-button--secondary">Inspect the release</a>
+          <a href={downloadUrl} download class="cx-button cx-button--primary">Download {version} (Free)</a>
+          <a href="#inside" class="cx-button cx-button--secondary">Explore Pro Library</a>
         </div>
 
-        <div class="cx-proof-rail" aria-label="Crosshairmaxxing product facts">
+        <div class="cx-proof-rail" aria-label="CrosshairMaxxing product facts">
           <div><strong>95</strong><span>built-in presets</span></div>
           <div><strong>5 + ADS</strong><span>ready loadout states</span></div>
-          <div><strong>WM_INPUT</strong><span>passive hotkey path</span></div>
+          <div><strong>0ms Fullscreen</strong><span>DX12 &amp; Flip Model</span></div>
         </div>
       </div>
 
@@ -57,22 +55,46 @@ const { version = 'v0.1.14', accentHex } = Astro.props;
         </div>
         <div class="cx-studio-body">
           <div class="cx-preview-pane" data-cx-preview="hero">
+            <div class="cx-preview-toolbar" aria-label="Hero preview controls">
+              <span>Surface</span>
+              <div class="cx-surface-switcher" role="group" aria-label="Choose hero preview background">
+                <button type="button" data-cx-surface="dark" aria-pressed="true">Dark</button>
+                <button type="button" data-cx-surface="sky" aria-pressed="false">Sky</button>
+                <button type="button" data-cx-surface="builds" aria-pressed="false">Builds</button>
+              </div>
+            </div>
             <div class="cx-preview-grid" aria-hidden="true"></div>
             <div class="cx-preview-target" aria-hidden="true">
-              <span class="cx-target-ring"></span>
-              <span class="cx-target-reticle cx-target-reticle--hero"><i></i></span>
+              <svg class="cx-hero-reticle" data-cx-hero-reticle data-cx-hero-active="donk" viewBox="0 0 200 200" role="img" aria-label="donk crosshair preview">
+                <g data-cx-hero-variant="donk" fill="none" stroke-linecap="square" stroke-linejoin="miter">
+                  <path d="M100 52V78 M100 122V148 M52 100H78 M122 100H148" stroke="#061017" stroke-width="6" />
+                  <path d="M100 52V78 M100 122V148 M52 100H78 M122 100H148" stroke="var(--cx-accent)" stroke-width="2.5" />
+                  <circle cx="100" cy="100" r="3" fill="#85f2b6" stroke="#061017" stroke-width="2" />
+                </g>
+                <g data-cx-hero-variant="TenZ" fill="none" stroke-linecap="square" stroke-linejoin="miter">
+                  <path d="M100 54V76 M100 124V146 M54 100H76 M124 100H146" stroke="#061017" stroke-width="6" />
+                  <path d="M100 54V76 M100 124V146 M54 100H76 M124 100H146" stroke="#00e5ff" stroke-width="2.5" />
+                  <rect x="98" y="98" width="4" height="4" fill="#00e5ff" stroke="#061017" stroke-width="2" />
+                </g>
+              </svg>
             </div>
             <div class="cx-preview-readout"><span>Center lock</span><strong>0.0 px drift</strong></div>
-            <div class="cx-preview-context"><span data-cx-context-label>Dark range</span><b>1:1</b></div>
+            <div class="cx-preview-context"><span data-cx-context-label>Dark surface</span><b>1:1</b></div>
           </div>
           <aside class="cx-inspector" aria-label="Illustrated Studio inspector">
-            <div class="cx-inspector__head"><span>Preset</span><strong>Trail Diamond</strong></div>
+            <div class="cx-inspector__head"><span>Preset:</span><strong data-cx-hero-preset>donk</strong></div>
             <div class="cx-inspector__tabs"><span class="is-active">Lines</span><span>Dot</span><span>Ring</span></div>
             <div class="cx-inspector__control"><span>Thickness</span><b>2 px</b><i><em style="width: 45%"></em></i></div>
             <div class="cx-inspector__control"><span>Gap</span><b>4 px</b><i><em style="width: 31%"></em></i></div>
             <div class="cx-inspector__control"><span>Outline</span><b>1 px</b><i><em style="width: 22%"></em></i></div>
             <div class="cx-inspector__color"><span>Color</span><i></i><strong>#00E5FF</strong></div>
-            <div class="cx-slot-line"><span>Active look</span><b>Slot 1</b><b class="is-ads">ADS</b></div>
+            <div class="cx-slot-line">
+              <span>Active look</span>
+              <div class="cx-hero-slot-switcher" role="group" aria-label="Choose active hero loadout">
+                <button type="button" class="is-active" data-cx-hero-slot="Slot 1" data-cx-hero-preset="donk" aria-pressed="true">Slot 1</button>
+                <button type="button" data-cx-hero-slot="ADS" data-cx-hero-preset="TenZ" aria-pressed="false">ADS</button>
+              </div>
+            </div>
           </aside>
         </div>
         <figcaption id="cx-studio-caption" class="cx-studio-footer">
@@ -82,34 +104,42 @@ const { version = 'v0.1.14', accentHex } = Astro.props;
       </figure>
     </div>
 
-    <div class="cx-surface-bar" aria-label="Preview background switcher">
-      <span class="cx-surface-bar__label">Preview surface</span>
-      <div class="cx-surface-switcher" role="group" aria-label="Choose preview background">
-        <button type="button" data-cx-surface="dark" aria-pressed="true">Dark</button>
-        <button type="button" data-cx-surface="sky" aria-pressed="false">Sky</button>
-        <button type="button" data-cx-surface="builds" aria-pressed="false">Builds</button>
-      </div>
-      <span class="cx-surface-bar__note">See the center before you commit.</span>
-    </div>
   </div>
 </section>
+
+<script>
+  const crosshairHero = document.querySelector('.cx-hero');
+  if (crosshairHero) {
+    const heroPresetReadout = crosshairHero.querySelector('[data-cx-hero-preset]');
+    const heroReticle = crosshairHero.querySelector('[data-cx-hero-reticle]');
+    const heroSlotButtons = Array.from(crosshairHero.querySelectorAll('[data-cx-hero-slot]'));
+
+    const setHeroPreset = (button) => {
+      const preset = button.dataset.cxHeroPreset || 'donk';
+      heroReticle?.setAttribute('data-cx-hero-active', preset);
+      heroReticle?.setAttribute('aria-label', preset + ' crosshair preview');
+      if (heroPresetReadout) heroPresetReadout.textContent = preset;
+      heroSlotButtons.forEach((slotButton) => {
+        const active = slotButton === button;
+        slotButton.classList.toggle('is-active', active);
+        slotButton.setAttribute('aria-pressed', String(active));
+      });
+    };
+
+    heroSlotButtons.forEach((button) => button.addEventListener('click', () => setHeroPreset(button)));
+  }
+</script>
 
 <style>
   .cx-hero { background: #070a11; border-bottom: 1px solid rgba(255,255,255,.09); isolation: isolate; }
   .cx-hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 70% 28%, rgba(0,229,255,.13), transparent 28rem), radial-gradient(circle at 8% 74%, rgba(226,91,255,.1), transparent 24rem); pointer-events: none; }
-  .cx-hero__noise { opacity: .24; background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 52px 52px; mask-image: linear-gradient(180deg, black, transparent 94%); }
-  .cx-hero__crosshair { width: 520px; height: 520px; right: -150px; top: 86px; border: 1px solid rgba(0,229,255,.1); border-radius: 50%; box-shadow: 0 0 0 90px rgba(0,229,255,.018), 0 0 0 180px rgba(226,91,255,.012); z-index: -1; }
-  .cx-hero__crosshair::before, .cx-hero__crosshair::after { content: ''; position: absolute; background: rgba(0,229,255,.16); }
-  .cx-hero__crosshair::before { width: 1px; height: 100%; left: 50%; top: 0; }
-  .cx-hero__crosshair::after { width: 100%; height: 1px; top: 50%; left: 0; }
-  .cx-hero__crosshair span { position: absolute; width: 6px; height: 6px; background: var(--cx-accent); border-radius: 50%; left: calc(50% - 3px); top: calc(50% - 3px); box-shadow: 0 0 20px var(--cx-accent); }
   .cx-back-link { display: inline-flex; align-items: center; color: rgba(255,255,255,.6); font-size: 13px; transition: color .2s ease; }
   .cx-back-link:hover { color: #fff; }
   .cx-hero__grid { display: grid; grid-template-columns: minmax(0, .86fr) minmax(460px, 1.14fr); align-items: center; gap: clamp(36px, 6vw, 92px); }
   .cx-product-line { display: flex; align-items: center; gap: 12px; min-width: 0; }
   .cx-logo-box { display: grid; width: 44px; height: 44px; flex: 0 0 44px; place-items: center; padding: 6px; border: 1px solid rgba(0,229,255,.28); border-radius: 12px; background: rgba(0,229,255,.07); }
   .cx-logo-box img { width: 100%; height: 100%; object-fit: contain; }
-  .cx-kicker, .cx-eyebrow, .cx-version-pill, .cx-surface-bar__label, .cx-surface-bar__note { font-family: var(--font-mono); }
+  .cx-kicker, .cx-eyebrow, .cx-version-pill, .cx-preview-toolbar, .cx-hero-slot-switcher button { font-family: var(--font-mono); }
   .cx-kicker { color: #8190a6; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
   .cx-product-name { margin-top: 3px; color: #f4f8ff; font-size: 17px; font-weight: 650; letter-spacing: -.025em; }
   .cx-product-name span { color: var(--cx-accent); }
@@ -142,14 +172,15 @@ const { version = 'v0.1.14', accentHex } = Astro.props;
   :root[data-crosshair-surface='sky'] .cx-preview-pane::before { background: radial-gradient(circle at 50% 50%, rgba(255,255,255,.3), transparent 13rem); }
   :root[data-crosshair-surface='builds'] .cx-preview-pane::before { background: radial-gradient(circle at 50% 50%, rgba(0,229,255,.22), transparent 13rem); }
   .cx-preview-grid { position: absolute; inset: 0; opacity: .35; background-image: linear-gradient(rgba(255,255,255,.09) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.09) 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(circle at center, black, transparent 76%); }
+  .cx-preview-toolbar { position: absolute; z-index: 2; top: 13px; left: 13px; right: 13px; display: flex; align-items: center; justify-content: space-between; gap: 10px; color: rgba(236,248,255,.72); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
+  .cx-preview-toolbar > span { padding: 5px 7px; border: 1px solid rgba(255,255,255,.14); border-radius: 6px; background: rgba(4,8,14,.55); }
+  .cx-preview-toolbar .cx-surface-switcher { display: inline-flex; gap: 3px; padding: 3px; border: 1px solid rgba(255,255,255,.16); border-radius: 7px; background: rgba(4,8,14,.72); }
+  .cx-preview-toolbar .cx-surface-switcher button { min-height: 25px; padding: 0 8px; border: 0; border-radius: 5px; color: #8896aa; background: transparent; font-size: 9px; cursor: pointer; transition: color .2s ease, background .2s ease; }
+  .cx-preview-toolbar .cx-surface-switcher button:hover, .cx-preview-toolbar .cx-surface-switcher button[aria-pressed='true'] { color: #051217; background: var(--cx-accent); }
   .cx-preview-target { position: absolute; left: 50%; top: 50%; width: 170px; height: 170px; transform: translate(-50%, -50%); }
-  .cx-target-ring { position: absolute; inset: 30px; border: 1px solid rgba(0,229,255,.26); border-radius: 50%; box-shadow: 0 0 40px rgba(0,229,255,.13); }
-  .cx-target-reticle, .cx-target-reticle::before, .cx-target-reticle::after { position: absolute; left: 50%; top: 50%; display: block; width: 7px; height: 7px; border: 2px solid #061017; background: var(--cx-accent); border-radius: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 0 1px rgba(255,255,255,.75), 0 0 16px var(--cx-accent); }
-  .cx-target-reticle::before, .cx-target-reticle::after { content: ''; width: 64px; height: 2px; border: 0; border-radius: 0; box-shadow: none; }
-  .cx-target-reticle::before { transform: translate(-50%, -50%) translateX(-34px); }
-  .cx-target-reticle::after { transform: translate(-50%, -50%) translateX(34px); }
-  .cx-target-reticle i, .cx-target-reticle i::before { position: absolute; left: 50%; top: 50%; display: block; width: 2px; height: 64px; background: var(--cx-accent); box-shadow: 0 0 12px var(--cx-accent); content: ''; transform: translate(-50%, -50%) translateY(-34px); }
-  .cx-target-reticle i::before { transform: translate(-50%, -50%) translateY(68px); }
+  .cx-hero-reticle { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 9px rgba(0,229,255,.5)); }
+  .cx-hero-reticle [data-cx-hero-variant] { display: none; }
+  .cx-hero-reticle[data-cx-hero-active='donk'] [data-cx-hero-variant='donk'], .cx-hero-reticle[data-cx-hero-active='TenZ'] [data-cx-hero-variant='TenZ'] { display: block; }
   .cx-preview-readout, .cx-preview-context { position: absolute; display: flex; align-items: center; gap: 8px; color: #8290a6; font: 9px var(--font-mono); letter-spacing: .05em; }
   .cx-preview-readout { left: 16px; bottom: 15px; flex-direction: column; align-items: flex-start; gap: 3px; }
   .cx-preview-readout strong { color: #b9f8ff; font-size: 10px; font-weight: 500; }
@@ -167,17 +198,13 @@ const { version = 'v0.1.14', accentHex } = Astro.props;
   .cx-inspector__color { display: flex; align-items: center; gap: 7px; padding: 12px 0; color: #8290a6; font: 9px var(--font-mono); }
   .cx-inspector__color i { width: 16px; height: 16px; border: 1px solid rgba(255,255,255,.55); border-radius: 5px; background: var(--cx-accent); box-shadow: 0 0 10px rgba(0,229,255,.45); }
   .cx-inspector__color strong { margin-left: auto; color: #dce8f2; font-weight: 500; }
-  .cx-slot-line { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 7px; margin-top: 12px; padding-top: 13px; border-top: 1px solid rgba(255,255,255,.08); color: #8290a6; font: 9px var(--font-mono); }
-  .cx-slot-line b { padding: 5px 6px; border: 1px solid rgba(0,229,255,.3); border-radius: 5px; color: #b9f8ff; background: rgba(0,229,255,.08); font-weight: 500; }
-  .cx-slot-line .is-ads { border-color: rgba(226,91,255,.35); color: #f1b8ff; background: rgba(226,91,255,.08); }
+  .cx-slot-line { display: flex; align-items: center; justify-content: space-between; gap: 7px; margin-top: 12px; padding-top: 13px; border-top: 1px solid rgba(255,255,255,.08); color: #8290a6; font: 9px var(--font-mono); }
+  .cx-hero-slot-switcher { display: inline-flex; gap: 4px; }
+  .cx-hero-slot-switcher button { padding: 5px 6px; border: 1px solid rgba(255,255,255,.18); border-radius: 5px; color: #98a6ba; background: rgba(255,255,255,.05); font-size: 9px; font-weight: 600; cursor: pointer; transition: border-color .18s ease, color .18s ease, background .18s ease; }
+  .cx-hero-slot-switcher button:hover, .cx-hero-slot-switcher button.is-active { border-color: var(--cx-accent); color: #061017; background: var(--cx-accent); }
   .cx-studio-footer { border-top: 1px solid rgba(255,255,255,.08); border-bottom: 0; min-height: 38px; }
   .cx-studio-footer span:last-child { color: #647188; }
-  .cx-surface-bar { display: flex; align-items: center; gap: 14px; margin-top: 22px; padding: 10px 12px; border: 1px solid rgba(255,255,255,.1); border-radius: 10px; background: rgba(10,16,25,.82); }
-  .cx-surface-bar__label { color: #dce8f2; font-size: 10px; letter-spacing: .05em; }
-  .cx-surface-switcher { display: inline-flex; gap: 3px; padding: 3px; border: 1px solid rgba(255,255,255,.1); border-radius: 7px; background: #070b12; }
-  .cx-surface-switcher button { min-height: 26px; padding: 0 10px; border: 0; border-radius: 5px; color: #77859b; background: transparent; font: 10px var(--font-mono); cursor: pointer; transition: color .2s ease, background .2s ease; }
-  .cx-surface-switcher button:hover, .cx-surface-switcher button[aria-pressed='true'] { color: #051217; background: var(--cx-accent); }
   @media (max-width: 1023px) { .cx-hero__grid { grid-template-columns: 1fr; } .cx-studio-frame { max-width: 760px; margin-inline: auto; transform: none; } .cx-hero__copy { max-width: 760px; } }
-  @media (max-width: 620px) { .cx-version-pill { display: none; } .cx-hero__title { font-size: clamp(38px, 12vw, 58px); } .cx-hero__lede { font-size: 15px; } .cx-proof-rail div { min-width: 33.33%; } .cx-proof-rail strong { font-size: 11px; } .cx-proof-rail span { font-size: 10px; } .cx-studio-body { grid-template-columns: 1fr; } .cx-inspector { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; border-top: 1px solid rgba(255,255,255,.08); border-left: 0; } .cx-inspector__head, .cx-inspector__tabs, .cx-slot-line { grid-column: 1 / -1; } .cx-inspector__tabs { padding-top: 11px; } .cx-preview-pane { min-height: 285px; } .cx-studio-body, .cx-preview-pane { min-height: 0; } .cx-surface-bar { align-items: flex-start; flex-wrap: wrap; gap: 9px 12px; } .cx-surface-bar__note { width: 100%; margin-left: 0; } }
-  @media (prefers-reduced-motion: reduce) { .cx-button, .cx-surface-switcher button, .cx-preview-pane { transition: none; } }
+  @media (max-width: 620px) { .cx-version-pill { display: none; } .cx-hero__title { font-size: clamp(38px, 12vw, 58px); } .cx-hero__lede { font-size: 15px; } .cx-proof-rail div { min-width: 33.33%; } .cx-proof-rail strong { font-size: 11px; } .cx-proof-rail span { font-size: 10px; } .cx-studio-body { grid-template-columns: 1fr; } .cx-inspector { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; border-top: 1px solid rgba(255,255,255,.08); border-left: 0; } .cx-inspector__head, .cx-inspector__tabs, .cx-slot-line { grid-column: 1 / -1; } .cx-inspector__tabs { padding-top: 11px; } .cx-preview-pane { min-height: 285px; } .cx-studio-body, .cx-preview-pane { min-height: 0; } .cx-preview-toolbar { align-items: flex-start; flex-direction: column; } }
+  @media (prefers-reduced-motion: reduce) { .cx-button, .cx-preview-toolbar button, .cx-hero-slot-switcher button, .cx-preview-pane { transition: none; } }
 </style>
