@@ -67,9 +67,18 @@ Keep the page aligned with the v0.1.14 release rail. The next meaningful change 
 
 ### Release state
 
-- Source changes are verified in this isolated worktree and are ready for the authorized `origin/main` push and Cloudflare Pages deployment. The exact commit and deployment run must be recorded here after publication.
-- User-facing v0.1.14 ZIP and manifest remain the previously verified live artifacts; ZIP SHA-256 remains `559f5aefc6ad7d15a8737ffd2b18e99374c64a45dce946bf42b41e4c1aaf31f6`.
+- Source changes were committed and pushed from this isolated worktree; the canonical Maxxtopia checkout was not edited directly.
+- Page polish commit: `6ca0093` (`fix(crosshairmaxxing): polish interactive product page`).
+- CSP correction commit: `18e4dae` (`fix(site): allow bundled font data sources`), adding `data:` only to `font-src` because the existing self-hosted `@fontsource` bundle inlines small font files as `data:font/...`.
+- Search accessibility commit: `9f82ff3` (`fix(crosshairmaxxing): label library search field`), adding `id` and `name` to the Pro Library search input.
+- Push: `origin/main` advanced from `a19e7a1` through `6ca0093`, `18e4dae`, and `9f82ff3`.
+- Cloudflare Pages workflows `52002122636`, `52002936133`, and `52003275902` all completed successfully; each ran checkout, `npm ci`, `npm run build`, and the Pages deploy job.
+- Live HTTP: `/crosshairmaxxing/` returned 200; the page contains the v0.1.14 ZIP CTA and expected public copy with no audited forbidden copy.
+- Live artifacts: ZIP returned 200 with 3,215,898 bytes; `latest.json` returned 200 with version `0.1.14`; streamed ZIP SHA-256 exactly matches the manifest: `559f5aefc6ad7d15a8737ffd2b18e99374c64a45dce946bf42b41e4c1aaf31f6`.
+- Live browser: fresh 1440x900 reload returned no console messages, title and ZIP href were correct, editor controls were present, and there was no horizontal overflow. Fresh 390x844 mobile emulation also returned no console messages, no horizontal overflow, and the hero title fit inside the viewport.
+- Live interaction: Ring changed the preset to `Custom`, Thickness changed to `5 px`, the green swatch changed the readout to `#39FF14`, ADS restored the distinct `ADS Precision` state, and Builds activated both preview surfaces without console errors.
+- No native CrosshairMaxxing runtime source was changed; `src/runtime.rs` remains untouched.
 
 ### Best next move
 
-Commit only the three changed components plus this continuity note, push the approved page release to `origin/main`, wait for the Pages workflow, then verify the live route at desktop and mobile and record the final commit/run/HTTP evidence here.
+Keep this page aligned with the v0.1.14 release rail. The page and artifact are live and verified; the next meaningful change should be separately scoped and verified. Preserve the isolated-worktree workflow and do not edit native CrosshairMaxxing runtime code from this site worktree.
