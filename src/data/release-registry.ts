@@ -24,7 +24,6 @@ export type ReleaseRecord = {
 };
 
 export type DesktopBetaRelease = {
-  version: string;
   installerUrl: string;
   releasePageUrl: string;
   manifestUrl: string;
@@ -62,9 +61,8 @@ export const releaseRegistry = {
     publishedAt: null,
     source: 'public-site',
     desktopBeta: {
-      version: '0.1.1',
-      installerUrl: 'https://github.com/dtman-gif/viewmaxxing/releases/download/v0.1.1/Viewmaxxing_0.1.1_x64-setup.exe',
-      releasePageUrl: 'https://github.com/dtman-gif/viewmaxxing/releases/tag/v0.1.1',
+      installerUrl: 'https://github.com/dtman-gif/viewmaxxing/releases/latest/download/Viewmaxxing_latest_x64-setup.exe',
+      releasePageUrl: 'https://github.com/dtman-gif/viewmaxxing/releases/latest',
       manifestUrl: 'https://github.com/dtman-gif/viewmaxxing/releases/latest/download/latest.json',
     },
     androidBox: {

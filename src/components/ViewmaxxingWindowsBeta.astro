@@ -6,7 +6,6 @@ interface Props {
 }
 
 const { release } = Astro.props;
-const version = `v${release.version.replace(/^v/i, '')}`;
 ---
 
 <section
@@ -45,7 +44,7 @@ const version = `v${release.version.replace(/^v/i, '')}`;
           <img src="/logos/viewmaxxing-icon.png" alt="" width="44" height="44" />
           <div>
             <strong>Viewmaxxing Desktop</strong>
-            <span>{version} · NSIS installer</span>
+            <span>Latest beta · NSIS installer</span>
           </div>
         </div>
 
@@ -61,7 +60,7 @@ const version = `v${release.version.replace(/^v/i, '')}`;
         </a>
 
         <a class="vm-windows-beta__release" href={release.releasePageUrl} target="_blank" rel="noopener">
-          View release notes and checksums <span aria-hidden="true">↗</span>
+          View release notes and files <span aria-hidden="true">↗</span>
         </a>
 
         <p class="vm-windows-beta__warning">
