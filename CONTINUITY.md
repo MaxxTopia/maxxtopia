@@ -1,5 +1,49 @@
 # Maxxtopia continuity addendum
 
+## Viewmaxxing latest Windows beta CTA -- 2026-12-26
+
+- Updated only `src/data/release-registry.ts`,
+  `src/components/ViewmaxxingHero.astro`, and
+  `src/components/ViewmaxxingWindowsBeta.astro` in the isolated worktree
+  `C:\Users\Diggy\projects\_maxxtopia-viewmaxxing-latest-download`.
+- Replaced the pinned v0.1.1 installer and release URLs with the stable GitHub
+  `releases/latest/download/Viewmaxxing_latest_x64-setup.exe` and
+  `releases/latest` URLs. The page now labels the card and hero CTA `Latest
+  beta`, so a future desktop release does not leave the public CTA stale.
+- Local verification passed: `npm run build` generated 35 Astro pages, the
+  release-truth and sitemap checks passed, `git diff --check` passed, and a
+  Chromium route check at desktop and 390px mobile sizes found HTTP 200, the
+  expected stable links, the packaged icon, no console errors, and no failed
+  non-media requests.
+- The focused source commit `cf53ca5` was selectively staged and pushed to
+  `MaxxTopia/maxxtopia` `main`. The documented `Deploy to Cloudflare Pages`
+  workflow run `52043745490` completed successfully.
+- Live verification passed at `https://maxxtopia.com/viewmaxxing/` at desktop
+  and mobile sizes: the beta panel is visible, the latest-beta label and
+  stable installer/release links are present, the icon loads, and the browser
+  console has no errors. The latest installer endpoint returned HTTP 200 with
+  `application/octet-stream` and a nonzero content length. Homepage and
+  `/snipemaxxer/` production checks also returned HTTP 200 with the expected
+  security headers.
+- The canonical dirty checkout at `C:\Users\Diggy\projects\maxxtopia` was
+  not modified, and only the three intended source files were included in the
+  functional commit. No worker was deployed.
+
+### Current state and remaining gate
+
+- The Maxxtopia download CTA is now live and follows the latest public
+  Viewmaxxing GitHub Release automatically. The Viewmaxxing v0.1.4 release,
+  signed updater manifest, and stable installer alias remain the current
+  desktop release baseline.
+- Diggy's remaining real-device gate is to click the live CTA in a normal
+  browser, download the installer, and confirm Windows installs or updates the
+  beta on the target PC. Provider playback reliability remains a separate
+  runtime gate; this marketing release does not claim every upstream title is
+  available.
+- Exact next action: perform the normal-browser download/install check, then
+  record any provider-specific playback failure using the desktop Diagnostics
+  panel rather than changing the public CTA again.
+
 ## Playlistmaxxing skip-sections update -- 2026-12-15
 
 - Added one newest-first `src/data/changelog.json` entry for Playlistmaxxing's
