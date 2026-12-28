@@ -1,5 +1,18 @@
 [
   {
+    "date": "2026-12-28",
+    "product": "AdBlock-Maxxer",
+    "productSlug": "adblockmaxxer",
+    "version": "v1.6.52",
+    "title": "AdBlock-Maxxer recovers native YouTube playback after Reclaim startup failures.",
+    "body": "Automatic YouTube Reclaim now resumes the native player when an ad-free startup cannot produce a playable stream, removing the black-screen-until-refresh state while forced or server-enforced Reclaim remains fail-closed.",
+    "items": [
+      "Resumes ordinary YouTube playback after an automatic Reclaim startup failure.",
+      "Preserves the current playhead when falling back from a failed custom player.",
+      "Keeps forced and server-enforced Reclaim fail-closed instead of exposing native ads."
+    ]
+  },
+  {
     "date": "2026-12-20",
     "product": "AdBlock-Maxxer",
     "productSlug": "adblockmaxxer",
