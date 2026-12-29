@@ -1298,7 +1298,7 @@ export const products: Product[] = [
     name: 'CrosshairMaxxing',
     category: 'Competitive Overlay',
     status: 'live',
-    tagline: 'Zero-Delay Custom Crosshairs. Built for Every Slot.',
+    tagline: 'Precision Custom Crosshairs. Built for Every Slot.',
     description:
       'A native Windows crosshair studio for competitive players: build a reticle, assign it to gameplay states, and keep the runtime separate from the editor.',
     longDescription:
@@ -1335,7 +1335,7 @@ export const products: Product[] = [
       { label: 'Target', value: 'Windows x64' },
       { label: 'Editor path', value: 'Build → assign → save' },
     ],
-    primaryCta: { label: 'Download v0.1.14 (Free)', href: '#download' },
+    primaryCta: { label: 'Download v0.1.15 (Free)', href: '#download' },
     secondaryCta: { label: 'See how it works', href: '#inside' },
     glyph: '◎',
     logo: '/logos/crosshairmaxxing.png',
@@ -1391,14 +1391,14 @@ export const products: Product[] = [
       {
         eyebrow: '04 / RELEASE',
         headline: 'A public build you can inspect.',
-        body: 'v0.1.14 is published as a portable Windows x64 ZIP. The public download and updater manifest are live, with package integrity verified separately.',
+        body: 'v0.1.15 brings smoother Studio editing, direct Pickaxe binding, focused loadout packs, and security and reliability improvements to the Windows x64 package.',
         visual: {
           kind: 'bars',
           bars: [
             { label: 'Source + release build', value: 'Passed', ratio: 1, emphasize: true },
             { label: 'Extracted package smoke', value: 'Passed', ratio: 1, emphasize: true },
             { label: 'Public download host', value: 'Live', ratio: 1 },
-            { label: 'Fullscreen path', value: 'DX12 / Flip Model', ratio: 1 },
+            { label: 'Display mode', value: 'Windowed / borderless', ratio: 1 },
           ],
           caption: 'The download, manifest, updater, and physical pass are all named gates.',
         },

@@ -4,8 +4,10 @@ type Props = {
   accentHex: string;
 };
 
-const { version = 'v0.1.14', accentHex } = Astro.props;
-const downloadUrl = 'https://dl.maxxtopia.com/crosshairmaxxing/CrosshairMaxxing-v0.1.14-windows-x64.zip';
+import { releaseFor, releaseVersion } from '../data/release-registry';
+const release = releaseFor('crosshairmaxxing');
+const { version = releaseVersion(release), accentHex } = Astro.props;
+const downloadUrl = release?.installerUrl ?? '#download';
 ---
 
 <section
@@ -29,7 +31,7 @@ const downloadUrl = 'https://dl.maxxtopia.com/crosshairmaxxing/CrosshairMaxxing-
 
         <p class="cx-eyebrow mt-12">A cleaner center starts here</p>
         <h1 id="cx-hero-heading" class="cx-hero__title">
-          Zero-Delay Custom Crosshairs.<br />
+          Precision Custom Crosshairs.<br />
           <span>Built for Every Slot.</span>
         </h1>
         <p class="cx-hero__lede">
@@ -44,7 +46,7 @@ const downloadUrl = 'https://dl.maxxtopia.com/crosshairmaxxing/CrosshairMaxxing-
         <div class="cx-proof-rail" aria-label="CrosshairMaxxing product facts">
           <div><strong>95</strong><span>built-in presets</span></div>
           <div><strong>5 + ADS</strong><span>ready loadout states</span></div>
-          <div><strong>0ms Fullscreen</strong><span>DX12 &amp; Flip Model</span></div>
+          <div><strong>Event-driven</strong><span>Windowed &amp; borderless</span></div>
         </div>
       </div>
 

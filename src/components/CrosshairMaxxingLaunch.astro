@@ -5,8 +5,11 @@ type Props = {
 };
 
 import CrosshairReticle from './CrosshairReticle.astro';
+import { releaseFor, releaseVersion } from '../data/release-registry';
 
-const { version = 'v0.1.14', accentHex } = Astro.props;
+const release = releaseFor('crosshairmaxxing');
+const { version = releaseVersion(release), accentHex } = Astro.props;
+const downloadUrl = release?.installerUrl ?? '#download';
 
 const filters = ['All', 'Favorites', 'Pro Esports', 'Iconic Games', 'Holiday', 'Creative', 'Custom'];
 
@@ -291,7 +294,7 @@ const slots = ['1', '2', '3', '4', '5', 'ADS'];
 
 <section class="cx-edge-section" aria-label="Competitive edge">
   <div class="mx-auto grid max-w-7xl grid-cols-1 gap-2 px-5 py-5 sm:grid-cols-2 sm:px-8 lg:grid-cols-4">
-    <div class="cx-edge-pill"><strong>0ms Native Fullscreen</strong><span>No Xbox Game Bar required · optional legacy DX11 bridge</span></div>
+    <div class="cx-edge-pill"><strong>Event-driven native overlay</strong><span>Windowed and borderless · optional Game Bar bridge</span></div>
     <div class="cx-edge-pill"><strong>5-Slot + ADS Switching</strong><span>KBM &amp; controller bumper cycling</span></div>
     <div class="cx-edge-pill"><strong>95 Presets + 1-Click Packs</strong><span>Pro codes, iconic games, holiday sets</span></div>
     <div class="cx-edge-pill"><strong>100% Free &amp; Auto-Updating</strong><span>No account wall · SHA-256 verified updates</span></div>
@@ -330,18 +333,18 @@ const slots = ['1', '2', '3', '4', '5', 'ADS'];
           <div class="cx-release-row"><span>Package</span><strong>Windows x64 ZIP</strong></div>
           <div class="cx-release-row"><span>Updater</span><strong>Included</strong></div>
           <div class="cx-release-row"><span>Public host</span><strong>Live · dl.maxxtopia.com</strong></div>
-          <div class="cx-release-row"><span>Fullscreen</span><strong>DX12 / Performance Mode + Game Bar</strong></div>
+          <div class="cx-release-row"><span>Display</span><strong>Windowed / borderless</strong></div>
         </div>
         <div class="cx-release-note mt-6">
           <p class="font-semibold text-[var(--color-text)]">Release channel is live.</p>
-          <p class="mt-1.5 text-[12.5px] leading-[1.5] text-[var(--color-muted)]">Portable Windows x64 build — unzip and launch crosshair-studio.exe. Future updates install cleanly from Settings -&gt; Check for Updates.</p>
+          <p class="mt-1.5 text-[12.5px] leading-[1.5] text-[var(--color-muted)]">Extract the Windows x64 ZIP and run Setup-CrosshairMaxxing.bat, or use the portable launcher. Check for Updates in Studio Settings.</p>
         </div>
         <a
           class="cx-release-link mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full px-4 py-3 text-[12px] font-mono uppercase tracking-[0.08em]"
-          href="https://dl.maxxtopia.com/crosshairmaxxing/CrosshairMaxxing-v0.1.14-windows-x64.zip"
+          href={downloadUrl}
           download
         >
-          Download CrosshairMaxxing v0.1.14
+          Download CrosshairMaxxing {version}
         </a>
       </aside>
     </div>

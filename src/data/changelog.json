@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-29",
+    "product": "CrosshairMaxxing",
+    "productSlug": "crosshairmaxxing",
+    "version": "v0.1.15",
+    "title": "Your crosshair, your loadout, a smoother Studio.",
+    "body": "The free Windows crosshair overlay gets faster editing workflows, cleaner library assignment, and security and reliability improvements.",
+    "items": [
+      "Click a weapon slot or Pickaxe bind and press your key to save it.",
+      "Preview reticles against refined Sky and Builds backgrounds.",
+      "Browse five curated crosshairs per pack and assign them directly.",
+      "Get a hardened updater, bounded imports, and more robust configuration handling."
+    ]
+  },
+  {
     "date": "2026-12-28",
     "product": "AdBlock-Maxxer",
     "productSlug": "adblockmaxxer",
