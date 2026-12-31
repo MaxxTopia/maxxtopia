@@ -3,6 +3,19 @@
     "date": "2026-12-31",
     "product": "AdBlock-Maxxer",
     "productSlug": "adblockmaxxer",
+    "version": "v1.6.58",
+    "title": "AdBlock-Maxxer stops Twitch mid-rolls from becoming a black spinner.",
+    "body": "Twitch playback now watches real media progress during automatic ad transitions, so a video element that falsely reports playing cannot leave the player black until the ad break ends.",
+    "items": [
+      "Detects frozen playhead and decoded-video frames during Twitch mid-rolls.",
+      "Uses a bounded pause/play nudge to restart the stuck media pipeline.",
+      "Preserves intentional pauses and the existing Twitch quality and VOD paths."
+    ]
+  },
+  {
+    "date": "2026-12-31",
+    "product": "AdBlock-Maxxer",
+    "productSlug": "adblockmaxxer",
     "version": "v1.6.57",
     "title": "AdBlock-Maxxer recovers Twitch playback after automatic mid-roll stalls.",
     "body": "Twitch's live-player recovery now makes bounded auto-resume attempts after an automatic mid-roll leaves playback stalled, while preserving intentional user pauses.",
