@@ -42,7 +42,9 @@ Make the public onboarding match the new Windows package behavior: a user extrac
 ## Release and deployment state
 
 - R2 artifact and manifest are published.
-- Site changes are built but still need the release commit, push to `main`, CI deployment completion, and live canary evidence.
+- Site release commit: `d133d33` (`release: publish CrosshairMaxxing v0.1.17 onboarding`) was pushed to `origin/main`.
+- GitHub Actions / Cloudflare Pages run `52936433012` completed successfully.
+- Production canary passed: `/crosshairmaxxing/` returned HTTP 200 and showed v0.1.17, the first-launch install message, the shortcut message, and the versioned ZIP link. `/updates.json` returned HTTP 200 and contained the v0.1.17 entry. A live browser snapshot showed the published hero and v0.1.17 Live badge.
 - Previous v0.1.16 remains the known rollback artifact at `https://dl.maxxtopia.com/crosshairmaxxing/CrosshairMaxxing-v0.1.16-windows-x64.zip`.
 
 ## User-owned acceptance gates
@@ -72,4 +74,4 @@ npm run build
 
 ## Best next move
 
-Commit and push the intended site files, wait for the deployment run, run the read-only live canary, then have Diggy perform the clean-PC first-launch test against the published ZIP.
+Have Diggy perform the clean-PC or other-PC first-launch test against the published ZIP, then run the Fortnite acceptance pass and collect first-user reports.
