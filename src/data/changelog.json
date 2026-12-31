@@ -1,6 +1,21 @@
 [
   {
     "date": "2026-12-31",
+    "product": "Discordmaxxer",
+    "productSlug": "discordmaxxer",
+    "version": "v0.7.176",
+    "title": "Image actions now work consistently across inline attachments and the opened image viewer.",
+    "items": [
+      "Copy Image, Copy Image Link, and Save Image As... are available on image attachments from any sender.",
+      "The opened image viewer accepts the same right-click image actions.",
+      "Discord's normal message actions remain available in the native message menu.",
+      "Copy Image gives completion feedback after the bitmap reaches the OS clipboard.",
+      "Save Image As... gives Discord-style success feedback after the download is started.",
+      "Sponsored Quest surfaces remain hidden, and Playlistmaxxing activity cards continue inheriting the active widget skin."
+    ]
+  },
+  {
+    "date": "2026-12-31",
     "product": "AdBlock-Maxxer",
     "productSlug": "adblockmaxxer",
     "version": "v1.6.54",
