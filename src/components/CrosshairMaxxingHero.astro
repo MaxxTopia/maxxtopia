@@ -43,6 +43,12 @@ const downloadUrl = release?.installerUrl ?? '#download';
           <a href="#inside" class="cx-button cx-button--secondary">Explore Pro Library</a>
         </div>
 
+        <div class="cx-start-here" aria-label="How to start CrosshairMaxxing">
+          <div class="cx-start-here__heading"><span aria-hidden="true">01</span><strong>Start here</strong><small>first launch</small></div>
+          <p><b>Extract the ZIP</b>, then open <code>CrosshairMaxxing.exe</code> at the top level. It starts Runtime and Studio together.</p>
+          <p class="cx-start-here__update">For future updates: <b>Studio → Settings → Check for Updates</b>. Optional shortcuts live in <code>support\</code>.</p>
+        </div>
+
         <div class="cx-proof-rail" aria-label="CrosshairMaxxing product facts">
           <div><strong>95</strong><span>built-in presets</span></div>
           <div><strong>5 + ADS</strong><span>ready loadout states</span></div>
@@ -252,6 +258,15 @@ const downloadUrl = release?.installerUrl ?? '#download';
   .cx-button--primary { color: #021015; background: var(--cx-accent); box-shadow: 0 10px 30px rgba(0,229,255,.18); }
   .cx-button--secondary { border: 1px solid rgba(255,255,255,.16); color: #d5deea; background: rgba(255,255,255,.035); }
   .cx-button--secondary:hover { border-color: rgba(0,229,255,.42); background: rgba(0,229,255,.06); }
+  .cx-start-here { max-width: 600px; margin-top: 18px; padding: 13px 15px 14px; border: 1px solid rgba(0,229,255,.2); border-radius: 12px; background: linear-gradient(120deg, rgba(0,229,255,.08), rgba(255,255,255,.025)); box-shadow: 0 12px 32px rgba(0,0,0,.16); }
+  .cx-start-here__heading { display: flex; align-items: center; gap: 9px; color: #eefaff; font: 11px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+  .cx-start-here__heading span { display: inline-grid; width: 24px; height: 24px; place-items: center; border: 1px solid rgba(0,229,255,.38); border-radius: 7px; color: var(--cx-accent); font-size: 9px; }
+  .cx-start-here__heading strong { font-weight: 700; }
+  .cx-start-here__heading small { color: #728398; font-size: 9px; letter-spacing: .04em; }
+  .cx-start-here p { margin-top: 9px; color: #b9c6d5; font-size: 12px; line-height: 1.55; }
+  .cx-start-here b { color: #f3fbff; font-weight: 650; }
+  .cx-start-here code { padding: 2px 5px; border: 1px solid rgba(255,255,255,.11); border-radius: 4px; color: #9aefff; background: rgba(0,0,0,.2); font: 10px var(--font-mono); }
+  .cx-start-here__update { color: #8d9caf !important; }
   .cx-proof-rail { display: flex; flex-wrap: wrap; gap: 0; max-width: 600px; margin-top: 40px; border-top: 1px solid rgba(255,255,255,.1); }
   .cx-proof-rail div { display: flex; min-width: 120px; flex: 1; flex-direction: column; gap: 4px; padding: 14px 18px 0 0; }
   .cx-proof-rail strong { color: #eef7ff; font: 600 13px var(--font-mono); letter-spacing: .02em; }

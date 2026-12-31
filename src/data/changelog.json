@@ -1,6 +1,20 @@
 [
   {
     "date": "2026-12-31",
+    "product": "CrosshairMaxxing",
+    "productSlug": "crosshairmaxxing",
+    "version": "v0.1.16",
+    "title": "One obvious launch door, with a cleaner first run.",
+    "body": "The free Windows ZIP now gives new users one top-level launcher, keeps the Runtime and Studio internals together, and makes verified updates easy to find.",
+    "items": [
+      "Extract the ZIP and open CrosshairMaxxing.exe; Runtime and Studio start together.",
+      "Use the optional support setup when you want Desktop and Start Menu shortcuts.",
+      "Open Studio Settings and choose Check for Updates for SHA-256 verified upgrades.",
+      "Existing installs migrate to the app/support layout without removing local settings or imported crosshairs."
+    ]
+  },
+  {
+    "date": "2026-12-31",
     "product": "Discordmaxxer",
     "productSlug": "discordmaxxer",
     "version": "v0.7.176",
