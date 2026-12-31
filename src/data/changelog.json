@@ -1,6 +1,20 @@
 [
   {
     "date": "2026-12-31",
+    "product": "AdBlock-Maxxer",
+    "productSlug": "adblockmaxxer",
+    "version": "v1.6.55",
+    "title": "Maxx Chat Beta brings Twitch, Kick, and YouTube together.",
+    "body": "Read multiple live chats in one isolated panel, attach lightweight chat-only popouts, and keep creator controls device-local with explicit confirmation before anything is sent.",
+    "items": [
+      "Enable Maxx Chat Beta only when you want it; disabled mode adds no listeners, timers, observers, or network calls.",
+      "Attach Twitch, Kick, and YouTube Live through chat-only popouts without loading extra video decoders.",
+      "See native and cached 7TV, BTTV, and FFZ emotes inline with bounded chat memory and smooth scrolling.",
+      "Connect official accounts on this device for optional creator controls; every outbound message or title change still requires confirmation."
+    ]
+  },
+  {
+    "date": "2026-12-31",
     "product": "CrosshairMaxxing",
     "productSlug": "crosshairmaxxing",
     "version": "v0.1.17",
