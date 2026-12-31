@@ -75,3 +75,64 @@ npm run build
 ## Best next move
 
 Have Diggy perform the clean-PC or other-PC first-launch test against the published ZIP, then run the Fortnite acceptance pass and collect first-user reports.
+
+## CrosshairMaxxing v0.1.18 cleaner setup release
+
+Date: 2026-12-31
+
+### Release scope
+
+- Published the v0.1.18 native package with the existing fast event-driven
+  Runtime and one-click Windows launch flow intact.
+- Removed the decorative `K`, `C`, and `B` keycaps from the first-time setup
+  cards because they were not actual shortcuts. The first-time setup remains a
+  separate draggable popup above the unchanged Studio shell, with the normal
+  close button and the existing setup/binding flow.
+- The public page now tells users to open only the top-level launcher, explains
+  that first launch installs per-user and creates Desktop/Start Menu shortcuts,
+  and points future update checks to Studio Settings.
+
+### Public artifact and verification
+
+- ZIP: `https://dl.maxxtopia.com/crosshairmaxxing/CrosshairMaxxing-v0.1.18-windows-x64.zip`
+- Manifest: `https://dl.maxxtopia.com/crosshairmaxxing/latest.json`
+- ZIP size: `3394928` bytes.
+- ZIP SHA-256:
+  `eefba7af34c3286be9578187b78197cee1c1c8bf9936b588afc497a7585a89b5`.
+- R2 public canary passed: manifest HTTP 200 with `application/json` and
+  `no-store, max-age=0`; ZIP HTTP 200 with `application/zip` and immutable
+  caching; downloaded bytes and SHA-256 matched the local package.
+- Native gates passed: format check, cargo check, 204 tests, strict Clippy,
+  optimized release build, manifest hash verification, exact packaged launch
+  first/second launch, two shortcuts, and zero process leaks. Isolated Studio
+  workflow smoke passed with crosshairs `105->106`, profiles `1->2`, and
+  focus-toggle/remove/reload checks.
+- The performance evidence remains bounded: event-driven runtime, one initial
+  display render/upload with zero idle redraws/uploads, centered display-lab
+  overlay, and visible/hidden/restored display matrix passed. The passive
+  latency lab had no dropped samples but did not establish input-to-photon
+  timing.
+
+### Site publication
+
+- Site release commit `76a1ab5` was pushed to `origin/main`. The site branch
+  was safely fast-forwarded over unrelated remote AdBlock commit `71dacea`
+  before applying the intended CrosshairMaxxing changes.
+- Cloudflare Pages workflow `52951649341` completed successfully. The site
+  build passed release-truth and sitemap checks and built 35 Astro pages.
+- Production canaries passed for the CrosshairMaxxing page and `/updates.json`.
+  A live browser check passed at desktop and 390px mobile widths with the
+  v0.1.18 badge, download CTA, first-launch copy, shortcut copy, and updater
+  path visible.
+
+### Acceptance boundary and next move
+
+- The other-PC or clean-profile install and Fortnite visual/real-use test are
+  still user-owned gates. Do not treat the package labs or site canary as proof
+  of zero lag, fullscreen behavior, Epic approval, anti-cheat compatibility,
+  or input-to-photon latency on Diggy's gaming PC. The package is unsigned
+  preview software.
+- Best next move: Diggy should download the exact public v0.1.18 ZIP, extract
+  it, open only the top-level launcher, and report whether the quiet startup,
+  shortcuts, and popup feel flawless on the other PC; then run the separate
+  Fortnite acceptance pass.
