@@ -17,6 +17,20 @@
     "date": "2026-12-31",
     "product": "CrosshairMaxxing",
     "productSlug": "crosshairmaxxing",
+    "version": "v0.1.18",
+    "title": "A cleaner first-time setup.",
+    "body": "The first-time setup popup now shows only real choices, while the fast event-driven Runtime and one-click Windows launch flow stay unchanged.",
+    "items": [
+      "Removed the misleading K, C, and B keycaps from the Keyboard + mouse, Controller, and Both cards.",
+      "Kept the setup choices in a draggable popup above Studio so the existing app shell stays intact.",
+      "Preserved hidden helper consoles, immediate Quit All and window-close behavior, and the Built In-House Maxxtopia link.",
+      "Use Studio > Settings > Check for Updates for the verified v0.1.18 upgrade path."
+    ]
+  },
+  {
+    "date": "2026-12-31",
+    "product": "CrosshairMaxxing",
+    "productSlug": "crosshairmaxxing",
     "version": "v0.1.17",
     "title": "One click now finishes the setup.",
     "body": "The free Windows ZIP now installs itself for your Windows user on first launch, creates the shortcuts you actually want, and opens Runtime plus Studio together.",

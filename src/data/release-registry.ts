@@ -108,10 +108,10 @@ export const releaseRegistry = {
   // Public Windows portable build. The ZIP and manifest are published on the
   // Maxxtopia release rail and the page presents the current live release.
   crosshairmaxxing: {
-    version: '0.1.17',
-    installerUrl: 'https://dl.maxxtopia.com/crosshairmaxxing/CrosshairMaxxing-v0.1.17-windows-x64.zip',
+    version: '0.1.18',
+    installerUrl: 'https://dl.maxxtopia.com/crosshairmaxxing/CrosshairMaxxing-v0.1.18-windows-x64.zip',
     releasePageUrl: null,
-    publishedAt: '2026-12-31T08:59:07Z',
+    publishedAt: '2026-12-31T10:51:35Z',
     source: 'public-manifest',
   },
 } satisfies Record<string, ReleaseRecord>;
