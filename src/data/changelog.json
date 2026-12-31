@@ -30,6 +30,20 @@
     "date": "2026-12-31",
     "product": "CrosshairMaxxing",
     "productSlug": "crosshairmaxxing",
+    "version": "v0.1.19",
+    "title": "Preset browsing is now complete.",
+    "body": "The first-page preset chooser now exposes the full catalog, commits selections reliably, and keeps the active preset visible when reopened.",
+    "items": [
+      "Scroll through every preset in the dropdown instead of losing choices below the visible list.",
+      "Keep the selected preset highlighted and commit the choice when the chooser closes.",
+      "Use the cleaner Builds background without the distracting red crosshair in the reference image.",
+      "Use Studio > Settings > Check for Updates for the verified v0.1.19 upgrade path."
+    ]
+  },
+  {
+    "date": "2026-12-31",
+    "product": "CrosshairMaxxing",
+    "productSlug": "crosshairmaxxing",
     "version": "v0.1.18",
     "title": "A cleaner first-time setup.",
     "body": "The first-time setup popup now shows only real choices, while the fast event-driven Runtime and one-click Windows launch flow stay unchanged.",
