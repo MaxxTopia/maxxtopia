@@ -1335,7 +1335,7 @@ export const products: Product[] = [
       { label: 'Target', value: 'Windows x64' },
       { label: 'Editor path', value: 'Build → assign → save' },
     ],
-    primaryCta: { label: 'Download v0.1.18 (Free)', href: '#download' },
+    primaryCta: { label: 'Download v0.1.19 (Free)', href: '#download' },
     secondaryCta: { label: 'See how it works', href: '#inside' },
     glyph: '◎',
     logo: '/logos/crosshairmaxxing.png',
