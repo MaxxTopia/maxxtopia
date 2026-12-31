@@ -1,5 +1,18 @@
 [
   {
+    "date": "2026-12-31",
+    "product": "AdBlock-Maxxer",
+    "productSlug": "adblockmaxxer",
+    "version": "v1.6.54",
+    "title": "AdBlock-Maxxer helps Twitch start playing instead of hanging on a black spinner.",
+    "body": "Twitch startup no longer loses focus during extension setup, and display-ad scanning waits for the player to mount instead of competing with the initial video bootstrap.",
+    "items": [
+      "Keeps the Twitch player tab focused during extension install and reload.",
+      "Defers broad display-ad scans until Twitch has mounted a primary video.",
+      "Coalesces repeated display-ad scans so startup work stays bounded."
+    ]
+  },
+  {
     "date": "2026-12-30",
     "product": "Discordmaxxer",
     "productSlug": "discordmaxxer",
