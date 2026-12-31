@@ -1335,7 +1335,7 @@ export const products: Product[] = [
       { label: 'Target', value: 'Windows x64' },
       { label: 'Editor path', value: 'Build → assign → save' },
     ],
-    primaryCta: { label: 'Download v0.1.19 (Free)', href: '#download' },
+    primaryCta: { label: 'Download v0.1.20 (Free)', href: '#download' },
     secondaryCta: { label: 'See how it works', href: '#inside' },
     glyph: '◎',
     logo: '/logos/crosshairmaxxing.png',
@@ -1391,7 +1391,7 @@ export const products: Product[] = [
       {
         eyebrow: '04 / RELEASE',
         headline: 'A public build you can inspect.',
-        body: 'v0.1.18 gives the Windows x64 package one obvious launcher, automatic first-launch setup, Desktop and Start Menu shortcuts, a cleaner input-choice popup, and verified updates from Studio.',
+        body: 'v0.1.20 gives the Windows x64 package one obvious launcher, automatic first-launch setup, Desktop and Start Menu shortcuts, a cleaner input-choice popup, and quiet verified update checks from Studio.',
         visual: {
           kind: 'bars',
           bars: [

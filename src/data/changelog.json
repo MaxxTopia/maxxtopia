@@ -30,6 +30,20 @@
     "date": "2026-12-31",
     "product": "CrosshairMaxxing",
     "productSlug": "crosshairmaxxing",
+    "version": "v0.1.20",
+    "title": "Startup updates are now built in.",
+    "body": "CrosshairMaxxing now checks quietly after Studio opens and lets you install verified releases from a compact in-app banner.",
+    "items": [
+      "See a banner only when a newer build is available; startup stays fast and non-blocking.",
+      "Choose Update now, Later, or Restart & Install after the download is verified.",
+      "Later remembers only that exact release, so a newer version can still notify you.",
+      "Existing v0.1.19 installs can use Settings > Check for Updates to reach this release."
+    ]
+  },
+  {
+    "date": "2026-12-31",
+    "product": "CrosshairMaxxing",
+    "productSlug": "crosshairmaxxing",
     "version": "v0.1.19",
     "title": "Preset browsing is now complete.",
     "body": "The first-page preset chooser now exposes the full catalog, commits selections reliably, and keeps the active preset visible when reopened.",
