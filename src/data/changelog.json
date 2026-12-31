@@ -3,6 +3,19 @@
     "date": "2026-12-31",
     "product": "AdBlock-Maxxer",
     "productSlug": "adblockmaxxer",
+    "version": "v1.6.56",
+    "title": "Twitch recovery no longer loops a stale segment into a black player.",
+    "body": "The Twitch continuity fallback now checks segment freshness and exits after a bounded replay window, returning to normal recovery when a mid-roll response is stale or exhausted.",
+    "items": [
+      "Stops reusing the same stale continuity segment indefinitely during a blocked mid-roll.",
+      "Caps continuity replay at two complete cycles and falls back to the normal recovery ladder.",
+      "Reapplies the safeguard after the weekly upstream Twitch recovery refresh so the fix does not disappear on rebuild."
+    ]
+  },
+  {
+    "date": "2026-12-31",
+    "product": "AdBlock-Maxxer",
+    "productSlug": "adblockmaxxer",
     "version": "v1.6.55",
     "title": "Maxx Chat Beta brings Twitch, Kick, and YouTube together.",
     "body": "Read multiple live chats in one isolated panel, attach lightweight chat-only popouts, and keep creator controls device-local with explicit confirmation before anything is sent.",
