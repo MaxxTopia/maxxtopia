@@ -3,6 +3,19 @@
     "date": "2026-12-31",
     "product": "AdBlock-Maxxer",
     "productSlug": "adblockmaxxer",
+    "version": "v1.6.57",
+    "title": "AdBlock-Maxxer recovers Twitch playback after automatic mid-roll stalls.",
+    "body": "Twitch's live-player recovery now makes bounded auto-resume attempts after an automatic mid-roll leaves playback stalled, while preserving intentional user pauses.",
+    "items": [
+      "Retries a stalled live player up to three times inside a bounded recovery window.",
+      "Leaves intentional user pauses alone.",
+      "Keeps the existing Twitch quality, VOD, and display-ad paths intact."
+    ]
+  },
+  {
+    "date": "2026-12-31",
+    "product": "AdBlock-Maxxer",
+    "productSlug": "adblockmaxxer",
     "version": "v1.6.56",
     "title": "Twitch recovery no longer loops a stale segment into a black player.",
     "body": "The Twitch continuity fallback now checks segment freshness and exits after a bounded replay window, returning to normal recovery when a mid-roll response is stale or exhausted.",
